@@ -1,12 +1,13 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-25 07:44 UTC",
+    "generated": "2026-12-25 17:54 UTC",
     "universe_count": 527,
     "eligible_count": 167,
     "compliant_count": 272,
     "history_sessions": 1,
-    "version": "1.3.0"
+    "version": "1.3.0",
+    "github_repo": "muhammadammar33/psx-daily-advisor"
   },
   "recommendation": {
     "portfolio_value": 0.0,
@@ -234,6 +235,11 @@
       "total_pnl": null,
       "total_return_pct": null
     },
+    "portfolio": {
+      "_comment": "Your current holdings. Update after you actually trade. shares = number of shares you own; avg_cost = your average buy price (optional). cash_pkr = un-invested cash you are holding. Start empty.",
+      "cash_pkr": 0,
+      "holdings": {}
+    },
     "research": {
       "regime": {
         "label": "neutral",
@@ -304,10 +310,34 @@
       },
       "news": [
         {
+          "id": "40455312",
+          "slug": "uae-markets-subdued-as-us-interest-rate-expectations-weigh",
+          "title": "Uae markets subdued as us interest rate expectations weigh",
+          "url": "https://www.brecorder.com/news/40455312/uae-markets-subdued-as-us-interest-rate-expectations-weigh"
+        },
+        {
+          "id": "40455304",
+          "slug": "pm-shehbaz-pledges-to-mobilise-all-national-resources-to-empower-youth",
+          "title": "Pm shehbaz pledges to mobilise all national resources to empower youth",
+          "url": "https://www.brecorder.com/news/40455304/pm-shehbaz-pledges-to-mobilise-all-national-resources-to-empower-youth"
+        },
+        {
           "id": "40455259",
           "slug": "lcci-islamabad-chamber-join-hands-to-drive-industrial-growth",
           "title": "Lcci islamabad chamber join hands to drive industrial growth",
           "url": "https://www.brecorder.com/news/40455259/lcci-islamabad-chamber-join-hands-to-drive-industrial-growth"
+        },
+        {
+          "id": "40455258",
+          "slug": "pakistan-records-fiscal-surplus-of-rs1274trn-in-first-quarter-of-fy27",
+          "title": "Pakistan records fiscal surplus of rs1274trn in first quarter of fy27",
+          "url": "https://www.brecorder.com/news/40455258/pakistan-records-fiscal-surplus-of-rs1274trn-in-first-quarter-of-fy27"
+        },
+        {
+          "id": "40455255",
+          "slug": "share-of-direct-taxes-in-pakistan-increases-to-506",
+          "title": "Share of direct taxes in pakistan increases to 506",
+          "url": "https://www.brecorder.com/news/40455255/share-of-direct-taxes-in-pakistan-increases-to-506"
         },
         {
           "id": "40455252",
@@ -326,30 +356,6 @@
           "slug": "property-tax-boost-world-bank-sets-strict-conditions-for-sindh-govt",
           "title": "Property tax boost world bank sets strict conditions for sindh govt",
           "url": "https://www.brecorder.com/news/40455241/property-tax-boost-world-bank-sets-strict-conditions-for-sindh-govt"
-        },
-        {
-          "id": "40455240",
-          "slug": "proposed-two-part-tariff-for-industrial-consumers-aptma-urges-govt-to-rationalise-mdi-based-fixed-charges",
-          "title": "Proposed two part tariff for industrial consumers aptma urges govt to rationalise mdi based fixed charges",
-          "url": "https://www.brecorder.com/news/40455240/proposed-two-part-tariff-for-industrial-consumers-aptma-urges-govt-to-rationalise-mdi-based-fixed-charges"
-        },
-        {
-          "id": "40455228",
-          "slug": "failure-to-recover-rs112trn-in-alleged-tax-evasion-in-fata-pata-senate-panel-summons-presidents-of-all-banks-on-28th",
-          "title": "Failure to recover rs112trn in alleged tax evasion in fata pata senate panel summons presidents of all banks on 28th",
-          "url": "https://www.brecorder.com/news/40455228/failure-to-recover-rs112trn-in-alleged-tax-evasion-in-fata-pata-senate-panel-summons-presidents-of-all-banks-on-28th"
-        },
-        {
-          "id": "40455224",
-          "slug": "businesses-urged-to-enhance-pakistan-south-africa-trade-volume",
-          "title": "Businesses urged to enhance pakistan south africa trade volume",
-          "url": "https://www.brecorder.com/news/40455224/businesses-urged-to-enhance-pakistan-south-africa-trade-volume"
-        },
-        {
-          "id": "40455210",
-          "slug": "ogdc-signs-contract-with-slb-to-deploy-digital-drilling-platform",
-          "title": "Ogdc signs contract with slb to deploy digital drilling platform",
-          "url": "https://www.brecorder.com/news/40455210/ogdc-signs-contract-with-slb-to-deploy-digital-drilling-platform"
         }
       ],
       "sentiment_avg": null
