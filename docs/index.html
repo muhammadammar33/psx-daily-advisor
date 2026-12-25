@@ -9,7 +9,7 @@
 --muted:#5f6368;--line:#e3e6ea}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Roboto,
 Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
-.wrap{max-width:860px;margin:0 auto;padding:20px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
 h1{font-size:22px;margin:0 0 2px}.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
 padding:16px 18px;margin:14px 0}
@@ -36,29 +36,47 @@ td.r,th.r{text-align:right}
 .row2{padding:3px 0;font-size:14px}
 .pf-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .pf-cash{font-size:14px;color:var(--muted);margin-left:auto}
-.pfbtn{background:var(--card2,#1b1f27);border:1px solid var(--border,#2a2f3a);color:var(--text,#e6e6e6);
+.pf-totals{font-size:14px;color:var(--muted);margin:8px 0 2px}
+.pfbtn{background:var(--bg);border:1px solid var(--line);color:var(--fg);
   padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
 .pfbtn:hover{border-color:var(--accent)}
 .pfbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .pfbtn.link{color:var(--accent)}
 .pfx{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px}
-.pf-json{background:#0d1017;border:1px solid var(--border,#2a2f3a);border-radius:8px;padding:10px;
-  font-size:12px;overflow:auto;max-height:180px;color:#9ecbff;white-space:pre}
+.pf-json{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;
+  font-size:12px;overflow:auto;max-height:160px;color:var(--muted);white-space:pre}
 .pf-msg{font-size:13px;color:var(--green)}
-#pf-table input{background:#0d1017;border:1px solid var(--border,#2a2f3a);color:var(--text,#e6e6e6);
+#pf-table input{background:var(--bg);border:1px solid var(--line);color:var(--fg);
   border-radius:6px;padding:5px 7px;font-size:13px}
+/* ---- dashboard layout ---- */
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
+  gap:10px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.kpi.accent{border-left:4px solid var(--accent)}
+.kpi .k-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.kpi .k-val{font-size:23px;font-weight:800;line-height:1.1}
+.kpi .k-sub{font-size:12px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.grid .card{margin:0}
+.span2{grid-column:1 / -1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
 ul.news{margin:4px 0;padding-left:18px}ul.news li{margin:5px 0;font-size:14px}
 ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decoration:underline}
 .disc{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.5}
 .empty{color:var(--muted);font-style:italic}
 </style></head>
 <body><div class="wrap">
-  <h1>PSX Daily Advisor</h1>
-  <div class="sub">Shariah-compliant · long-term · updated 2026-12-25 17:54 UTC ·
-   167 eligible of 527 companies ·
-   price history: 1 sessions</div>
+  <div class="topbar">
+    <div><h1>PSX Daily Advisor</h1>
+    <div class="sub" style="margin:0">Shariah-compliant · long-term · updated 2026-12-25 18:03 UTC</div></div>
+    <div class="sub" style="margin:0">167 eligible of
+     527 companies · 1 sessions of history</div>
+  </div>
 
-  <div class="card buy"><h2>This month — deploy Rs 7,500</h2>
+  <div class="kpis"><div class="kpi"><div class="k-label">Portfolio value</div><div class="k-val">Rs 0</div><div class="k-sub">No holdings yet — use the editor below</div></div><div class="kpi"><div class="k-label">Total profit / loss</div><div class="k-val">—</div><div class="k-sub">Add avg_cost in the editor to track gains</div></div><div class="kpi accent"><div class="k-label">This month to deploy</div><div class="k-val">Rs 7,500</div><div class="k-sub">2 buy(s) ready below</div></div><div class="kpi"><div class="k-label">Market today</div><div class="k-val"><span class="">NEUTRAL</span></div><div class="k-sub">45.9% of stocks up</div></div></div>
+
+  <div class="card buy span2"><h2>This month — deploy Rs 7,500</h2>
     
         <div class="row">
           <div><span class="sym">OGDC</span>
@@ -79,23 +97,25 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
             <div class="name">2 × Rs 1,260.67</div></div>
         </div><div class="name" style="margin-top:8px">Cash left over after buys: Rs 1,350 (carry to next month)</div></div>
 
-  <div class="card"><h2>Market context</h2>
+  <div class="grid">
+    <div class="card"><h2>Market context</h2>
       <div class="row2"><b>Market regime</b> <span class="pill p-hold">NEUTRAL</span>
         &nbsp;· 45.9% of stocks up today</div>
       <div class="reasons" style="margin:4px 0 10px">Mixed market — deploy as normal; nothing unusual.</div>
       <div class="row2"><b>Strongest sectors</b> <span class="name">Leasing Companies (+2.5%), Modarabas (+1.3%), Transport (+1.3%)</span></div>
       <div class="row2"><b>Weakest sectors</b> <span class="name">Jute (-3.0%), Refinery (-2.4%), Apparel (-1.2%)</span></div>
       </div>
+    <div class="card"><h2>Your portfolio — profit / loss</h2><div class="empty">No holdings tracked yet. After you buy, add them to data/portfolio.json (shares + avg_cost) and your profit/loss shows here.</div></div>
 
-  <div class="card"><h2>Your portfolio — profit / loss</h2><div class="empty">No holdings tracked yet. After you buy, add them to data/portfolio.json (shares + avg_cost) and your profit/loss shows here.</div></div>
-
-  <div class="card" id="pf-editor"><h2>Update your portfolio</h2>
+    <div class="span2"><div class="card" id="pf-editor"><h2>Update your portfolio</h2>
   <p class="reasons">Enter what you own, then <b>Download</b> the file and commit it
   to <code>data/portfolio.json</code> in your repo (or Copy &amp; paste). Your
   profit/loss and performance chart update on the next daily run. Nothing is sent
   anywhere — this runs entirely in your browser.</p>
   <table id="pf-table"><thead><tr><th>Symbol</th><th class="r">Shares</th>
-    <th class="r">Avg cost (Rs)</th><th></th></tr></thead><tbody></tbody></table>
+    <th class="r">Avg cost (Rs)</th><th class="r">Value now (Rs)</th><th></th></tr></thead>
+    <tbody></tbody></table>
+  <div id="pf-totals" class="pf-totals"></div>
   <div class="pf-row">
     <button class="pfbtn" onclick="pfAddRow()">+ Add row</button>
     <button class="pfbtn" onclick="pfAddPicks()">+ Add today's picks</button>
@@ -114,8 +134,9 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
 </div>
 <script>
 (function(){
-  var DATA = {"holdings": [], "cash": 0, "picks": [{"symbol": "OGDC", "shares": 13, "price": 279.12}, {"symbol": "SAZEW", "shares": 2, "price": 1260.67}], "repo": "muhammadammar33/psx-daily-advisor"};
+  var DATA = {"holdings": [], "cash": 0, "picks": [{"symbol": "OGDC", "shares": 13, "price": 279.12}, {"symbol": "SAZEW", "shares": 2, "price": 1260.67}], "repo": "muhammadammar33/psx-daily-advisor", "prices": {"IMAGE": 21.04, "INKL": 195.0, "MSOT": 123.16, "STYLERS": 48.95, "AGTL": 418.35, "ATLH": 1610.05, "DFML": 14.83, "GAL": 496.06, "GHNI": 1098.38, "HINO": 301.57, "HCAR": 188.17, "INDU": 1796.86, "MTL": 295.9, "SAZEW": 1260.67, "AGIL": 121.5, "ATBA": 152.57, "BWHL": 220.94, "BELA": 97.0, "DWAE": 21.95, "EXIDE": 379.08, "GTYR": 22.84, "LOADS": 11.07, "PTL": 47.58, "SLM": 20.14, "THALL": 509.76, "TBL": 8.14, "EMCO": 38.84, "FCL": 23.04, "PAEL": 28.25, "PCAL": 110.27, "SIEM": 1558.63, "WAVES": 8.07, "WAVESAPP": 6.15, "ACPL": 245.0, "BWCL": 451.25, "CHCC": 280.5, "DGKC": 191.02, "DBCI": 8.77, "DNCC": 29.5, "DCL": 9.38, "FCCL": 57.36, "FECTC": 84.94, "FLYNG": 41.74, "GWLC": 41.96, "KOHC": 87.63, "LUCK": 402.33, "MLCF": 98.24, "PIOC": 255.79, "POWER": 19.66, "SMCPL": 47.0, "THCCL": 68.73, "ARPL": 370.61, "BAPL": 6.32, "BERG": 95.28, "BIFO": 96.55, "BUXL": 295.54, "DAAG": 152.23, "DOL": 30.28, "DYNO": 215.01, "EPCLPS": 14.05, "EPCL": 33.22, "GCIL": 30.31, "GCWL": 10.17, "GGL": 19.02, "ICL": 127.74, "LPGL": 96.92, "LCI": 172.41, "NICL": 275.84, "NRSL": 35.76, "NOVENTRA": 24.5, "PAKOXY": 350.0, "PPVC": 16.62, "SARC": 71.0, "SITC": 493.99, "SPL": 41.52, "WAHN": 228.39, "HGFA": 13.24, "HIFA": 5.0, "TSMF": 14.92, "ABL": 172.19, "AKBL": 110.1, "BOP": 27.53, "BAFL": 58.3, "BAHL": 163.51, "BML": 55.81, "BOK": 24.53, "BIPL": 23.83, "FABL": 90.86, "HBL": 286.36, "HMB": 101.96, "JSBL": 10.57, "MCB": 384.93, "MEBL": 535.67, "NBP": 173.82, "SBL": 11.22, "SNBL": 18.6, "SCBPL": 59.75, "UBL": 294.69, "AGHA": 5.8, "ASLCPS": 68.07, "ASLPS": 16.73, "ASL": 13.84, "ASTL": 16.87, "BECO": 3.9, "BCL": 94.72, "CSAP": 78.35, "DADX": 153.21, "DSL": 4.3, "INIL": 138.45, "ISL": 80.25, "ITTEFAQ": 7.67, "KSBP": 214.07, "MSCL": 21.64, "MUGHAL": 57.84, "MUGHALC": 62.0, "PECO": 1001.37, "ACIETF": 16.13, "HBLTETF": 109.1, "JSGBETF": 37.68, "JSKSE100ETF": 9.82, "JSMFETF": 9.49, "MIIETF": 16.29, "MZNPETF": 17.58, "NBPGETF": 25.25, "NITGETF": 32.23, "UBLPETF": 28.09, "AGL": 44.34, "AGLNCPS": 40.31, "AHCL": 13.11, "EFERT": 224.02, "FATIMA": 146.87, "FFC": 575.4, "SOYASUP": 25.71, "ASC": 7.14, "PREMA": 29.5, "BFAGRO": 27.26, "BBFL": 33.02, "BNL": 5.43, "CLOV": 5.47, "COLG": 1304.25, "FFL": 14.06, "FCEPL": 143.2, "GDL": 16.56, "ISIL": 1708.18, "MFL": 46.89, "MFFL": 131.5, "MUREB": 901.79, "NATF": 68.29, "NESTLE": 7114.68, "QUICE": 25.89, "RMPL": 8375.83, "SHEZ": 295.84, "TOMCL": 27.47, "TREET": 23.93, "UPFL": 26100.0, "UNITY": 8.63, "WAHDAT": 13.05, "ZIL": 347.11, "AKBL-DECB": 110.01, "BAFL-DECB": 58.4, "BML-JANB": 39.48, "DGKC-DECB": 190.97, "EFERT-DECB": 223.75, "FFC-DECB": 575.29, "FABL-DECB": 91.59, "GCIL-JANB": 30.97, "GGL-JANB": 19.24, "HBL-DECB": 286.67, "HUBC-DECB": 206.88, "HUMNL-DECC": 7.64, "IMAGE-DECB": 21.03, "KAPCO-DECB": 25.52, "MCB-DECB": 385.0, "MEBL-DECB": 537.0, "MTL-DECB": 295.1, "MUGHAL-DECB": 57.47, "NCPL-DECB": 40.18, "NML-DECB": 120.33, "NPL-DECB": 45.09, "OGDC-DECB": 278.52, "PSO-DECB": 341.96, "PPL-DECC": 199.38, "SAZEW-DECB": 1261.46, "SNGP-DECB": 79.63, "SNGP-JANB": 80.43, "THCCL-DECB": 68.52, "THCCL-JANB": 69.23, "UBL-DECB": 294.36, "BGL": 8.68, "FRCL": 107.35, "GHGL": 36.97, "GVGL": 44.98, "GGGL": 7.52, "KCL": 228.72, "STCL": 8.5, "TGL": 183.16, "AICL": 75.44, "ALIFE": 25.86, "ASIC": 27.28, "AGIC": 46.41, "ALAC": 21.07, "ATIL": 83.1, "CENI": 38.72, "CSIL": 6.05, "EWIC": 108.8, "EFUG": 120.0, "EFUL": 112.91, "HICL": 8.65, "IGIHL": 228.75, "IGIL": 18.5, "JAZZSURE": 74.0, "JLICL": 100.0, "JGICL": 76.84, "PKGI": 22.06, "PAKQATAR": 15.38, "PQGTL": 11.55, "PAKRI": 16.44, "PIL": 5.56, "PINL": 6.84, "RICL": 11.79, "SHNI": 7.75, "TPLL": 15.68, "UNIC": 12.15, "UVIC": 9.9, "786": 18.89, "ABHI": 12.56, "AKDSL": 26.31, "AMBL": 29.82, "AHL": 104.49, "ARMG": 73.02, "DEL": 16.54, "DLL": 43.62, "ENGROH": 296.91, "ESBL": 10.65, "FNEL": 1.04, "FCIBL": 52.44, "FCEL": 5.0, "FDPL": 4.86, "IML": 21.27, "IMS": 17.74, "ICIBL": 14.88, "FCSC": 5.02, "JSCL": 18.5, "JSGCL": 130.76, "JSIL": 34.75, "LSECL": 1.06, "LSEFSL": 2.27, "SPAC2": 15.46, "LSEVL": 2.16, "MCBIM": 127.5, "NEXT": 16.48, "OLPL": 45.51, "PSX": 38.57, "PASL": 6.3, "PIAHCLB": 13315.0, "PIAHCLA": 25.34, "SIBL": 8.35, "TSBL": 1.99, "CJPL": 13.3, "SUHJ": 166.21, "GRYL": 32.59, "PGLC": 15.42, "BATA": 809.38, "FIL": 308.12, "LEUL": 258.8, "PAKL": 126.26, "SGF": 101.32, "SRVI": 162.86, "AKDHL": 150.36, "AKGL": 70.39, "ARPAK": 115.27, "DIIL": 82.55, "ECOP": 40.16, "GAMON": 25.43, "GOC": 186.06, "MWMP": 55.99, "OML": 100.54, "PSEL": 1099.38, "PABC": 91.4, "SHFA": 432.43, "STPL": 7.41, "TISL": 5.22, "TRIPF": 119.26, "UDLI": 15.49, "UBDL": 27.8, "UDPL": 96.69, "FFLM": 12.79, "FANM": 11.91, "BFMOD": 29.75, "FECM": 19.9, "FEM": 12.75, "FTMM": 24.71, "FHAM": 28.29, "FIBLM": 15.15, "FIMM": 246.47, "OLPM": 25.8, "ORM": 13.89, "FPRM": 16.61, "PIM": 113.81, "FPJM": 15.51, "SINDM": 53.25, "FTSM": 30.05, "TRSM": 12.83, "UCAPM": 27.29, "WASL": 6.27, "MARI": 672.22, "OGDC": 279.12, "POL": 702.34, "PPL": 199.51, "APL": 563.45, "BPL": 102.8, "HASCOL": 13.84, "HTL": 35.19, "OBOY": 11.63, "PSO": 342.24, "SPSL": 11.52, "SNGP": 79.66, "SSGC": 22.87, "WAFI": 158.85, "CEPB": 21.5, "CPPL": 77.26, "IPAK": 28.76, "MACFL": 44.18, "MERIT": 8.19, "PKGS": 632.35, "PPP": 145.14, "RPL": 15.59, "SEPL": 141.03, "SPEL": 42.22, "ABOT": 1030.31, "AGP": 146.67, "BFBIO": 125.84, "CPHL": 59.96, "CWHC": 17.11, "FEROZ": 345.03, "GLAXO": 327.93, "HALEON": 668.48, "HINOON": 969.71, "HPL": 3954.0, "IBLHL": 39.09, "LIVEN": 41.29, "MACTER": 43.76, "OTSU": 458.69, "SEARL": 73.22, "ALTN": 6.61, "EPQL": 24.95, "HUBC": 207.3, "KEL": 5.35, "KOHE": 14.66, "KOHP": 22.01, "KAPCO": 25.83, "LPL": 17.5, "NGLEL": 10.75, "NCPL": 40.3, "NPL": 45.24, "PKGP": 29.46, "SPWL": 7.45, "SEL": 30.0, "TSPL": 24.94, "BRRG": 36.45, "HUSI": 44.17, "JVDC": 131.57, "JVDCPS": 50.0, "PACE": 6.95, "TPLP": 10.25, "DCR": 38.96, "GRR": 16.98, "IREIT": 7.88, "JSRR": 10.5, "NNAR": 22.0, "SRR": 17.91, "TPLRF1": 7.97, "ATRL": 826.0, "CNERGY": 10.33, "NRL": 400.8, "PRL": 72.29, "AGSML": 8.77, "ADAMS": 89.06, "AABS": 752.2, "ALNRS": 125.95, "ANSM": 20.7, "BAFS": 772.1, "CHAS": 92.55, "DWSM": 7.59, "FRSM": 40.16, "HRPL": 21.85, "HABSM": 83.5, "HWQS": 17.69, "JDWS": 900.23, "JSML": 52.03, "KPUS": 966.5, "MRNS": 57.77, "MIRKS": 28.77, "NONS": 90.94, "PMRS": 402.99, "SKRS": 21.98, "SANSM": 131.44, "SHSML": 334.89, "SHJS": 144.4, "SASML": 260.0, "TSML": 543.89, "TCORP": 19.64, "TICL": 895.97, "GATI": 85.57, "IBFL": 241.05, "NSRM": 210.35, "PSYL": 271.52, "RUPL": 25.8, "AIRLINK": 95.3, "AVN": 23.71, "HUMNL": 7.76, "ITANZ": 35.67, "MDTL": 5.49, "NETSOL": 110.25, "OCTOPUS": 22.73, "PTC": 40.29, "PAKD": 109.0, "QTECH": 32.69, "SELECT": 23.96, "STL": 22.63, "SYM": 9.23, "SYS": 114.04, "TELE": 6.42, "TPL": 18.78, "TPLT": 39.68, "TRG": 53.51, "WTL": 1.15, "ZAL": 27.41, "ZUMA": 37.19, "AHTM": 82.48, "ANTM": 43.52, "ADMM": 49.52, "ARUJ": 14.83, "ANL": 9.0, "ANLNV": 7.7, "BHAT": 1025.24, "BTL": 882.61, "CHBL": 8.87, "CLCPS": 4.12, "CRTM": 60.15, "FASM": 356.02, "FSWL": 213.32, "FZCM": 293.47, "FML": 38.74, "GFIL": 24.91, "GATM": 21.26, "HAFL": 499.03, "HAEL": 28.0, "ILP": 97.99, "JUBS": 69.7, "KHYT": 1709.72, "KOIL": 33.52, "KML": 8.04, "KTML": 41.49, "MEHT": 136.86, "NCL": 43.96, "NML": 120.28, "PASM": 8.17, "QUET": 19.55, "REDCO": 33.95, "SFL": 947.16, "SAPT": 1578.37, "STML": 47.48, "SURC": 129.01, "TOWL": 122.23, "ZAHID": 64.26, "AATM": 54.38, "AMTEX": 3.91, "ARCTM": 48.38, "ASTM": 46.58, "CTM": 5.83, "CCM": 46.71, "CFL": 87.49, "DMC": 177.55, "DSIL": 73.72, "DFSM": 11.95, "DWTM": 9.96, "DINT": 59.85, "ELCM": 287.95, "ELSM": 182.47, "GADT": 288.24, "GUSM": 9.15, "GSPM": 8.13, "IDEAL": 86.36, "IDRT": 32.99, "IDYM": 141.1, "JATM": 52.62, "JKSM": 282.26, "JDMT": 118.71, "KSTM": 20.21, "KOHTM": 89.11, "KOSM": 5.07, "MQTM": 26.73, "NATM": 85.01, "NAGC": 127.84, "NCML": 19.4, "PRET": 608.98, "RUBY": 23.0, "SAIF": 49.16, "SLYT": 23.86, "SNAI": 34.57, "SSML": 29.32, "SERT": 34.08, "SHDT": 41.18, "SHCM": 63.24, "SZTM": 140.47, "SUTM": 126.55, "TATM": 112.48, "ASHT": 40.99, "ICCI": 23.22, "PRWM": 120.95, "STJT": 103.03, "YOUW": 5.82, "ZTL": 15.38, "KHTC": 291.32, "PAKT": 1575.47, "BLUEX": 5.45, "CLVL": 26.93, "PNSC": 649.92, "PIBTL": 12.15, "PICT": 42.27, "SLGL": 14.73, "POML": 205.64, "SSOM": 749.71, "BNWM": 63.11, "GEMPACRA": 46.35, "GEMMEL": 74.98}};
   var rows = (DATA.holdings||[]).map(function(h){return {s:h.symbol,n:h.shares,c:h.avg_cost};});
+  if (DATA.cash!=null) document.getElementById("pf-cash").value = DATA.cash;
   var LS = "psx_portfolio_draft";
   try { var saved = JSON.parse(localStorage.getItem(LS)||"null");
         if (saved && saved.rows && saved.rows.length) { rows = saved.rows;
@@ -132,6 +153,7 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
       tr.innerHTML='<td><input value="'+esc(r.s)+'" placeholder="OGDC" oninput="pfEdit('+i+',\'s\',this.value)" style="width:90px;text-transform:uppercase"></td>'+
         '<td class="r"><input type="number" min="0" step="1" value="'+esc(r.n)+'" oninput="pfEdit('+i+',\'n\',this.value)" style="width:90px"></td>'+
         '<td class="r"><input type="number" min="0" step="0.01" value="'+esc(r.c)+'" oninput="pfEdit('+i+',\'c\',this.value)" style="width:110px"></td>'+
+        '<td class="r big pfval" data-i="'+i+'">—</td>'+
         '<td><button class="pfx" onclick="pfDel('+i+')">✕</button></td>';
       b.appendChild(tr);
     });
@@ -146,8 +168,29 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
     var cash=parseFloat(document.getElementById("pf-cash").value)||0;
     return {cash_pkr:cash, holdings:h};
   }
+  var PRICES = DATA.prices||{};
+  function fmt(n){return Math.round(n).toLocaleString("en-PK");}
   window.pfSync=function(){
     document.getElementById("pf-json").textContent=JSON.stringify(build(),null,2);
+    // live rupee value per row + running totals
+    var mkt=0, invested=0, haveCost=false;
+    document.querySelectorAll(".pfval").forEach(function(td){
+      var r=rows[+td.dataset.i]; var sym=(r.s||"").trim().toUpperCase();
+      var sh=parseInt(r.n,10)||0; var px=PRICES[sym];
+      if(px&&sh){ var v=px*sh; td.textContent="Rs "+fmt(v); mkt+=v; }
+      else td.textContent="—";
+      var c=parseFloat(r.c); if(px&&sh&&c>0){ invested+=c*sh; haveCost=true; }
+    });
+    var cash=parseFloat(document.getElementById("pf-cash").value)||0;
+    var t=document.getElementById("pf-totals");
+    var pl = mkt - invested;
+    var cls = pl>=0 ? "pos" : "neg";
+    var sign = pl>=0 ? "+" : "";
+    var plHtml = haveCost ? ' · <b>P/L</b> <span class="'+cls+'">'+sign+"Rs "+fmt(pl)+
+       " ("+sign+(invested?((pl/invested*100).toFixed(1)):"0.0")+"%)</span>" : "";
+    t.innerHTML = mkt||cash ?
+      ('<b>Holdings value</b> Rs '+fmt(mkt)+(cash?' · <b>Cash</b> Rs '+fmt(cash):"")+
+       ' · <b>Total</b> Rs '+fmt(mkt+cash)+plHtml) : "";
     try{localStorage.setItem(LS,JSON.stringify({rows:rows,cash:document.getElementById("pf-cash").value}));}catch(e){}
   };
   window.pfEdit=function(i,k,v){rows[i][k]=v;pfSync();};
@@ -182,15 +225,19 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
   };
   render();
 })();
-</script>
+</script></div>
 
-  <div class="card"><h2>Performance</h2><div class="empty">Your performance chart appears here once you've invested and a few days of history have built up. (Add holdings with <code>avg_cost</code> to data/portfolio.json.)</div></div>
+    <div class="span2"><div class="card"><h2>Performance</h2><div class="empty">Your performance chart appears here once you've invested and a few days of history have built up. (Add holdings with <code>avg_cost</code> to data/portfolio.json.)</div></div></div>
 
-  <div class="card"><h2>Your holdings — action needed</h2><div class="empty">Nothing to sell or trim — all holdings within plan.</div></div>
+    <div class="card"><h2>Your holdings — action needed</h2><div class="empty">Nothing to sell or trim — all holdings within plan.</div></div>
+    <div class="card"><h2>Latest market news</h2>
+      <ul class="news"><li><a href="https://www.brecorder.com/news/40455312/uae-markets-subdued-as-us-interest-rate-expectations-weigh" target="_blank" rel="noopener">Uae markets subdued as us interest rate expectations weigh</a></li><li><a href="https://www.brecorder.com/news/40455304/pm-shehbaz-pledges-to-mobilise-all-national-resources-to-empower-youth" target="_blank" rel="noopener">Pm shehbaz pledges to mobilise all national resources to empower youth</a></li><li><a href="https://www.brecorder.com/news/40455259/lcci-islamabad-chamber-join-hands-to-drive-industrial-growth" target="_blank" rel="noopener">Lcci islamabad chamber join hands to drive industrial growth</a></li><li><a href="https://www.brecorder.com/news/40455258/pakistan-records-fiscal-surplus-of-rs1274trn-in-first-quarter-of-fy27" target="_blank" rel="noopener">Pakistan records fiscal surplus of rs1274trn in first quarter of fy27</a></li><li><a href="https://www.brecorder.com/news/40455255/share-of-direct-taxes-in-pakistan-increases-to-506" target="_blank" rel="noopener">Share of direct taxes in pakistan increases to 506</a></li><li><a href="https://www.brecorder.com/news/40455252/mcr-amp-feel-sbp-amends-regulatory-instructions-for-exchange-companies" target="_blank" rel="noopener">Mcr amp feel sbp amends regulatory instructions for exchange companies</a></li><li><a href="https://www.brecorder.com/news/40455243/makkah-pact-pakistan-ksa-discuss-convening-their-next-meeting" target="_blank" rel="noopener">Makkah pact pakistan ksa discuss convening their next meeting</a></li><li><a href="https://www.brecorder.com/news/40455241/property-tax-boost-world-bank-sets-strict-conditions-for-sindh-govt" target="_blank" rel="noopener">Property tax boost world bank sets strict conditions for sindh govt</a></li></ul>
+      <div class="reasons">Pakistan business &amp; market headlines (Business Recorder).
+      General context — not company-specific advice.</div></div>
 
-  <div class="card"><h2>Top watchlist (highest-scoring eligible)</h2>
-    <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
-    <tr><td><b>OGDC</b><div class="name">UNKNOWN</div></td>
+    <div class="card span2"><h2>Top watchlist (highest-scoring eligible)</h2>
+      <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
+      <tr><td><b>OGDC</b><div class="name">UNKNOWN</div></td>
         <td class="score">86.6</td><td class="r">Rs 279.12</td>
         <td class="name">P/E 4.6 (cheap vs market); dividend yield 6.6%</td></tr><tr><td><b>APL</b><div class="name">UNKNOWN</div></td>
         <td class="score">86.6</td><td class="r">Rs 563.45</td>
@@ -221,11 +268,7 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
         <td class="name">P/E 4.8 (cheap vs market); dividend yield 4.8%</td></tr><tr><td><b>NML</b><div class="name">TEXTILE COMPOSITE</div></td>
         <td class="score">72.6</td><td class="r">Rs 120.28</td>
         <td class="name">P/E 2.7 (cheap vs market); dividend yield 1.7%</td></tr></table></div>
-
-  <div class="card"><h2>Latest market news</h2>
-      <ul class="news"><li><a href="https://www.brecorder.com/news/40455312/uae-markets-subdued-as-us-interest-rate-expectations-weigh" target="_blank" rel="noopener">Uae markets subdued as us interest rate expectations weigh</a></li><li><a href="https://www.brecorder.com/news/40455304/pm-shehbaz-pledges-to-mobilise-all-national-resources-to-empower-youth" target="_blank" rel="noopener">Pm shehbaz pledges to mobilise all national resources to empower youth</a></li><li><a href="https://www.brecorder.com/news/40455259/lcci-islamabad-chamber-join-hands-to-drive-industrial-growth" target="_blank" rel="noopener">Lcci islamabad chamber join hands to drive industrial growth</a></li><li><a href="https://www.brecorder.com/news/40455258/pakistan-records-fiscal-surplus-of-rs1274trn-in-first-quarter-of-fy27" target="_blank" rel="noopener">Pakistan records fiscal surplus of rs1274trn in first quarter of fy27</a></li><li><a href="https://www.brecorder.com/news/40455255/share-of-direct-taxes-in-pakistan-increases-to-506" target="_blank" rel="noopener">Share of direct taxes in pakistan increases to 506</a></li><li><a href="https://www.brecorder.com/news/40455252/mcr-amp-feel-sbp-amends-regulatory-instructions-for-exchange-companies" target="_blank" rel="noopener">Mcr amp feel sbp amends regulatory instructions for exchange companies</a></li><li><a href="https://www.brecorder.com/news/40455243/makkah-pact-pakistan-ksa-discuss-convening-their-next-meeting" target="_blank" rel="noopener">Makkah pact pakistan ksa discuss convening their next meeting</a></li><li><a href="https://www.brecorder.com/news/40455241/property-tax-boost-world-bank-sets-strict-conditions-for-sindh-govt" target="_blank" rel="noopener">Property tax boost world bank sets strict conditions for sindh govt</a></li></ul>
-      <div class="reasons">Pakistan business &amp; market headlines (Business Recorder).
-      General context — not company-specific advice.</div></div>
+  </div>
 
   <div class="disc">⚠️ Rules-based decision support for your own research — NOT investment advice and NOT a guarantee of profit. Markets carry risk; you can lose money. Verify every figure and make your own decision before trading.</div>
 </div></body></html>
