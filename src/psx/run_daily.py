@@ -34,6 +34,28 @@ def load_config() -> dict:
     return yaml.safe_load((ROOT / "config.yaml").read_text())
 
 
+def _snapshot_fundamentals(fund_by_symbol: dict, price_by_symbol: dict, day):
+    """Archive a dated, point-in-time fundamentals snapshot (one per day).
+
+    Fundamentals as-known today + today's price, so a future backtest can compute
+    the real value/income tilt on data that was actually available at the time.
+    """
+    out = DATA / "fundamentals_snapshots"
+    out.mkdir(exist_ok=True)
+    fp = out / f"{day.isoformat()}.json"
+    if fp.exists():
+        return
+    rows = {}
+    for sym, f in fund_by_symbol.items():
+        if not f:
+            continue
+        rows[sym] = {"pe": f.get("pe"), "dividend_yield": f.get("dividend_yield"),
+                     "eps": f.get("eps"), "price_to_book": f.get("price_to_book"),
+                     "price": price_by_symbol.get(sym)}
+    fp.write_text(json.dumps({"date": day.isoformat(), "stocks": rows}))
+    print(f"Archived point-in-time fundamentals snapshot ({len(rows)} names).")
+
+
 def _update_market_history(breadth: dict, proxy_ret: float | None, day):
     """Record today's market stats (idempotent per day), return (level, sma20)."""
     import csv
@@ -131,6 +153,8 @@ def main() -> int:
               "(run scripts/build_fundamentals.js to add value/income factors).")
 
     price_by_symbol = {q.symbol: q.current for q in quotes if q.current}
+    if fund_by_symbol:
+        _snapshot_fundamentals(fund_by_symbol, price_by_symbol, today)
 
     # Build candidate list (eligible only)
     candidates = []

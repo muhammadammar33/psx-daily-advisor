@@ -38,6 +38,45 @@ overfit (fails on real money) or dishonest.
 - **Shariah status is today's**, not point-in-time.
 - One market regime (a strong bull market); a bear market would look very different.
 
+## DCA simulation — your *actual* strategy (run `scripts/backtest_strategy.py`)
+
+Simulating what you'll really do — invest **Rs 7,500/month, buy the top-2, keep
+them, never sell** — over the same 48 months (Rs 360,000 invested total):
+
+| Strategy | Final value | Return on invested | Worst dip | # names held |
+|---|---|---|---|---|
+| Momentum only | Rs 593k | +65% | −32% | 24 |
+| Contrarian/value only | Rs 449k | +25% | −29% | 17 |
+| **Value + trend blend** | **Rs 630k** | **+75%** | **−29%** | 29 |
+| Whole market (all names) | Rs 645k | +79% | −29% | 83 |
+
+**Two big, reassuring findings:**
+1. **DCA removes the scary drawdown.** The −69% dip earlier was *concentrated
+   lump-sum* in 2 names. Your real monthly accumulation spreads into ~29 names and
+   the worst dip falls to **~−29%** — the single most important risk result here.
+2. **The value+trend blend (what the live model does) was the best active
+   strategy** — +75% with the lowest dip, and the best 6-month up-rate below.
+
+### Factor direction (6-month forward up-rate)
+| Tilt | Up-rate |
+|---|---|
+| Momentum | 73% |
+| Contrarian/value | 66% |
+| **Blend (value + trend)** | **77%** (vs ~65% market base) |
+
+Blending value with trend beat either alone — confirming the live model's design
+direction is sound. (It still couldn't beat simply owning *everything* in this
+exceptional bull market — the lesson is **diversify widely**, which DCA does.)
+
+## Point-in-time fundamentals — why not yet, and the fix
+
+The true P/E + dividend-yield tilt (60% of the live score) **can't be backtested
+on the past**: historical point-in-time fundamentals aren't freely available for
+PSX (scstrade and Sarmaaya serve them via JS APIs with no clean endpoint; PSX's
+own portal is blocked from CI). Rather than fake it, the system now **archives a
+dated fundamentals snapshot every run** (`data/fundamentals_snapshots/`). After a
+few months of real snapshots we can backtest the exact value/income tilt honestly.
+
 ## The takeaway for how to use this system
 
 It is **decision support for long-term, diversified, Shariah-compliant
