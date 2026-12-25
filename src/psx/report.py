@@ -68,6 +68,19 @@ td.r,th.r{text-align:right}
 .hero{font-size:26px;font-weight:800;margin:0 0 10px}
 .hero .name{font-size:13px;font-weight:400}
 .row2{padding:3px 0;font-size:14px}
+.pf-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pf-cash{font-size:14px;color:var(--muted);margin-left:auto}
+.pfbtn{background:var(--card2,#1b1f27);border:1px solid var(--border,#2a2f3a);color:var(--text,#e6e6e6);
+  padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.pfbtn:hover{border-color:var(--accent)}
+.pfbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.pfbtn.link{color:var(--accent)}
+.pfx{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px}
+.pf-json{background:#0d1017;border:1px solid var(--border,#2a2f3a);border-radius:8px;padding:10px;
+  font-size:12px;overflow:auto;max-height:180px;color:#9ecbff;white-space:pre}
+.pf-msg{font-size:13px;color:var(--green)}
+#pf-table input{background:#0d1017;border:1px solid var(--border,#2a2f3a);color:var(--text,#e6e6e6);
+  border-radius:6px;padding:5px 7px;font-size:13px}
 ul.news{margin:4px 0;padding-left:18px}ul.news li{margin:5px 0;font-size:14px}
 ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decoration:underline}
 .disc{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.5}
@@ -218,6 +231,114 @@ def _news_card(research: dict) -> str:
       General context — not company-specific advice.</div></div>"""
 
 
+_PF_FORM = r"""<div class="card" id="pf-editor"><h2>Update your portfolio</h2>
+  <p class="reasons">Enter what you own, then <b>Download</b> the file and commit it
+  to <code>data/portfolio.json</code> in your repo (or Copy &amp; paste). Your
+  profit/loss and performance chart update on the next daily run. Nothing is sent
+  anywhere — this runs entirely in your browser.</p>
+  <table id="pf-table"><thead><tr><th>Symbol</th><th class="r">Shares</th>
+    <th class="r">Avg cost (Rs)</th><th></th></tr></thead><tbody></tbody></table>
+  <div class="pf-row">
+    <button class="pfbtn" onclick="pfAddRow()">+ Add row</button>
+    <button class="pfbtn" onclick="pfAddPicks()">+ Add today's picks</button>
+    <span class="pf-cash">Cash held (Rs): <input id="pf-cash" type="number"
+      min="0" step="1" oninput="pfSync()" style="width:110px"></span>
+  </div>
+  <pre id="pf-json" class="pf-json"></pre>
+  <div class="pf-row">
+    <button class="pfbtn primary" onclick="pfDownload()">⬇ Download portfolio.json</button>
+    <button class="pfbtn" onclick="pfCopy()">⧉ Copy JSON</button>
+    <label class="pfbtn">⬆ Load a file<input type="file" accept=".json,application/json"
+      onchange="pfUpload(event)" style="display:none"></label>
+    <a id="pf-repo" class="pfbtn link" target="_blank" rel="noopener"></a>
+    <span id="pf-msg" class="pf-msg"></span>
+  </div>
+</div>
+<script>
+(function(){
+  var DATA = __PF_DATA__;
+  var rows = (DATA.holdings||[]).map(function(h){return {s:h.symbol,n:h.shares,c:h.avg_cost};});
+  var LS = "psx_portfolio_draft";
+  try { var saved = JSON.parse(localStorage.getItem(LS)||"null");
+        if (saved && saved.rows && saved.rows.length) { rows = saved.rows;
+          if (saved.cash!=null) document.getElementById("pf-cash").value = saved.cash; } } catch(e){}
+  if (DATA.repo) { var a=document.getElementById("pf-repo");
+    a.href="https://github.com/"+DATA.repo+"/edit/main/data/portfolio.json";
+    a.textContent="Open repo to paste →"; }
+  function esc(v){return String(v==null?"":v);}
+  function tbody(){return document.querySelector("#pf-table tbody");}
+  function render(){
+    var b=tbody(); b.innerHTML="";
+    rows.forEach(function(r,i){
+      var tr=document.createElement("tr");
+      tr.innerHTML='<td><input value="'+esc(r.s)+'" placeholder="OGDC" oninput="pfEdit('+i+',\'s\',this.value)" style="width:90px;text-transform:uppercase"></td>'+
+        '<td class="r"><input type="number" min="0" step="1" value="'+esc(r.n)+'" oninput="pfEdit('+i+',\'n\',this.value)" style="width:90px"></td>'+
+        '<td class="r"><input type="number" min="0" step="0.01" value="'+esc(r.c)+'" oninput="pfEdit('+i+',\'c\',this.value)" style="width:110px"></td>'+
+        '<td><button class="pfx" onclick="pfDel('+i+')">✕</button></td>';
+      b.appendChild(tr);
+    });
+    pfSync();
+  }
+  function build(){
+    var h={}; rows.forEach(function(r){
+      var sym=(r.s||"").trim().toUpperCase(); var sh=parseInt(r.n,10);
+      if(!sym||!sh||sh<=0) return;
+      var o={shares:sh}; var c=parseFloat(r.c); if(c>0) o.avg_cost=c; h[sym]=o;
+    });
+    var cash=parseFloat(document.getElementById("pf-cash").value)||0;
+    return {cash_pkr:cash, holdings:h};
+  }
+  window.pfSync=function(){
+    document.getElementById("pf-json").textContent=JSON.stringify(build(),null,2);
+    try{localStorage.setItem(LS,JSON.stringify({rows:rows,cash:document.getElementById("pf-cash").value}));}catch(e){}
+  };
+  window.pfEdit=function(i,k,v){rows[i][k]=v;pfSync();};
+  window.pfDel=function(i){rows.splice(i,1);render();};
+  window.pfAddRow=function(){rows.push({s:"",n:"",c:""});render();};
+  window.pfAddPicks=function(){
+    (DATA.picks||[]).forEach(function(p){
+      if(!rows.some(function(r){return (r.s||"").toUpperCase()===p.symbol;}))
+        rows.push({s:p.symbol,n:p.shares,c:p.price});
+    });
+    render();
+  };
+  function msg(t){var m=document.getElementById("pf-msg");m.textContent=t;setTimeout(function(){m.textContent="";},2500);}
+  window.pfDownload=function(){
+    var blob=new Blob([document.getElementById("pf-json").textContent],{type:"application/json"});
+    var u=URL.createObjectURL(blob); var a=document.createElement("a");
+    a.href=u; a.download="portfolio.json"; a.click(); URL.revokeObjectURL(u);
+    msg("Downloaded — now commit it to data/portfolio.json");
+  };
+  window.pfCopy=function(){
+    var t=document.getElementById("pf-json").textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject())
+      .then(function(){msg("Copied ✓");},function(){msg("Select the text to copy");});
+  };
+  window.pfUpload=function(e){
+    var f=e.target.files[0]; if(!f) return; var rd=new FileReader();
+    rd.onload=function(){ try{ var d=JSON.parse(rd.result);
+      rows=Object.keys(d.holdings||{}).map(function(k){return {s:k,n:d.holdings[k].shares,c:d.holdings[k].avg_cost};});
+      document.getElementById("pf-cash").value=d.cash_pkr||0; render(); msg("Loaded "+rows.length+" holdings");
+    }catch(err){msg("Could not read that file");} };
+    rd.readAsText(f); e.target.value="";
+  };
+  render();
+})();
+</script>"""
+
+
+def _portfolio_form(rec: dict, meta: dict) -> str:
+    port = rec.get("portfolio", {}) or {}
+    holdings = [{"symbol": s, "shares": v.get("shares"), "avg_cost": v.get("avg_cost")}
+                for s, v in (port.get("holdings") or {}).items()]
+    picks = [{"symbol": b["symbol"], "shares": b["shares"], "price": b["price"]}
+             for b in rec.get("buys", [])]
+    data = {"holdings": holdings, "cash": port.get("cash_pkr", 0),
+            "picks": picks, "repo": meta.get("github_repo", "")}
+    blob = json.dumps(data).replace("</", "<\\/")
+    return _PF_FORM.replace("__PF_DATA__", blob)
+
+
 def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = None) -> str:
     cash = rec.get("cash_left_after_buys", 0)
     cash_note = (f'<div class="name" style="margin-top:8px">Cash left over after buys: '
@@ -238,6 +359,8 @@ def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = No
   {_market_card(rec.get('research', {}))}
 
   {_portfolio_card(rec.get('pnl', {}))}
+
+  {_portfolio_form(rec, meta)}
 
   {_performance_card(rec, history)}
 

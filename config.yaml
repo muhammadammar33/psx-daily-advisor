@@ -50,3 +50,6 @@ email:
 
 dashboard:
   title: "PSX Daily Advisor"
+  github_repo: "muhammadammar33/psx-daily-advisor"   # owner/repo — powers the
+                                                     # "paste into repo" link in
+                                                     # the portfolio editor

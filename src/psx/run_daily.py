@@ -188,6 +188,7 @@ def main() -> int:
     name_by_symbol = {q.symbol: q.name for q in quotes}
     pnl = compute_pnl(portfolio, price_by_symbol, name_by_symbol)
     rec["pnl"] = pnl
+    rec["portfolio"] = portfolio          # for the dashboard portfolio editor
     _log_portfolio_history(pnl, today)
 
     meta = {
@@ -198,6 +199,7 @@ def main() -> int:
         "compliant_count": len(compliant),
         "history_sessions": sessions,
         "version": __version__,
+        "github_repo": cfg.get("dashboard", {}).get("github_repo", ""),
     }
 
     # ---- research layer: market regime, sector strength, news ----------------

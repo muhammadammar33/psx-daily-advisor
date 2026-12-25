@@ -59,8 +59,14 @@ Labels may differ slightly as the app updates, but the flow is:
 
 ## Step 3 — Record the trade (so P&L tracking works)
 
-Your system only knows what you own if you tell it. Edit **`data/portfolio.json`**
-in your GitHub repo.
+Your system only knows what you own if you tell it.
+
+**Easiest — use the dashboard form.** On your dashboard, the **"Update your
+portfolio"** card lets you add rows (or click **"+ Add today's picks"**), then
+**Download portfolio.json** (or **Copy JSON**) and commit it — no hand-typed JSON.
+It runs entirely in your browser; nothing is sent anywhere.
+
+**Or edit the file by hand** — **`data/portfolio.json`** in your GitHub repo:
 
 1. Go to your repo → open **`data/portfolio.json`** → click the **pencil (Edit)**.
 2. Add your holding under `holdings`. Using the example (13 OGDC filled at an
