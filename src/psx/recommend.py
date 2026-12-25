@@ -116,6 +116,11 @@ def build_recommendation(
     picks_target = int(rules.get("picks_per_month", 2))
     per_pick = monthly_contribution / max(picks_target, 1)
 
+    # Only put real money into names whose fundamentals we can see (if required
+    # and we're in fundamentals mode). The watchlist still shows the rest.
+    require_fund = bool(rules.get("require_fundamentals_for_picks"))
+    fundamentals_mode = any(c.get("has_fundamentals") for c in scored)
+
     # Prefer distinct sectors for this month's picks (pass 1: new sectors only;
     # pass 2: allow a repeat sector only if we still can't fill the quota).
     picked_sectors: set[str] = set()
@@ -125,6 +130,8 @@ def build_recommendation(
                 break
             sym = c["symbol"]
             if any(b["symbol"] == sym for b in buys):
+                continue
+            if require_fund and fundamentals_mode and not c.get("has_fundamentals"):
                 continue
             price = price_by_symbol.get(sym)
             if not price or price <= 0:

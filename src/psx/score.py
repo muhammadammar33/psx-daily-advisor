@@ -52,6 +52,13 @@ def score_universe(candidates: list[dict], weights: dict[str, float]) -> list[di
     val_rank = _percentile_ranks(val_raw)
     inc_rank = _percentile_ranks(inc_raw)
 
+    # Are we in "fundamentals mode" (at least some companies have data)? If so,
+    # a company whose value/income we CAN'T see shouldn't float to the top on
+    # liquidity alone — give missing fundamentals a cautious below-median score
+    # rather than omitting them. Before any fundamentals exist, omit as before.
+    fundamentals_mode = bool(val_raw or inc_raw)
+    MISSING_FUND = 35.0
+
     for c in candidates:
         sym, ind = c["symbol"], c["ind"]
         subs: dict[str, float | None] = {}
@@ -64,15 +71,19 @@ def score_universe(candidates: list[dict], weights: dict[str, float]) -> list[di
         if sym in mom_raw:
             reasons.append(f"6-month price move {mom_raw[sym]:+.0f}% "
                            f"({'strong' if mom_rank[sym] >= 66 else 'weak' if mom_rank[sym] <= 33 else 'average'} vs market)")
-        # value / income (fundamentals — v1.1)
-        subs["value"] = val_rank.get(sym)
-        subs["income"] = inc_rank.get(sym)
+        # value / income (fundamentals). Missing data → cautious default in
+        # fundamentals mode (so unknowns don't outrank known-good names).
+        subs["value"] = val_rank.get(sym, MISSING_FUND if fundamentals_mode else None)
+        subs["income"] = inc_rank.get(sym, MISSING_FUND if fundamentals_mode else None)
         fund = c.get("fund") or {}
+        c["has_fundamentals"] = sym in val_raw or sym in inc_raw
         if sym in val_raw:
             reasons.append(f"P/E {fund['pe']:.1f} "
                            f"({'cheap' if val_rank[sym] >= 66 else 'pricey' if val_rank[sym] <= 33 else 'fair'} vs market)")
         if sym in inc_raw:
             reasons.append(f"dividend yield {fund['dividend_yield']:.1f}%")
+        elif fundamentals_mode and not c["has_fundamentals"]:
+            reasons.append("fundamentals not available — treated cautiously")
         # liquidity (relative)
         subs["liquidity"] = liq_rank.get(sym)
         if sym in liq_raw:
@@ -80,9 +91,10 @@ def score_universe(candidates: list[dict], weights: dict[str, float]) -> list[di
                     else "thinly traded" if liq_rank[sym] <= 33 else "moderately liquid")
             reasons.append(f"{tier} (easy to buy/sell)")
 
-        # If neither trend nor momentum has data yet, say so plainly rather than
-        # implying a conviction the data can't yet support.
-        if subs["trend"] is None and subs["momentum"] is None:
+        # If none of trend, momentum or fundamentals has data yet, say so plainly
+        # rather than implying a conviction the data can't yet support.
+        if (subs["trend"] is None and subs["momentum"] is None
+                and not c.get("has_fundamentals")):
             reasons.append("ranked on size/liquidity while price history builds")
 
         c["subscores"] = subs

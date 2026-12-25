@@ -1,0 +1,2183 @@
+{
+  "generated_utc": "2026-12-25T05:59:00.305Z",
+  "count": 272,
+  "count_with_data": 180,
+  "stocks": {
+    "ACPL": {
+      "dividend_yield": 0.41,
+      "eps": 26.63,
+      "pe": 9.2,
+      "price_to_book": 1.31,
+      "high_52w": 301.07,
+      "low_52w": 205
+    },
+    "ADAMS": {
+      "dividend_yield": 4.49,
+      "eps": -5.93,
+      "pe": -15.02,
+      "price_to_book": 0.25,
+      "high_52w": 97.5,
+      "low_52w": 57.25
+    },
+    "ABOT": {
+      "dividend_yield": 3.88,
+      "eps": 94.84,
+      "pe": 10.86,
+      "price_to_book": 2.9,
+      "high_52w": 1.27,
+      "low_52w": 821
+    },
+    "AABS": {
+      "dividend_yield": 6.05,
+      "eps": 42.71,
+      "pe": 17.61,
+      "price_to_book": 1.52,
+      "high_52w": 1.1,
+      "low_52w": 650
+    },
+    "AGTL": {
+      "dividend_yield": 0,
+      "eps": 55.71,
+      "pe": 7.51,
+      "price_to_book": 1.99,
+      "high_52w": 455.5,
+      "low_52w": 288
+    },
+    "AHTM": {
+      "dividend_yield": 0.91,
+      "eps": 8.83,
+      "pe": 9.35,
+      "price_to_book": 0.29,
+      "high_52w": 134.15,
+      "low_52w": 60
+    },
+    "AGP": {
+      "dividend_yield": 5.45,
+      "eps": 12.68,
+      "pe": 11.56,
+      "price_to_book": 2.69,
+      "high_52w": 258.67,
+      "low_52w": 145.65
+    },
+    "AGIL": {
+      "dividend_yield": 4.12,
+      "eps": 35.57,
+      "pe": 3.42,
+      "price_to_book": 0.59,
+      "high_52w": 198,
+      "low_52w": 120
+    },
+    "ALNRS": {
+      "dividend_yield": 3.18,
+      "eps": 8.19,
+      "pe": 15.38,
+      "price_to_book": 0.36,
+      "high_52w": 144.99,
+      "low_52w": 107.16
+    },
+    "ANL": {
+      "dividend_yield": 0,
+      "eps": 1.73,
+      "pe": 5.19,
+      "price_to_book": 0.28,
+      "high_52w": 13.06,
+      "low_52w": 8.01
+    },
+    "AIRLINK": {
+      "dividend_yield": 0,
+      "eps": 14.18,
+      "pe": 6.72,
+      "price_to_book": 1.62,
+      "high_52w": 199,
+      "low_52w": 92.5
+    },
+    "ARPL": {
+      "dividend_yield": 14.84,
+      "eps": 56.72,
+      "pe": 6.53,
+      "price_to_book": 2.95,
+      "high_52w": 466.25,
+      "low_52w": 325
+    },
+    "APL": {
+      "dividend_yield": 10.65,
+      "eps": 159.03,
+      "pe": 3.54,
+      "price_to_book": 0.85,
+      "high_52w": 646,
+      "low_52w": 485
+    },
+    "ANTM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 85.78,
+      "low_52w": 20.81
+    },
+    "ASL": {
+      "dividend_yield": 0,
+      "eps": 1.26,
+      "pe": 10.97,
+      "price_to_book": 1.12,
+      "high_52w": 18.4,
+      "low_52w": 8.51
+    },
+    "ARCTM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 83.98,
+      "low_52w": 24.14
+    },
+    "ATBA": {
+      "dividend_yield": 0,
+      "eps": -21.63,
+      "pe": -7.05,
+      "price_to_book": 0.74,
+      "high_52w": 265,
+      "low_52w": 150.01
+    },
+    "ATRL": {
+      "dividend_yield": 2.12,
+      "eps": 409.14,
+      "pe": 2.02,
+      "price_to_book": 0.43,
+      "high_52w": 1.25,
+      "low_52w": 646.35
+    },
+    "ASHT": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 70,
+      "low_52w": 13.64
+    },
+    "ASTM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 170,
+      "low_52w": 12
+    },
+    "AVN": {
+      "dividend_yield": 4.22,
+      "eps": -0.63,
+      "pe": -37.53,
+      "price_to_book": 0.74,
+      "high_52w": 45.51,
+      "low_52w": 23.01
+    },
+    "BAFS": {
+      "dividend_yield": 0.26,
+      "eps": -11.24,
+      "pe": -68.69,
+      "price_to_book": 4.02,
+      "high_52w": 890,
+      "low_52w": 181.01
+    },
+    "BCL": {
+      "dividend_yield": 0,
+      "eps": 5.99,
+      "pe": 15.81,
+      "price_to_book": 2.67,
+      "high_52w": 133.38,
+      "low_52w": 56.02
+    },
+    "BERG": {
+      "dividend_yield": 5.25,
+      "eps": 12.57,
+      "pe": 7.58,
+      "price_to_book": 0.52,
+      "high_52w": 174.1,
+      "low_52w": 80.65
+    },
+    "BBFL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 54.9,
+      "low_52w": 32.11
+    },
+    "BECO": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 6.71,
+      "low_52w": 3.77
+    },
+    "BFAGRO": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 45.4,
+      "low_52w": 25.11
+    },
+    "BHAT": {
+      "dividend_yield": 0,
+      "eps": 556.57,
+      "pe": 1.84,
+      "price_to_book": 0.25,
+      "high_52w": 1.41,
+      "low_52w": 726.06
+    },
+    "BIPL": {
+      "dividend_yield": 11.54,
+      "eps": 3.62,
+      "pe": 6.58,
+      "price_to_book": 0.56,
+      "high_52w": 34.63,
+      "low_52w": 22.32
+    },
+    "BFMOD": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 38.84,
+      "low_52w": 14.3
+    },
+    "BFBIO": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": null,
+      "low_52w": null
+    },
+    "BNL": {
+      "dividend_yield": 0,
+      "eps": -0.03,
+      "pe": -179.8,
+      "price_to_book": 1.31,
+      "high_52w": 13.05,
+      "low_52w": 4.8
+    },
+    "BNWM": {
+      "dividend_yield": 0,
+      "eps": -22.74,
+      "pe": -2.78,
+      "price_to_book": 0.19,
+      "high_52w": 73.51,
+      "low_52w": 50
+    },
+    "BTL": {
+      "dividend_yield": 0,
+      "eps": 141.7,
+      "pe": 6.23,
+      "price_to_book": 0.65,
+      "high_52w": 1.58,
+      "low_52w": 275.01
+    },
+    "BUXL": {
+      "dividend_yield": 0,
+      "eps": -23.81,
+      "pe": -12.41,
+      "price_to_book": 2.88,
+      "high_52w": 1.2,
+      "low_52w": 137
+    },
+    "BLUEX": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 80.85,
+      "low_52w": 4.9
+    },
+    "BPL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 132.88,
+      "low_52w": 20.01
+    },
+    "BWHL": {
+      "dividend_yield": 9.05,
+      "eps": 23.35,
+      "pe": 9.46,
+      "price_to_book": 1.25,
+      "high_52w": 257.92,
+      "low_52w": 168.13
+    },
+    "CCM": {
+      "dividend_yield": 0,
+      "eps": 2.76,
+      "pe": 16.92,
+      "price_to_book": 0.15,
+      "high_52w": 64.96,
+      "low_52w": 34.4
+    },
+    "CEPB": {
+      "dividend_yield": 0,
+      "eps": -0.64,
+      "pe": -33.68,
+      "price_to_book": 0.66,
+      "high_52w": 46.7,
+      "low_52w": 21.1
+    },
+    "CHCC": {
+      "dividend_yield": 1.96,
+      "eps": 37.99,
+      "pe": 7.38,
+      "price_to_book": 1.31,
+      "high_52w": 365,
+      "low_52w": 225
+    },
+    "CFL": {
+      "dividend_yield": 0,
+      "eps": -36.8,
+      "pe": -2.38,
+      "price_to_book": 0.3,
+      "high_52w": 110.45,
+      "low_52w": 46
+    },
+    "CLOV": {
+      "dividend_yield": 0,
+      "eps": 0.91,
+      "pe": 5.98,
+      "price_to_book": 2.52,
+      "high_52w": 88.64,
+      "low_52w": 5.25
+    },
+    "CNERGY": {
+      "dividend_yield": 0,
+      "eps": 4.49,
+      "pe": 2.3,
+      "price_to_book": 0.24,
+      "high_52w": 15.75,
+      "low_52w": 5.87
+    },
+    "COLG": {
+      "dividend_yield": 4.91,
+      "eps": 78.24,
+      "pe": 16.67,
+      "price_to_book": 8.32,
+      "high_52w": 1.32,
+      "low_52w": 1.02
+    },
+    "CPHL": {
+      "dividend_yield": 0,
+      "eps": 3.66,
+      "pe": 16.4,
+      "price_to_book": 1.24,
+      "high_52w": 93.99,
+      "low_52w": 56.11
+    },
+    "CPPL": {
+      "dividend_yield": 5.18,
+      "eps": 16.08,
+      "pe": 4.81,
+      "price_to_book": 0.4,
+      "high_52w": 117.8,
+      "low_52w": 64.79
+    },
+    "CRTM": {
+      "dividend_yield": 0,
+      "eps": 0.87,
+      "pe": 69.22,
+      "price_to_book": 0.41,
+      "high_52w": 96.5,
+      "low_52w": 16.6
+    },
+    "CSAP": {
+      "dividend_yield": 7.02,
+      "eps": 10.83,
+      "pe": 7.23,
+      "price_to_book": 0.63,
+      "high_52w": 143.5,
+      "low_52w": 77.1
+    },
+    "DCL": {
+      "dividend_yield": 0,
+      "eps": -0.06,
+      "pe": -162.28,
+      "price_to_book": 0.15,
+      "high_52w": 13.6,
+      "low_52w": 6.61
+    },
+    "DADX": {
+      "dividend_yield": 0,
+      "eps": 49.1,
+      "pe": 3.12,
+      "price_to_book": 1.85,
+      "high_52w": 199.95,
+      "low_52w": 42.75
+    },
+    "CWHC": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 129.07,
+      "low_52w": 12.5
+    },
+    "DCR": {
+      "dividend_yield": 6.7,
+      "eps": 5.75,
+      "pe": 6.77,
+      "price_to_book": 1.04,
+      "high_52w": 41.98,
+      "low_52w": 33
+    },
+    "DAAG": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 179,
+      "low_52w": 52
+    },
+    "DGKC": {
+      "dividend_yield": 0.52,
+      "eps": 28.02,
+      "pe": 6.82,
+      "price_to_book": 0.68,
+      "high_52w": 250,
+      "low_52w": 145.1
+    },
+    "DINT": {
+      "dividend_yield": 0,
+      "eps": 7.75,
+      "pe": 7.72,
+      "price_to_book": 0.29,
+      "high_52w": 95.13,
+      "low_52w": 41.36
+    },
+    "DFSM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 35.24,
+      "low_52w": 3.75
+    },
+    "DYNO": {
+      "dividend_yield": 7.21,
+      "eps": 42.43,
+      "pe": 5.07,
+      "price_to_book": 0.73,
+      "high_52w": 366.9,
+      "low_52w": 207.1
+    },
+    "ECOP": {
+      "dividend_yield": 7.47,
+      "eps": 8.12,
+      "pe": 4.94,
+      "price_to_book": 0.94,
+      "high_52w": 69.7,
+      "low_52w": 33.82
+    },
+    "DOL": {
+      "dividend_yield": 13.21,
+      "eps": 2.37,
+      "pe": 12.76,
+      "price_to_book": 1.64,
+      "high_52w": 35,
+      "low_52w": 25.36
+    },
+    "DMC": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 351.9,
+      "low_52w": 105.51
+    },
+    "EFERT": {
+      "dividend_yield": 5.91,
+      "eps": 18.42,
+      "pe": 12.16,
+      "price_to_book": 5.91,
+      "high_52w": 263.3,
+      "low_52w": 180.01
+    },
+    "ELCM": {
+      "dividend_yield": 0,
+      "eps": -32.81,
+      "pe": -8.78,
+      "price_to_book": 2.85,
+      "high_52w": 369.99,
+      "low_52w": 126.01
+    },
+    "ENGROH": {
+      "dividend_yield": 0,
+      "eps": 36.13,
+      "pe": 8.22,
+      "price_to_book": null,
+      "high_52w": 314.89,
+      "low_52w": 226
+    },
+    "EPCL": {
+      "dividend_yield": 0,
+      "eps": -0.15,
+      "pe": -228.47,
+      "price_to_book": 1.46,
+      "high_52w": 39.32,
+      "low_52w": 27.71
+    },
+    "EPQL": {
+      "dividend_yield": 12.02,
+      "eps": 2.12,
+      "pe": 11.79,
+      "price_to_book": 0.7,
+      "high_52w": 33.2,
+      "low_52w": 22.3
+    },
+    "EXIDE": {
+      "dividend_yield": 1.32,
+      "eps": 19.05,
+      "pe": 19.9,
+      "price_to_book": 0.4,
+      "high_52w": 684.49,
+      "low_52w": 355.15
+    },
+    "EMCO": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 67.1,
+      "low_52w": 29.1
+    },
+    "FABL": {
+      "dividend_yield": 7.15,
+      "eps": 14.89,
+      "pe": 6.1,
+      "price_to_book": 1.16,
+      "high_52w": 106,
+      "low_52w": 75.83
+    },
+    "FATIMA": {
+      "dividend_yield": 6.47,
+      "eps": 20.53,
+      "pe": 7.16,
+      "price_to_book": 1.59,
+      "high_52w": 192.8,
+      "low_52w": 120
+    },
+    "FCCL": {
+      "dividend_yield": 2.62,
+      "eps": 7.28,
+      "pe": 7.88,
+      "price_to_book": 1.43,
+      "high_52w": 63.86,
+      "low_52w": 36.26
+    },
+    "FCEPL": {
+      "dividend_yield": 2.44,
+      "eps": 9.21,
+      "pe": 15.54,
+      "price_to_book": 5.29,
+      "high_52w": 163.75,
+      "low_52w": 63.86
+    },
+    "FANM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 17.11,
+      "low_52w": 4.25
+    },
+    "FECTC": {
+      "dividend_yield": 4.71,
+      "eps": 11.3,
+      "pe": 7.52,
+      "price_to_book": 0.82,
+      "high_52w": 168,
+      "low_52w": 72
+    },
+    "FCL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 29.75,
+      "low_52w": 19.65
+    },
+    "FEROZ": {
+      "dividend_yield": 1.59,
+      "eps": 23.96,
+      "pe": 14.4,
+      "price_to_book": 1.11,
+      "high_52w": 475,
+      "low_52w": 293.01
+    },
+    "FECM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 30.07,
+      "low_52w": 11.75
+    },
+    "FFC": {
+      "dividend_yield": 8.69,
+      "eps": 63.91,
+      "pe": 9,
+      "price_to_book": 2.9,
+      "high_52w": 685,
+      "low_52w": 470.06
+    },
+    "FEM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": null,
+      "low_52w": null
+    },
+    "FFL": {
+      "dividend_yield": 0,
+      "eps": 0.35,
+      "pe": 40.51,
+      "price_to_book": 3.12,
+      "high_52w": 23.93,
+      "low_52w": 12.2
+    },
+    "FHAM": {
+      "dividend_yield": 7.95,
+      "eps": 6.95,
+      "pe": 4.07,
+      "price_to_book": 0.5,
+      "high_52w": 35.5,
+      "low_52w": 26.01
+    },
+    "FIBLM": {
+      "dividend_yield": 0,
+      "eps": 0.49,
+      "pe": 30.83,
+      "price_to_book": 1.26,
+      "high_52w": 25.48,
+      "low_52w": 9.12
+    },
+    "FPJM": {
+      "dividend_yield": 0,
+      "eps": -2.77,
+      "pe": -5.6,
+      "price_to_book": -1.03,
+      "high_52w": 32.92,
+      "low_52w": 4.82
+    },
+    "FLYNG": {
+      "dividend_yield": 0,
+      "eps": 1.03,
+      "pe": 40.47,
+      "price_to_book": 2.04,
+      "high_52w": 59.21,
+      "low_52w": 30
+    },
+    "FFLM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 27.23,
+      "low_52w": 4.4
+    },
+    "FIMM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 347,
+      "low_52w": 173.26
+    },
+    "FRSM": {
+      "dividend_yield": 0,
+      "eps": 10.06,
+      "pe": 3.99,
+      "price_to_book": 0.72,
+      "high_52w": 63.2,
+      "low_52w": 34.22
+    },
+    "FTMM": {
+      "dividend_yield": 6.07,
+      "eps": 0.59,
+      "pe": 41.74,
+      "price_to_book": 1.68,
+      "high_52w": 29.36,
+      "low_52w": 11.14
+    },
+    "FZCM": {
+      "dividend_yield": 5.11,
+      "eps": 97.89,
+      "pe": 3,
+      "price_to_book": 0.12,
+      "high_52w": 350,
+      "low_52w": 185.52
+    },
+    "FRCL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 128.08,
+      "low_52w": 57.11
+    },
+    "FPRM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 34.44,
+      "low_52w": 9.31
+    },
+    "GADT": {
+      "dividend_yield": 1.73,
+      "eps": 114.46,
+      "pe": 2.52,
+      "price_to_book": 0.29,
+      "high_52w": 374,
+      "low_52w": 215
+    },
+    "GAL": {
+      "dividend_yield": 2.42,
+      "eps": 127.56,
+      "pe": 3.89,
+      "price_to_book": 1.2,
+      "high_52w": 672.97,
+      "low_52w": 291
+    },
+    "GAMON": {
+      "dividend_yield": 0,
+      "eps": null,
+      "pe": 0,
+      "price_to_book": 0.88,
+      "high_52w": 29.99,
+      "low_52w": 13.66
+    },
+    "FTSM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 65.08,
+      "low_52w": 13
+    },
+    "GATI": {
+      "dividend_yield": 0,
+      "eps": -1.47,
+      "pe": -58.08,
+      "price_to_book": 0.76,
+      "high_52w": 129,
+      "low_52w": 62.55
+    },
+    "GATM": {
+      "dividend_yield": 0,
+      "eps": -0.01,
+      "pe": -2.56,
+      "price_to_book": 0.3,
+      "high_52w": 33.9,
+      "low_52w": 16.5
+    },
+    "GCIL": {
+      "dividend_yield": 0,
+      "eps": 5.82,
+      "pe": 5.21,
+      "price_to_book": null,
+      "high_52w": 40.6,
+      "low_52w": 24.95
+    },
+    "GCWL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 25.15,
+      "low_52w": 9.61
+    },
+    "GDL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 33,
+      "low_52w": 16.01
+    },
+    "GEMMEL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 77,
+      "low_52w": 19.1
+    },
+    "GEMPACRA": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 50.95,
+      "low_52w": 25.61
+    },
+    "GGGL": {
+      "dividend_yield": 0,
+      "eps": 0.59,
+      "pe": 12.68,
+      "price_to_book": 0.46,
+      "high_52w": 11.81,
+      "low_52w": 6.7
+    },
+    "GGL": {
+      "dividend_yield": 0,
+      "eps": 3.84,
+      "pe": 4.96,
+      "price_to_book": 0.63,
+      "high_52w": 27.7,
+      "low_52w": 14.1
+    },
+    "GFIL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 35.18,
+      "low_52w": 12.26
+    },
+    "GHGL": {
+      "dividend_yield": 10.82,
+      "eps": 7.63,
+      "pe": 4.84,
+      "price_to_book": 0.86,
+      "high_52w": 45.1,
+      "low_52w": 27.78
+    },
+    "GLAXO": {
+      "dividend_yield": 5.79,
+      "eps": 34.49,
+      "pe": 9.51,
+      "price_to_book": 3,
+      "high_52w": 459.27,
+      "low_52w": 293.09
+    },
+    "GHNI": {
+      "dividend_yield": 1.09,
+      "eps": 186.47,
+      "pe": 5.89,
+      "price_to_book": 1.88,
+      "high_52w": 1.37,
+      "low_52w": 590
+    },
+    "GOC": {
+      "dividend_yield": 1.07,
+      "eps": 7.24,
+      "pe": 25.68,
+      "price_to_book": 1.84,
+      "high_52w": 390,
+      "low_52w": 77
+    },
+    "GTYR": {
+      "dividend_yield": 0,
+      "eps": -11.66,
+      "pe": -1.96,
+      "price_to_book": 0.51,
+      "high_52w": 45.3,
+      "low_52w": 22.26
+    },
+    "GWLC": {
+      "dividend_yield": 3.57,
+      "eps": 5.19,
+      "pe": 8.09,
+      "price_to_book": 0.53,
+      "high_52w": 69.2,
+      "low_52w": 38.75
+    },
+    "GVGL": {
+      "dividend_yield": 4.45,
+      "eps": 6.7,
+      "pe": 6.71,
+      "price_to_book": 1.24,
+      "high_52w": 70,
+      "low_52w": 43.65
+    },
+    "HALEON": {
+      "dividend_yield": 4.49,
+      "eps": 55.66,
+      "pe": 12.01,
+      "price_to_book": 4.71,
+      "high_52w": 1.01,
+      "low_52w": 650
+    },
+    "HINOON": {
+      "dividend_yield": 5.16,
+      "eps": 78.55,
+      "pe": 12.35,
+      "price_to_book": 3.72,
+      "high_52w": 1.1,
+      "low_52w": 755.56
+    },
+    "HCAR": {
+      "dividend_yield": 4.78,
+      "eps": 39.19,
+      "pe": 4.8,
+      "price_to_book": 0.96,
+      "high_52w": 286,
+      "low_52w": 147.5
+    },
+    "HAEL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 37.96,
+      "low_52w": 14.91
+    },
+    "HPL": {
+      "dividend_yield": 6.07,
+      "eps": 362.55,
+      "pe": 10.91,
+      "price_to_book": 4.54,
+      "high_52w": 4.8,
+      "low_52w": 3.6
+    },
+    "HRPL": {
+      "dividend_yield": 0,
+      "eps": -3.11,
+      "pe": -7.03,
+      "price_to_book": 1.11,
+      "high_52w": 27.74,
+      "low_52w": 16.3
+    },
+    "HINO": {
+      "dividend_yield": 3.62,
+      "eps": 22.88,
+      "pe": 13.18,
+      "price_to_book": 1.18,
+      "high_52w": 509.89,
+      "low_52w": 264.69
+    },
+    "HTL": {
+      "dividend_yield": 3.27,
+      "eps": 5.75,
+      "pe": 6.12,
+      "price_to_book": 0.69,
+      "high_52w": 66.5,
+      "low_52w": 31.01
+    },
+    "HUBC": {
+      "dividend_yield": 9.65,
+      "eps": 39.15,
+      "pe": 5.29,
+      "price_to_book": 1.08,
+      "high_52w": 249.99,
+      "low_52w": 186.1
+    },
+    "IBFL": {
+      "dividend_yield": 0,
+      "eps": -3,
+      "pe": -80.44,
+      "price_to_book": 1.3,
+      "high_52w": 397.32,
+      "low_52w": 176.55
+    },
+    "IBLHL": {
+      "dividend_yield": 0,
+      "eps": 2.18,
+      "pe": 17.93,
+      "price_to_book": 1.48,
+      "high_52w": 72.9,
+      "low_52w": 36
+    },
+    "ICCI": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 30.7,
+      "low_52w": 8.61
+    },
+    "IDEAL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": null,
+      "low_52w": null
+    },
+    "ILP": {
+      "dividend_yield": 4.08,
+      "eps": 10.12,
+      "pe": 9.68,
+      "price_to_book": 1.98,
+      "high_52w": 110.5,
+      "low_52w": 68.16
+    },
+    "ICL": {
+      "dividend_yield": 3.13,
+      "eps": 16.54,
+      "pe": 7.72,
+      "price_to_book": 1.07,
+      "high_52w": 169.5,
+      "low_52w": 110.03
+    },
+    "IDRT": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 68.08,
+      "low_52w": 20.15
+    },
+    "IMAGE": {
+      "dividend_yield": 4.75,
+      "eps": 2.49,
+      "pe": 8.45,
+      "price_to_book": 0.99,
+      "high_52w": 28.45,
+      "low_52w": 19
+    },
+    "IPAK": {
+      "dividend_yield": 6.95,
+      "eps": 6.66,
+      "pe": 4.32,
+      "price_to_book": 1.35,
+      "high_52w": 44.29,
+      "low_52w": 22.35
+    },
+    "ISL": {
+      "dividend_yield": 6.23,
+      "eps": 12.09,
+      "pe": 6.64,
+      "price_to_book": 1.2,
+      "high_52w": 116.2,
+      "low_52w": 65.45
+    },
+    "INIL": {
+      "dividend_yield": 5.06,
+      "eps": 31.95,
+      "pe": 4.33,
+      "price_to_book": 0.51,
+      "high_52w": 206.99,
+      "low_52w": 127.3
+    },
+    "IREIT": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 10.47,
+      "low_52w": 7.26
+    },
+    "ISIL": {
+      "dividend_yield": 0.29,
+      "eps": 57.19,
+      "pe": 29.87,
+      "price_to_book": 3.91,
+      "high_52w": 2.17,
+      "low_52w": 1.58
+    },
+    "ITTEFAQ": {
+      "dividend_yield": 0,
+      "eps": -2.12,
+      "pe": -3.62,
+      "price_to_book": 0.4,
+      "high_52w": 11.3,
+      "low_52w": 5.75
+    },
+    "ITANZ": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 53.96,
+      "low_52w": 3.78
+    },
+    "JSML": {
+      "dividend_yield": 0,
+      "eps": 3.91,
+      "pe": 13.32,
+      "price_to_book": 0.19,
+      "high_52w": 147.5,
+      "low_52w": 45.31
+    },
+    "JVDC": {
+      "dividend_yield": 4.56,
+      "eps": 10.17,
+      "pe": 12.94,
+      "price_to_book": 1.62,
+      "high_52w": 163.9,
+      "low_52w": 88.5
+    },
+    "JATM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 93.9,
+      "low_52w": 14.61
+    },
+    "JDMT": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 199.89,
+      "low_52w": 60.1
+    },
+    "KOHE": {
+      "dividend_yield": 0,
+      "eps": 5.99,
+      "pe": 2.45,
+      "price_to_book": 0.48,
+      "high_52w": 18.77,
+      "low_52w": 12.33
+    },
+    "KOHTM": {
+      "dividend_yield": 1.68,
+      "eps": 14.99,
+      "pe": 5.95,
+      "price_to_book": 0.37,
+      "high_52w": 210,
+      "low_52w": 40
+    },
+    "KCL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 288,
+      "low_52w": 115.02
+    },
+    "KHYT": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 2.27,
+      "low_52w": 1.13
+    },
+    "KPUS": {
+      "dividend_yield": 0,
+      "eps": 5.68,
+      "pe": 170.13,
+      "price_to_book": 3.86,
+      "high_52w": 2.85,
+      "low_52w": 117.01
+    },
+    "KSBP": {
+      "dividend_yield": 0.47,
+      "eps": 7.81,
+      "pe": 27.42,
+      "price_to_book": 1.49,
+      "high_52w": 263.98,
+      "low_52w": 155.2
+    },
+    "KTML": {
+      "dividend_yield": 0,
+      "eps": 7.01,
+      "pe": 5.92,
+      "price_to_book": 0.6,
+      "high_52w": 69.24,
+      "low_52w": 37
+    },
+    "LCI": {
+      "dividend_yield": 6.09,
+      "eps": 19.97,
+      "pe": 8.63,
+      "price_to_book": 1.36,
+      "high_52w": 311,
+      "low_52w": 170.5
+    },
+    "LOADS": {
+      "dividend_yield": 0,
+      "eps": 1.23,
+      "pe": 8.97,
+      "price_to_book": 0.75,
+      "high_52w": 20.63,
+      "low_52w": 10.93
+    },
+    "LUCK": {
+      "dividend_yield": 1.24,
+      "eps": 60.53,
+      "pe": 6.65,
+      "price_to_book": 1.33,
+      "high_52w": 516.88,
+      "low_52w": 339
+    },
+    "LEUL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 310,
+      "low_52w": 25.76
+    },
+    "LIVEN": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 57.64,
+      "low_52w": 27.82
+    },
+    "LPGL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 124.99,
+      "low_52w": 63
+    },
+    "MACFL": {
+      "dividend_yield": 0,
+      "eps": 4.04,
+      "pe": 10.95,
+      "price_to_book": 1.08,
+      "high_52w": 136.26,
+      "low_52w": 19.52
+    },
+    "MARI": {
+      "dividend_yield": 4.02,
+      "eps": 77.16,
+      "pe": 8.71,
+      "price_to_book": 2.51,
+      "high_52w": 761.9,
+      "low_52w": 544.56
+    },
+    "MERIT": {
+      "dividend_yield": 0,
+      "eps": -1.95,
+      "pe": -4.2,
+      "price_to_book": 0.7,
+      "high_52w": 13.7,
+      "low_52w": 7.1
+    },
+    "MACTER": {
+      "dividend_yield": 0,
+      "eps": 2.74,
+      "pe": 15.96,
+      "price_to_book": 2.34,
+      "high_52w": 364.97,
+      "low_52w": 42
+    },
+    "MIRKS": {
+      "dividend_yield": 0,
+      "eps": -8.67,
+      "pe": -3.32,
+      "price_to_book": 0.74,
+      "high_52w": 42.4,
+      "low_52w": 22.28
+    },
+    "MLCF": {
+      "dividend_yield": 0,
+      "eps": 12.28,
+      "pe": 8,
+      "price_to_book": 1.19,
+      "high_52w": 125,
+      "low_52w": 71
+    },
+    "MIIETF": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 20.83,
+      "low_52w": 14.21
+    },
+    "MRNS": {
+      "dividend_yield": 8.65,
+      "eps": 5.73,
+      "pe": 10.07,
+      "price_to_book": 0.9,
+      "high_52w": 94.01,
+      "low_52w": 52.32
+    },
+    "MFFL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 210,
+      "low_52w": 130.01
+    },
+    "MSOT": {
+      "dividend_yield": 0.81,
+      "eps": 12.18,
+      "pe": 10.11,
+      "price_to_book": 0.4,
+      "high_52w": 212.33,
+      "low_52w": 45
+    },
+    "MTL": {
+      "dividend_yield": 7.1,
+      "eps": 20.74,
+      "pe": 14.27,
+      "price_to_book": 10.54,
+      "high_52w": 636.99,
+      "low_52w": 271.01
+    },
+    "MSCL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 46.53,
+      "low_52w": 12.05
+    },
+    "MUGHAL": {
+      "dividend_yield": 3.46,
+      "eps": 3.99,
+      "pe": 14.51,
+      "price_to_book": 0.53,
+      "high_52w": 107.45,
+      "low_52w": 56.96
+    },
+    "NCPL": {
+      "dividend_yield": 6.2,
+      "eps": 6.77,
+      "pe": 5.95,
+      "price_to_book": 0.58,
+      "high_52w": 89.48,
+      "low_52w": 39.14
+    },
+    "NESTLE": {
+      "dividend_yield": 7.96,
+      "eps": 389.75,
+      "pe": 18.25,
+      "price_to_book": 22.21,
+      "high_52w": 8.64,
+      "low_52w": 6.8
+    },
+    "NETSOL": {
+      "dividend_yield": 1.36,
+      "eps": 30.06,
+      "pe": 3.67,
+      "price_to_book": 0.73,
+      "high_52w": 148.25,
+      "low_52w": 87.66
+    },
+    "MZNPETF": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 25.29,
+      "low_52w": 16.24
+    },
+    "NML": {
+      "dividend_yield": 1.66,
+      "eps": 44.1,
+      "pe": 2.73,
+      "price_to_book": 0.23,
+      "high_52w": 208.4,
+      "low_52w": 115.5
+    },
+    "MWMP": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 103,
+      "low_52w": 36
+    },
+    "NRL": {
+      "dividend_yield": 0,
+      "eps": 208.95,
+      "pe": 1.92,
+      "price_to_book": 0.47,
+      "high_52w": 688.88,
+      "low_52w": 259
+    },
+    "NRSL": {
+      "dividend_yield": 4.19,
+      "eps": 4.21,
+      "pe": 8.5,
+      "price_to_book": 1.23,
+      "high_52w": 48.88,
+      "low_52w": 20.6
+    },
+    "NSRM": {
+      "dividend_yield": 0,
+      "eps": 4.24,
+      "pe": 49.6,
+      "price_to_book": 1.9,
+      "high_52w": 362.31,
+      "low_52w": 92.02
+    },
+    "NNAR": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 23.65,
+      "low_52w": 20.01
+    },
+    "NOVENTRA": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 34.3,
+      "low_52w": 18.41
+    },
+    "OGDC": {
+      "dividend_yield": 6.63,
+      "eps": 61.05,
+      "pe": 4.57,
+      "price_to_book": 0.76,
+      "high_52w": 352,
+      "low_52w": 250
+    },
+    "OLPM": {
+      "dividend_yield": 9.69,
+      "eps": 3.57,
+      "pe": 7.22,
+      "price_to_book": 0.9,
+      "high_52w": 27.89,
+      "low_52w": 19
+    },
+    "OCTOPUS": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 46.29,
+      "low_52w": 22.36
+    },
+    "PAEL": {
+      "dividend_yield": 0,
+      "eps": 4.47,
+      "pe": 6.32,
+      "price_to_book": 0.49,
+      "high_52w": 64.6,
+      "low_52w": 28.01
+    },
+    "OML": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": null,
+      "low_52w": null
+    },
+    "ORM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 16.5,
+      "low_52w": 9.2
+    },
+    "OTSU": {
+      "dividend_yield": 0,
+      "eps": 40.46,
+      "pe": 11.34,
+      "price_to_book": 4.27,
+      "high_52w": 529,
+      "low_52w": 261
+    },
+    "PAKOXY": {
+      "dividend_yield": 0,
+      "eps": 31.21,
+      "pe": 11.21,
+      "price_to_book": 2.13,
+      "high_52w": 395.98,
+      "low_52w": 225.6
+    },
+    "PAKD": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 176.25,
+      "low_52w": 85.01
+    },
+    "PIBTL": {
+      "dividend_yield": 0,
+      "eps": 1.98,
+      "pe": 6.13,
+      "price_to_book": 1.1,
+      "high_52w": 22.97,
+      "low_52w": 11.51
+    },
+    "PICT": {
+      "dividend_yield": 0,
+      "eps": -1.37,
+      "pe": -30.82,
+      "price_to_book": 3.44,
+      "high_52w": 61.5,
+      "low_52w": 23.65
+    },
+    "PIOC": {
+      "dividend_yield": 0,
+      "eps": 33.15,
+      "pe": 7.72,
+      "price_to_book": 1.12,
+      "high_52w": 416,
+      "low_52w": 200.01
+    },
+    "PKGS": {
+      "dividend_yield": 2.53,
+      "eps": 31.83,
+      "pe": 19.87,
+      "price_to_book": 0.83,
+      "high_52w": 855,
+      "low_52w": 580.2
+    },
+    "PAKQATAR": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 29.4,
+      "low_52w": 14.11
+    },
+    "POWER": {
+      "dividend_yield": 0,
+      "eps": 3.05,
+      "pe": 6.45,
+      "price_to_book": 1.06,
+      "high_52w": 24.45,
+      "low_52w": 14.71
+    },
+    "PPL": {
+      "dividend_yield": 6.01,
+      "eps": 37.81,
+      "pe": 5.28,
+      "price_to_book": 0.68,
+      "high_52w": 284.6,
+      "low_52w": 186.9
+    },
+    "PIM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 209.97,
+      "low_52w": 16.16
+    },
+    "PPP": {
+      "dividend_yield": 5.51,
+      "eps": 19.19,
+      "pe": 7.56,
+      "price_to_book": 0.61,
+      "high_52w": 198,
+      "low_52w": 91
+    },
+    "PREMA": {
+      "dividend_yield": 0,
+      "eps": 3.71,
+      "pe": 7.96,
+      "price_to_book": 0.99,
+      "high_52w": 44,
+      "low_52w": 23
+    },
+    "POML": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 246.11,
+      "low_52w": 113.11
+    },
+    "PRL": {
+      "dividend_yield": 0,
+      "eps": 45.6,
+      "pe": 1.59,
+      "price_to_book": 0.8,
+      "high_52w": 114.5,
+      "low_52w": 23.2
+    },
+    "PSO": {
+      "dividend_yield": 2.92,
+      "eps": 94.52,
+      "pe": 3.62,
+      "price_to_book": 0.52,
+      "high_52w": 506.75,
+      "low_52w": 320.11
+    },
+    "PSYL": {
+      "dividend_yield": 0,
+      "eps": 6.26,
+      "pe": 43.36,
+      "price_to_book": 6.69,
+      "high_52w": 318.33,
+      "low_52w": 55.01
+    },
+    "PQGTL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 19.8,
+      "low_52w": 10.25
+    },
+    "PTL": {
+      "dividend_yield": 8.41,
+      "eps": 7.91,
+      "pe": 6.02,
+      "price_to_book": 0.91,
+      "high_52w": 65.88,
+      "low_52w": 43.12
+    },
+    "QTECH": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 56.4,
+      "low_52w": 23.1
+    },
+    "QUICE": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 46.06,
+      "low_52w": 17.5
+    },
+    "REDCO": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 40.4,
+      "low_52w": 21
+    },
+    "RMPL": {
+      "dividend_yield": 4.23,
+      "eps": 769.39,
+      "pe": 10.89,
+      "price_to_book": 2.41,
+      "high_52w": 11.2,
+      "low_52w": 8
+    },
+    "RPL": {
+      "dividend_yield": 6.41,
+      "eps": 0.58,
+      "pe": 26.68,
+      "price_to_book": 0.25,
+      "high_52w": 20,
+      "low_52w": 12
+    },
+    "RUPL": {
+      "dividend_yield": 0,
+      "eps": -4.77,
+      "pe": -5.41,
+      "price_to_book": 0.16,
+      "high_52w": 38,
+      "low_52w": 23.11
+    },
+    "SANSM": {
+      "dividend_yield": 0,
+      "eps": 16.24,
+      "pe": 8.09,
+      "price_to_book": 0.48,
+      "high_52w": 194.88,
+      "low_52w": 64.05
+    },
+    "SAPT": {
+      "dividend_yield": 1.27,
+      "eps": 509.63,
+      "pe": 3.1,
+      "price_to_book": 0.37,
+      "high_52w": 1.73,
+      "low_52w": 1.16
+    },
+    "SASML": {
+      "dividend_yield": 0.77,
+      "eps": -13.78,
+      "pe": -18.87,
+      "price_to_book": 1.08,
+      "high_52w": 469.49,
+      "low_52w": 186
+    },
+    "SAZEW": {
+      "dividend_yield": 4.76,
+      "eps": 384.2,
+      "pe": 3.28,
+      "price_to_book": 1.66,
+      "high_52w": 2.49,
+      "low_52w": 1.2
+    },
+    "SEARL": {
+      "dividend_yield": 1.37,
+      "eps": 1.17,
+      "pe": 62.82,
+      "price_to_book": 1.25,
+      "high_52w": 137.44,
+      "low_52w": 72.71
+    },
+    "SARC": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 120.32,
+      "low_52w": 46.68
+    },
+    "SGF": {
+      "dividend_yield": 1.97,
+      "eps": 16,
+      "pe": 6.33,
+      "price_to_book": 1.9,
+      "high_52w": 141.89,
+      "low_52w": 71.51
+    },
+    "SEL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 41.88,
+      "low_52w": 22
+    },
+    "SERT": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 84.49,
+      "low_52w": 23.6
+    },
+    "SHEZ": {
+      "dividend_yield": 4.56,
+      "eps": 37.96,
+      "pe": 7.79,
+      "price_to_book": 1.44,
+      "high_52w": 393,
+      "low_52w": 199.01
+    },
+    "SHCM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 98,
+      "low_52w": 30.52
+    },
+    "SHDT": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 74.81,
+      "low_52w": 36.46
+    },
+    "SIEM": {
+      "dividend_yield": 0,
+      "eps": 44.57,
+      "pe": 34.97,
+      "price_to_book": 1.95,
+      "high_52w": 1.84,
+      "low_52w": 1.34
+    },
+    "SHSML": {
+      "dividend_yield": 5.97,
+      "eps": 36.69,
+      "pe": 9.13,
+      "price_to_book": 0.54,
+      "high_52w": 505,
+      "low_52w": 323.01
+    },
+    "SHFA": {
+      "dividend_yield": 1.16,
+      "eps": 37.73,
+      "pe": 11.46,
+      "price_to_book": 1.51,
+      "high_52w": 615.28,
+      "low_52w": 415.2
+    },
+    "SITC": {
+      "dividend_yield": 2.63,
+      "eps": 60.69,
+      "pe": 8.14,
+      "price_to_book": 0.51,
+      "high_52w": 972,
+      "low_52w": 450.1
+    },
+    "SINDM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 97.89,
+      "low_52w": 17.21
+    },
+    "SNAI": {
+      "dividend_yield": 0,
+      "eps": 5.23,
+      "pe": 6.61,
+      "price_to_book": 0.78,
+      "high_52w": 43.7,
+      "low_52w": 30.7
+    },
+    "SLGL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 23.79,
+      "low_52w": 12.88
+    },
+    "SLM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 26.25,
+      "low_52w": 19.96
+    },
+    "SNGP": {
+      "dividend_yield": 3.77,
+      "eps": 23.62,
+      "pe": 3.37,
+      "price_to_book": 0.61,
+      "high_52w": 128,
+      "low_52w": 78.65
+    },
+    "SPEL": {
+      "dividend_yield": 2.37,
+      "eps": 6.4,
+      "pe": 6.59,
+      "price_to_book": 1.1,
+      "high_52w": 67.3,
+      "low_52w": 32.91
+    },
+    "SMCPL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 57.3,
+      "low_52w": 34.06
+    },
+    "SOYASUP": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 33.5,
+      "low_52w": 23.1
+    },
+    "SRVI": {
+      "dividend_yield": 1.07,
+      "eps": 45.55,
+      "pe": 3.58,
+      "price_to_book": 2.38,
+      "high_52w": 2.46,
+      "low_52w": 153.1
+    },
+    "SSGC": {
+      "dividend_yield": 0,
+      "eps": 2.66,
+      "pe": 8.59,
+      "price_to_book": 0.77,
+      "high_52w": 37.23,
+      "low_52w": 19.02
+    },
+    "SPSL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 23.45,
+      "low_52w": 11.2
+    },
+    "SRR": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 21,
+      "low_52w": 15.26
+    },
+    "SSML": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 37.65,
+      "low_52w": 16.85
+    },
+    "STCL": {
+      "dividend_yield": 0,
+      "eps": -4.17,
+      "pe": -2.04,
+      "price_to_book": 1.39,
+      "high_52w": 16.55,
+      "low_52w": 7.88
+    },
+    "STJT": {
+      "dividend_yield": 11.16,
+      "eps": 18.41,
+      "pe": 5.59,
+      "price_to_book": 0.39,
+      "high_52w": 184.49,
+      "low_52w": 85.02
+    },
+    "STYLERS": {
+      "dividend_yield": 3.58,
+      "eps": 2.68,
+      "pe": 18.26,
+      "price_to_book": 1.71,
+      "high_52w": 56.49,
+      "low_52w": 36
+    },
+    "SURC": {
+      "dividend_yield": 7.75,
+      "eps": 38.02,
+      "pe": 3.39,
+      "price_to_book": 0.4,
+      "high_52w": 181,
+      "low_52w": 88
+    },
+    "SSOM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 823,
+      "low_52w": 372.36
+    },
+    "STL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 1.55,
+      "low_52w": 21.2
+    },
+    "TCORP": {
+      "dividend_yield": 0,
+      "eps": 1.62,
+      "pe": 12.09,
+      "price_to_book": 0.46,
+      "high_52w": 31.87,
+      "low_52w": 17.9
+    },
+    "SYM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 15.69,
+      "low_52w": 9.01
+    },
+    "SZTM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 189.13,
+      "low_52w": 36
+    },
+    "TATM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 197,
+      "low_52w": 82
+    },
+    "TGL": {
+      "dividend_yield": 2.73,
+      "eps": 26.85,
+      "pe": 6.82,
+      "price_to_book": 1.11,
+      "high_52w": 237,
+      "low_52w": 128
+    },
+    "THCCL": {
+      "dividend_yield": 0.73,
+      "eps": 4.77,
+      "pe": 14.4,
+      "price_to_book": 3.22,
+      "high_52w": 87.26,
+      "low_52w": 46.03
+    },
+    "TICL": {
+      "dividend_yield": 1.12,
+      "eps": 107.5,
+      "pe": 8.33,
+      "price_to_book": 1.09,
+      "high_52w": 1.52,
+      "low_52w": 583.83
+    },
+    "TELE": {
+      "dividend_yield": 0,
+      "eps": 0.31,
+      "pe": 20.59,
+      "price_to_book": 0.49,
+      "high_52w": 13.57,
+      "low_52w": 6.05
+    },
+    "TOMCL": {
+      "dividend_yield": 0,
+      "eps": -0.22,
+      "pe": -123.68,
+      "price_to_book": 0.85,
+      "high_52w": 58.22,
+      "low_52w": 25.21
+    },
+    "TPLP": {
+      "dividend_yield": 0,
+      "eps": -8.21,
+      "pe": -1.25,
+      "price_to_book": 1.22,
+      "high_52w": 16.08,
+      "low_52w": 6
+    },
+    "TISL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 6.66,
+      "low_52w": 3
+    },
+    "TOWL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 230.41,
+      "low_52w": 92.5
+    },
+    "TPLRF1": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 11.94,
+      "low_52w": 7.09
+    },
+    "TREET": {
+      "dividend_yield": 0,
+      "eps": 2.33,
+      "pe": 10.28,
+      "price_to_book": 0.95,
+      "high_52w": 37,
+      "low_52w": 19.55
+    },
+    "UBDL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 36.98,
+      "low_52w": 20.01
+    },
+    "TRSM": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 25.8,
+      "low_52w": 8
+    },
+    "UPFL": {
+      "dividend_yield": 4.63,
+      "eps": 1.21,
+      "pe": 21.59,
+      "price_to_book": 23.82,
+      "high_52w": 30.68,
+      "low_52w": 22.5
+    },
+    "UDLI": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 25.5,
+      "low_52w": 14.13
+    },
+    "UDPL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 139.9,
+      "low_52w": 88
+    },
+    "WAHN": {
+      "dividend_yield": 2.19,
+      "eps": 51.67,
+      "pe": 4.42,
+      "price_to_book": 0.65,
+      "high_52w": 365,
+      "low_52w": 216
+    },
+    "WAFI": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 260,
+      "low_52w": 141
+    },
+    "WAVES": {
+      "dividend_yield": 0,
+      "eps": 3.09,
+      "pe": 2.62,
+      "price_to_book": 0.23,
+      "high_52w": 16.95,
+      "low_52w": 7.9
+    },
+    "WAHDAT": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 21.78,
+      "low_52w": 12.4
+    },
+    "WAVESAPP": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 12.3,
+      "low_52w": 6.12
+    },
+    "ZAHID": {
+      "dividend_yield": 0,
+      "eps": 7,
+      "pe": 9.18,
+      "price_to_book": 0.54,
+      "high_52w": 101,
+      "low_52w": 32.69
+    },
+    "WASL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 8.15,
+      "low_52w": 3.54
+    },
+    "ZTL": {
+      "dividend_yield": 0,
+      "eps": 0.01,
+      "pe": 1.06,
+      "price_to_book": 0.36,
+      "high_52w": 24.48,
+      "low_52w": 9.75
+    },
+    "ZAL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 79.5,
+      "low_52w": 26.55
+    },
+    "ZIL": {
+      "dividend_yield": null,
+      "eps": null,
+      "pe": null,
+      "price_to_book": null,
+      "high_52w": 600.33,
+      "low_52w": 272.02
+    }
+  }
+}

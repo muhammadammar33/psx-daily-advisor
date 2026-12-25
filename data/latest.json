@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-25 05:48 UTC",
+    "generated": "2026-12-25 06:00 UTC",
     "universe_count": 527,
     "eligible_count": 167,
     "compliant_count": 272,
@@ -19,192 +19,209 @@
         "price": 279.12,
         "shares": 13,
         "amount": 3628.56,
-        "score": 100.0,
+        "score": 87.0,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 4.6 (cheap vs market)",
+          "dividend yield 6.6%",
+          "highly liquid (easy to buy/sell)"
         ]
       },
       {
-        "symbol": "MLCF",
-        "name": "Maple Leaf",
-        "sector": "CEMENT",
-        "price": 98.24,
-        "shares": 38,
-        "amount": 3733.12,
-        "score": 98.8,
+        "symbol": "SAZEW",
+        "name": "Sazgar Engineering",
+        "sector": "AUTOMOBILE ASSEMBLER",
+        "price": 1260.67,
+        "shares": 2,
+        "amount": 2521.34,
+        "score": 82.7,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 3.3 (cheap vs market)",
+          "dividend yield 4.8%",
+          "highly liquid (easy to buy/sell)"
         ]
       }
     ],
-    "cash_left_after_buys": 138.32,
+    "cash_left_after_buys": 1350.1,
     "reviews": [],
     "top_watchlist": [
       {
         "symbol": "OGDC",
         "name": "Oil & Gas Dev",
         "sector": "UNKNOWN",
-        "score": 100.0,
+        "score": 87.0,
         "price": 279.12,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 4.6 (cheap vs market)",
+          "dividend yield 6.6%",
+          "highly liquid (easy to buy/sell)"
         ]
       },
       {
-        "symbol": "SSGC",
-        "name": "Sui South Gas",
+        "symbol": "APL",
+        "name": "Attock Petroleum",
         "sector": "UNKNOWN",
-        "score": 99.4,
-        "price": 22.87,
+        "score": 85.7,
+        "price": 563.45,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
-        ]
-      },
-      {
-        "symbol": "MLCF",
-        "name": "Maple Leaf",
-        "sector": "CEMENT",
-        "score": 98.8,
-        "price": 98.24,
-        "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
-        ]
-      },
-      {
-        "symbol": "PPL",
-        "name": "Pak Petroleum",
-        "sector": "UNKNOWN",
-        "score": 98.2,
-        "price": 199.51,
-        "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
-        ]
-      },
-      {
-        "symbol": "PSO",
-        "name": "P.S.O.",
-        "sector": "UNKNOWN",
-        "score": 97.6,
-        "price": 342.24,
-        "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
-        ]
-      },
-      {
-        "symbol": "LUCK",
-        "name": "Lucky Cement",
-        "sector": "CEMENT",
-        "score": 97.0,
-        "price": 402.33,
-        "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
-        ]
-      },
-      {
-        "symbol": "DGKC",
-        "name": "D.G.K.Cement",
-        "sector": "CEMENT",
-        "score": 96.4,
-        "price": 191.02,
-        "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
-        ]
-      },
-      {
-        "symbol": "ENGROH",
-        "name": "Engro Holdings",
-        "sector": "UNKNOWN",
-        "score": 95.8,
-        "price": 296.91,
-        "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 3.5 (cheap vs market)",
+          "dividend yield 10.7%",
+          "moderately liquid (easy to buy/sell)"
         ]
       },
       {
         "symbol": "HUBC",
         "name": "Hub Power Co.",
         "sector": "UNKNOWN",
-        "score": 95.2,
+        "score": 85.7,
         "price": 207.3,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 5.3 (cheap vs market)",
+          "dividend yield 9.7%",
+          "highly liquid (easy to buy/sell)"
         ]
       },
       {
-        "symbol": "FFC",
-        "name": "Fauji Fert",
-        "sector": "FERTILIZER",
-        "score": 94.6,
-        "price": 575.4,
-        "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
-        ]
-      },
-      {
-        "symbol": "EFERT",
-        "name": "Engro Fertert",
-        "sector": "FERTILIZER",
-        "score": 94.0,
-        "price": 224.02,
-        "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
-        ]
-      },
-      {
-        "symbol": "TOMCL",
-        "name": "The Organic Meat",
+        "symbol": "GHGL",
+        "name": "Ghani Glass Ltd",
         "sector": "UNKNOWN",
-        "score": 93.4,
-        "price": 27.47,
+        "score": 83.8,
+        "price": 36.97,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 4.8 (cheap vs market)",
+          "dividend yield 10.8%",
+          "highly liquid (easy to buy/sell)"
         ]
       },
       {
-        "symbol": "FCCL",
-        "name": "Fauji Cement",
-        "sector": "CEMENT",
-        "score": 92.8,
-        "price": 57.36,
+        "symbol": "SAZEW",
+        "name": "Sazgar Engineering",
+        "sector": "AUTOMOBILE ASSEMBLER",
+        "score": 82.7,
+        "price": 1260.67,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 3.3 (cheap vs market)",
+          "dividend yield 4.8%",
+          "highly liquid (easy to buy/sell)"
         ]
       },
       {
-        "symbol": "CNERGY",
-        "name": "Cnergyico PK",
+        "symbol": "PPL",
+        "name": "Pak Petroleum",
+        "sector": "UNKNOWN",
+        "score": 81.1,
+        "price": 199.51,
+        "reasons": [
+          "P/E 5.3 (cheap vs market)",
+          "dividend yield 6.0%",
+          "highly liquid (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "SNGP",
+        "name": "Sui North Gas",
+        "sector": "UNKNOWN",
+        "score": 79.0,
+        "price": 79.66,
+        "reasons": [
+          "P/E 3.4 (cheap vs market)",
+          "dividend yield 3.8%",
+          "highly liquid (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "NCPL",
+        "name": "Nishat ChunPower",
+        "sector": "UNKNOWN",
+        "score": 78.8,
+        "price": 40.3,
+        "reasons": [
+          "P/E 6.0 (cheap vs market)",
+          "dividend yield 6.2%",
+          "highly liquid (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "FABL",
+        "name": "Faysal Bank",
+        "sector": "COMMERCIAL BANKS",
+        "score": 77.3,
+        "price": 90.86,
+        "reasons": [
+          "P/E 6.1 (cheap vs market)",
+          "dividend yield 7.2%",
+          "moderately liquid (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "PSO",
+        "name": "P.S.O.",
+        "sector": "UNKNOWN",
+        "score": 77.3,
+        "price": 342.24,
+        "reasons": [
+          "P/E 3.6 (cheap vs market)",
+          "dividend yield 2.9%",
+          "highly liquid (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "ATRL",
+        "name": "Attock Refinery",
         "sector": "REFINERY",
-        "score": 92.2,
-        "price": 10.33,
+        "score": 77.1,
+        "price": 826.0,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 2.0 (cheap vs market)",
+          "dividend yield 2.1%",
+          "highly liquid (easy to buy/sell)"
         ]
       },
       {
-        "symbol": "NRL",
-        "name": "National Refinery",
-        "sector": "REFINERY",
-        "score": 91.6,
-        "price": 400.8,
+        "symbol": "IPAK",
+        "name": "Int. Packaging",
+        "sector": "UNKNOWN",
+        "score": 74.7,
+        "price": 28.76,
         "reasons": [
-          "highly liquid (easy to buy/sell)",
-          "ranked on size/liquidity while price history builds"
+          "P/E 4.3 (cheap vs market)",
+          "dividend yield 7.0%",
+          "thinly traded (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "ECOP",
+        "name": "ECOPACK Ltd",
+        "sector": "MISCELLANEOUS",
+        "score": 74.0,
+        "price": 40.16,
+        "reasons": [
+          "P/E 4.9 (cheap vs market)",
+          "dividend yield 7.5%",
+          "thinly traded (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "NML",
+        "name": "Nishat Mills Ltd",
+        "sector": "TEXTILE COMPOSITE",
+        "score": 72.9,
+        "price": 120.28,
+        "reasons": [
+          "P/E 2.7 (cheap vs market)",
+          "dividend yield 1.7%",
+          "highly liquid (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "HCAR",
+        "name": "Honda Atlas Cars",
+        "sector": "AUTOMOBILE ASSEMBLER",
+        "score": 72.0,
+        "price": 188.17,
+        "reasons": [
+          "P/E 4.8 (cheap vs market)",
+          "dividend yield 4.8%",
+          "moderately liquid (easy to buy/sell)"
         ]
       }
     ],

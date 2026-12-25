@@ -13,6 +13,9 @@ strategy:
 
 rules:
   picks_per_month: 2              # deploy each month's cash into the top 1–2 names
+  require_fundamentals_for_picks: true   # only BUY companies whose fundamentals
+                                         # (P/E, dividend yield) we can actually see
+                                         # — the watchlist can still show others
   max_weight_per_stock: 0.20      # never more than 20% of the portfolio in one stock
   max_weight_per_sector: 0.35     # never more than 35% in one sector
   # While you're still building the portfolio, measure the % caps against the
