@@ -1,0 +1,32 @@
+name: Weekly Shariah universe refresh
+
+on:
+  schedule:
+    - cron: "0 20 * * 0"   # Sundays 20:00 UTC (01:00 Mon PKT)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Rebuild Shariah universe
+        run: python scripts/build_shariah_universe.py
+      - name: Commit
+        run: |
+          git config user.name  "psx-advisor-bot"
+          git config user.email "actions@github.com"
+          git add data/shariah_universe.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Weekly Shariah universe refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi

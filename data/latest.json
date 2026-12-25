@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "title": "PSX Daily Advisor",
+    "generated": "2026-12-25 05:26 UTC",
+    "universe_count": 527,
+    "eligible_count": 167,
+    "compliant_count": 272,
+    "history_sessions": 1,
+    "version": "0.1.0"
+  },
+  "recommendation": {
+    "portfolio_value": 0.0,
+    "monthly_contribution": 7500.0,
+    "buys": [
+      {
+        "symbol": "OGDC",
+        "name": "Oil & Gas Dev",
+        "sector": "UNKNOWN",
+        "price": 279.12,
+        "shares": 13,
+        "amount": 3628.56,
+        "score": 100.0,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "MLCF",
+        "name": "Maple Leaf",
+        "sector": "CEMENT",
+        "price": 98.24,
+        "shares": 38,
+        "amount": 3733.12,
+        "score": 98.8,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      }
+    ],
+    "cash_left_after_buys": 138.32,
+    "reviews": [],
+    "top_watchlist": [
+      {
+        "symbol": "OGDC",
+        "name": "Oil & Gas Dev",
+        "sector": "UNKNOWN",
+        "score": 100.0,
+        "price": 279.12,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "SSGC",
+        "name": "Sui South Gas",
+        "sector": "UNKNOWN",
+        "score": 99.4,
+        "price": 22.87,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "MLCF",
+        "name": "Maple Leaf",
+        "sector": "CEMENT",
+        "score": 98.8,
+        "price": 98.24,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "PPL",
+        "name": "Pak Petroleum",
+        "sector": "UNKNOWN",
+        "score": 98.2,
+        "price": 199.51,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "PSO",
+        "name": "P.S.O.",
+        "sector": "UNKNOWN",
+        "score": 97.6,
+        "price": 342.24,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "LUCK",
+        "name": "Lucky Cement",
+        "sector": "CEMENT",
+        "score": 97.0,
+        "price": 402.33,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "DGKC",
+        "name": "D.G.K.Cement",
+        "sector": "CEMENT",
+        "score": 96.4,
+        "price": 191.02,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "ENGROH",
+        "name": "Engro Holdings",
+        "sector": "UNKNOWN",
+        "score": 95.8,
+        "price": 296.91,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "HUBC",
+        "name": "Hub Power Co.",
+        "sector": "UNKNOWN",
+        "score": 95.2,
+        "price": 207.3,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "FFC",
+        "name": "Fauji Fert",
+        "sector": "FERTILIZER",
+        "score": 94.6,
+        "price": 575.4,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "EFERT",
+        "name": "Engro Fertert",
+        "sector": "FERTILIZER",
+        "score": 94.0,
+        "price": 224.02,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "TOMCL",
+        "name": "The Organic Meat",
+        "sector": "UNKNOWN",
+        "score": 93.4,
+        "price": 27.47,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "FCCL",
+        "name": "Fauji Cement",
+        "sector": "CEMENT",
+        "score": 92.8,
+        "price": 57.36,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "CNERGY",
+        "name": "Cnergyico PK",
+        "sector": "REFINERY",
+        "score": 92.2,
+        "price": 10.33,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      },
+      {
+        "symbol": "NRL",
+        "name": "National Refinery",
+        "sector": "REFINERY",
+        "score": 91.6,
+        "price": 400.8,
+        "reasons": [
+          "highly liquid (easy to buy/sell)",
+          "ranked on size/liquidity while price history builds"
+        ]
+      }
+    ]
+  }
+}

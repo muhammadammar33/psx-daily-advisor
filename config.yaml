@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────────────────
+#  PSX Daily Advisor — your settings.  Edit this file; the system reads it.
+# ─────────────────────────────────────────────────────────────────────────
+
+investor:
+  # Your monthly contribution (dollar-cost averaging). You said Rs. 5,000–10,000.
+  monthly_contribution_pkr: 7500
+  currency: PKR
+
+strategy:
+  style: long_term          # long_term | swing  (this build = long_term)
+  shariah_only: true        # Shariah-compliant stocks ONLY
+
+rules:
+  picks_per_month: 2              # deploy each month's cash into the top 1–2 names
+  max_weight_per_stock: 0.20      # never more than 20% of the portfolio in one stock
+  max_weight_per_sector: 0.35     # never more than 35% in one sector
+  # While you're still building the portfolio, measure the % caps against the
+  # portfolio you're building TOWARD (contribution × this many months), not this
+  # month's tiny balance — otherwise the caps would throttle your early buys and
+  # leave most of your cash sitting idle. Once your real portfolio grows past
+  # that size, the caps tighten to your actual value.
+  planning_horizon_months: 12
+  min_price_pkr: 5.0              # skip sub-Rs.5 penny stocks
+  min_avg_daily_value_pkr: 1000000  # liquidity floor: avg daily traded value ≥ Rs.1,000,000
+  exclude_sectors: []             # e.g. ["TOBACCO"]  (Shariah filter already removes many)
+  exclude_symbols: []             # e.g. ["XYZ"] to never recommend a specific company
+
+# How much each factor counts toward a company's score (auto-renormalised if a
+# factor has no data yet — e.g. fundamentals before v1.1, or trend before enough
+# price history has accumulated).
+scoring:
+  weights:
+    trend: 0.30         # is the price in a healthy long-term uptrend?
+    momentum: 0.20      # 3–6 month relative strength
+    value: 0.20         # cheapness (P/E, P/B)      — needs fundamentals (v1.1)
+    income: 0.20        # dividend yield            — needs fundamentals (v1.1)
+    liquidity: 0.10     # easy to buy/sell without moving the price
+
+email:
+  enabled: true
+  to: ""                # your email is set via the EMAIL_TO GitHub secret, not here
+  subject_prefix: "[PSX Advisor]"
+
+dashboard:
+  title: "PSX Daily Advisor"

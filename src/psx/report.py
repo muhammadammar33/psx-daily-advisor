@@ -1,0 +1,170 @@
+"""Render the daily output: a JSON payload, a static HTML dashboard
+(docs/index.html, served by GitHub Pages) and an HTML email body.
+"""
+from __future__ import annotations
+
+import json
+import html
+from pathlib import Path
+from datetime import datetime, timezone
+
+DISCLAIMER = (
+    "Rules-based decision support for your own research — NOT investment advice "
+    "and NOT a guarantee of profit. Markets carry risk; you can lose money. "
+    "Verify every figure and make your own decision before trading."
+)
+
+
+def _esc(x) -> str:
+    return html.escape(str(x))
+
+
+def _fmt(n, nd=2):
+    if n is None:
+        return "—"
+    return f"{n:,.{nd}f}"
+
+
+def write_payload(rec: dict, meta: dict, path: str | Path) -> Path:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"meta": meta, "recommendation": rec}, indent=2))
+    return path
+
+
+# ─────────────────────────── HTML dashboard ────────────────────────────────
+_CSS = """
+:root{color-scheme:light dark;--bg:#0f1115;--card:#1a1d24;--fg:#e8eaed;
+--muted:#9aa0a6;--line:#2a2e37;--green:#2fbf71;--amber:#f5a623;--red:#e5534b;
+--accent:#4c9aff}
+@media(prefers-color-scheme:light){:root{--bg:#f6f7f9;--card:#fff;--fg:#1a1d24;
+--muted:#5f6368;--line:#e3e6ea}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Roboto,
+Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+.wrap{max-width:860px;margin:0 auto;padding:20px}
+h1{font-size:22px;margin:0 0 2px}.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:16px 18px;margin:14px 0}
+.card h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;
+color:var(--muted);margin:0 0 12px}
+.buy{border-left:4px solid var(--green)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.sym{font-weight:700;font-size:17px}.name{color:var(--muted);font-size:13px}
+.big{font-size:17px;font-weight:700}.reasons{color:var(--muted);font-size:13px;margin-top:4px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.p-buy{background:rgba(47,191,113,.15);color:var(--green)}
+.p-sell{background:rgba(229,83,75,.15);color:var(--red)}
+.p-trim,.p-review{background:rgba(245,166,35,.15);color:var(--amber)}
+.p-hold{background:rgba(154,160,166,.15);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+td.r,th.r{text-align:right}
+.score{font-weight:700}
+.disc{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.5}
+.empty{color:var(--muted);font-style:italic}
+"""
+
+
+def _buy_rows(buys):
+    if not buys:
+        return '<div class="empty">No buy that clears the rules today. ' \
+               'Hold your cash — a forced trade is worse than a skipped month.</div>'
+    out = []
+    for b in buys:
+        reasons = "; ".join(_esc(r) for r in b["reasons"]) or "top-ranked eligible name"
+        out.append(f"""
+        <div class="row">
+          <div><span class="sym">{_esc(b['symbol'])}</span>
+            <span class="pill p-buy">BUY {b['shares']}</span>
+            <div class="name">{_esc(b['name'])} · {_esc(b.get('sector') or '')}</div>
+            <div class="reasons">{reasons}</div></div>
+          <div style="text-align:right">
+            <div class="big">Rs {_fmt(b['amount'],0)}</div>
+            <div class="name">{b['shares']} × Rs {_fmt(b['price'])}</div></div>
+        </div>""")
+    return "".join(out)
+
+
+def _review_rows(reviews):
+    actionable = [r for r in reviews if r["action"] != "HOLD"]
+    if not actionable:
+        return '<div class="empty">Nothing to sell or trim — all holdings within plan.</div>'
+    out = []
+    for r in actionable:
+        cls = {"SELL": "p-sell", "TRIM": "p-trim", "REVIEW": "p-review"}.get(r["action"], "p-hold")
+        out.append(f"""
+        <div class="row">
+          <div><span class="sym">{_esc(r['symbol'])}</span>
+            <span class="pill {cls}">{_esc(r['action'])}</span>
+            <div class="reasons">{_esc(r['reason'])}</div></div>
+          <div style="text-align:right"><div class="name">{r['shares']} sh · Rs {_fmt(r['value'],0)}</div></div>
+        </div>""")
+    return "".join(out)
+
+
+def _watch_rows(watch):
+    out = []
+    for w in watch:
+        reasons = "; ".join(_esc(r) for r in (w.get("reasons") or [])[:2])
+        out.append(f"""<tr><td><b>{_esc(w['symbol'])}</b><div class="name">{_esc(w.get('sector') or '')}</div></td>
+        <td class="score">{_fmt(w['score'],1)}</td><td class="r">Rs {_fmt(w.get('price'))}</td>
+        <td class="name">{reasons}</td></tr>""")
+    return "".join(out)
+
+
+def render_dashboard_html(rec: dict, meta: dict) -> str:
+    cash = rec.get("cash_left_after_buys", 0)
+    cash_note = (f'<div class="name" style="margin-top:8px">Cash left over after buys: '
+                 f'Rs {_fmt(cash,0)} (carry to next month)</div>') if rec.get("buys") else ""
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{_esc(meta.get('title','PSX Daily Advisor'))}</title><style>{_CSS}</style></head>
+<body><div class="wrap">
+  <h1>{_esc(meta.get('title','PSX Daily Advisor'))}</h1>
+  <div class="sub">Shariah-compliant · long-term · updated {_esc(meta.get('generated'))} ·
+   {meta.get('eligible_count','?')} eligible of {meta.get('universe_count','?')} companies ·
+   price history: {meta.get('history_sessions','?')} sessions</div>
+
+  <div class="card buy"><h2>This month — deploy Rs {_fmt(rec.get('monthly_contribution'),0)}</h2>
+    {_buy_rows(rec.get('buys', []))}{cash_note}</div>
+
+  <div class="card"><h2>Your holdings — action needed</h2>{_review_rows(rec.get('reviews', []))}</div>
+
+  <div class="card"><h2>Top watchlist (highest-scoring eligible)</h2>
+    <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
+    {_watch_rows(rec.get('top_watchlist', []))}</table></div>
+
+  <div class="disc">⚠️ {_esc(DISCLAIMER)}</div>
+</div></body></html>"""
+
+
+def render_email_html(rec: dict, meta: dict) -> str:
+    def line(label, body):
+        return f'<p style="margin:6px 0"><b>{label}</b> {body}</p>'
+    buys = rec.get("buys", [])
+    if buys:
+        buy_html = "".join(
+            f'<li><b>BUY {b["shares"]} × {_esc(b["symbol"])}</b> '
+            f'@ Rs {_fmt(b["price"])} = <b>Rs {_fmt(b["amount"],0)}</b><br>'
+            f'<span style="color:#666;font-size:13px">{_esc("; ".join(b["reasons"]))}</span></li>'
+            for b in buys)
+        buy_block = f"<ul>{buy_html}</ul>"
+    else:
+        buy_block = "<p>No buy clears the rules today — hold your cash this cycle.</p>"
+    reviews = [r for r in rec.get("reviews", []) if r["action"] != "HOLD"]
+    rev_block = ("".join(f'<li><b>{_esc(r["action"])} {_esc(r["symbol"])}</b> — '
+                         f'{_esc(r["reason"])}</li>' for r in reviews)
+                 or "<li>Nothing to sell or trim.</li>")
+    watch = "".join(f'<li>{_esc(w["symbol"])} ({_fmt(w["score"],1)})</li>'
+                    for w in rec.get("top_watchlist", [])[:5])
+    return f"""<html><body style="font-family:Arial,sans-serif;color:#1a1d24">
+    <h2>PSX Daily Advisor — {_esc(meta.get('generated'))}</h2>
+    {line('Plan:', f"deploy Rs {_fmt(rec.get('monthly_contribution'),0)} this month, Shariah-compliant, long-term.")}
+    <h3>Buy</h3>{buy_block}
+    <h3>Your holdings</h3><ul>{rev_block}</ul>
+    <h3>Top of the watchlist</h3><ul>{watch}</ul>
+    <p style="color:#888;font-size:12px;margin-top:18px">⚠️ {_esc(DISCLAIMER)}</p>
+    </body></html>"""

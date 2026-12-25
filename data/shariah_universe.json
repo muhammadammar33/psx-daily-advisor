@@ -1,0 +1,2115 @@
+{
+  "count_compliant": 272,
+  "count_total": 527,
+  "generated_utc": "2026-12-25T05:24:07Z",
+  "stocks": {
+    "786": {
+      "compliant": false,
+      "sector": null
+    },
+    "AABS": {
+      "compliant": true,
+      "sector": null
+    },
+    "AATM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "ABHI": {
+      "compliant": false,
+      "sector": null
+    },
+    "ABL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "ABOT": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "ACIETF": {
+      "compliant": false,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "ACPL": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "ADAMS": {
+      "compliant": true,
+      "sector": null
+    },
+    "ADMM": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "AGHA": {
+      "compliant": false,
+      "sector": "ENGINEERING"
+    },
+    "AGIC": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "AGIL": {
+      "compliant": true,
+      "sector": null
+    },
+    "AGL": {
+      "compliant": false,
+      "sector": "FERTILIZER"
+    },
+    "AGLNCPS": {
+      "compliant": false,
+      "sector": "FERTILIZER"
+    },
+    "AGP": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "AGSML": {
+      "compliant": false,
+      "sector": null
+    },
+    "AGTL": {
+      "compliant": true,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "AHCL": {
+      "compliant": false,
+      "sector": "FERTILIZER"
+    },
+    "AHL": {
+      "compliant": false,
+      "sector": null
+    },
+    "AHTM": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "AICL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "AIRLINK": {
+      "compliant": true,
+      "sector": null
+    },
+    "AKBL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "AKBL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "AKDHL": {
+      "compliant": false,
+      "sector": "MISCELLANEOUS"
+    },
+    "AKDSL": {
+      "compliant": false,
+      "sector": null
+    },
+    "AKGL": {
+      "compliant": false,
+      "sector": "MISCELLANEOUS"
+    },
+    "ALAC": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "ALIFE": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "ALNRS": {
+      "compliant": true,
+      "sector": null
+    },
+    "ALTN": {
+      "compliant": false,
+      "sector": null
+    },
+    "AMBL": {
+      "compliant": false,
+      "sector": null
+    },
+    "AMTEX": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "ANL": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "ANLNV": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "ANSM": {
+      "compliant": false,
+      "sector": null
+    },
+    "ANTM": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "APL": {
+      "compliant": true,
+      "sector": null
+    },
+    "ARCTM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "ARMG": {
+      "compliant": false,
+      "sector": null
+    },
+    "ARPAK": {
+      "compliant": false,
+      "sector": "MISCELLANEOUS"
+    },
+    "ARPL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "ARUJ": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "ASC": {
+      "compliant": false,
+      "sector": null
+    },
+    "ASHT": {
+      "compliant": true,
+      "sector": "TEXTILE WEAVING"
+    },
+    "ASIC": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "ASL": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "ASLCPS": {
+      "compliant": false,
+      "sector": "ENGINEERING"
+    },
+    "ASLPS": {
+      "compliant": false,
+      "sector": "ENGINEERING"
+    },
+    "ASTL": {
+      "compliant": false,
+      "sector": "ENGINEERING"
+    },
+    "ASTM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "ATBA": {
+      "compliant": true,
+      "sector": null
+    },
+    "ATIL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "ATLH": {
+      "compliant": false,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "ATRL": {
+      "compliant": true,
+      "sector": "REFINERY"
+    },
+    "AVN": {
+      "compliant": true,
+      "sector": null
+    },
+    "BAFL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "BAFL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "BAFS": {
+      "compliant": true,
+      "sector": null
+    },
+    "BAHL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "BAPL": {
+      "compliant": false,
+      "sector": "CHEMICAL"
+    },
+    "BATA": {
+      "compliant": false,
+      "sector": null
+    },
+    "BBFL": {
+      "compliant": true,
+      "sector": null
+    },
+    "BCL": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "BECO": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "BELA": {
+      "compliant": false,
+      "sector": null
+    },
+    "BERG": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "BFAGRO": {
+      "compliant": true,
+      "sector": null
+    },
+    "BFBIO": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "BFMOD": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "BGL": {
+      "compliant": false,
+      "sector": null
+    },
+    "BHAT": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "BIFO": {
+      "compliant": null,
+      "sector": null
+    },
+    "BIPL": {
+      "compliant": true,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "BLUEX": {
+      "compliant": true,
+      "sector": "TRANSPORT"
+    },
+    "BML": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "BML-JANB": {
+      "compliant": null,
+      "sector": null
+    },
+    "BNL": {
+      "compliant": true,
+      "sector": null
+    },
+    "BNWM": {
+      "compliant": true,
+      "sector": "WOOLLEN"
+    },
+    "BOK": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "BOP": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "BPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "BRRG": {
+      "compliant": false,
+      "sector": "PROPERTY"
+    },
+    "BTL": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "BUXL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "BWCL": {
+      "compliant": false,
+      "sector": "CEMENT"
+    },
+    "BWHL": {
+      "compliant": true,
+      "sector": null
+    },
+    "CCM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "CENI": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "CEPB": {
+      "compliant": true,
+      "sector": null
+    },
+    "CFL": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "CHAS": {
+      "compliant": false,
+      "sector": null
+    },
+    "CHBL": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "CHCC": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "CJPL": {
+      "compliant": false,
+      "sector": "JUTE"
+    },
+    "CLCPS": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "CLOV": {
+      "compliant": true,
+      "sector": null
+    },
+    "CLVL": {
+      "compliant": false,
+      "sector": "TRANSPORT"
+    },
+    "CNERGY": {
+      "compliant": true,
+      "sector": "REFINERY"
+    },
+    "COLG": {
+      "compliant": true,
+      "sector": null
+    },
+    "CPHL": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "CPPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "CRTM": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "CSAP": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "CSIL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "CTM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "CWHC": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "DAAG": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "DADX": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "DBCI": {
+      "compliant": false,
+      "sector": "CEMENT"
+    },
+    "DCL": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "DCR": {
+      "compliant": true,
+      "sector": "REAL ESTATE INVESTMENT TRUST"
+    },
+    "DEL": {
+      "compliant": false,
+      "sector": null
+    },
+    "DFML": {
+      "compliant": false,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "DFSM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "DGKC": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "DGKC-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "DIIL": {
+      "compliant": false,
+      "sector": "MISCELLANEOUS"
+    },
+    "DINT": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "DLL": {
+      "compliant": false,
+      "sector": null
+    },
+    "DMC": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "DNCC": {
+      "compliant": false,
+      "sector": "CEMENT"
+    },
+    "DOL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "DSIL": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "DSL": {
+      "compliant": false,
+      "sector": "ENGINEERING"
+    },
+    "DWAE": {
+      "compliant": false,
+      "sector": null
+    },
+    "DWSM": {
+      "compliant": false,
+      "sector": null
+    },
+    "DWTM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "DYNO": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "ECOP": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "EFERT": {
+      "compliant": true,
+      "sector": "FERTILIZER"
+    },
+    "EFERT-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "EFUG": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "EFUL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "ELCM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "ELSM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "EMCO": {
+      "compliant": true,
+      "sector": null
+    },
+    "ENGROH": {
+      "compliant": true,
+      "sector": null
+    },
+    "EPCL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "EPCLPS": {
+      "compliant": false,
+      "sector": "CHEMICAL"
+    },
+    "EPQL": {
+      "compliant": true,
+      "sector": null
+    },
+    "ESBL": {
+      "compliant": false,
+      "sector": null
+    },
+    "EWIC": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "EXIDE": {
+      "compliant": true,
+      "sector": null
+    },
+    "FABL": {
+      "compliant": true,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "FABL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "FANM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FASM": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "FATIMA": {
+      "compliant": true,
+      "sector": "FERTILIZER"
+    },
+    "FCCL": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "FCEL": {
+      "compliant": false,
+      "sector": null
+    },
+    "FCEPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "FCIBL": {
+      "compliant": false,
+      "sector": null
+    },
+    "FCL": {
+      "compliant": true,
+      "sector": null
+    },
+    "FCSC": {
+      "compliant": false,
+      "sector": null
+    },
+    "FDPL": {
+      "compliant": false,
+      "sector": null
+    },
+    "FECM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FECTC": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "FEM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FEROZ": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "FFC": {
+      "compliant": true,
+      "sector": "FERTILIZER"
+    },
+    "FFC-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "FFL": {
+      "compliant": true,
+      "sector": null
+    },
+    "FFLM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FHAM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FIBLM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FIL": {
+      "compliant": false,
+      "sector": null
+    },
+    "FIMM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FLYNG": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "FML": {
+      "compliant": null,
+      "sector": null
+    },
+    "FNEL": {
+      "compliant": false,
+      "sector": null
+    },
+    "FPJM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FPRM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FRCL": {
+      "compliant": true,
+      "sector": null
+    },
+    "FRSM": {
+      "compliant": true,
+      "sector": null
+    },
+    "FSWL": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "FTMM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "FTSM": {
+      "compliant": true,
+      "sector": "UNDEFINED"
+    },
+    "FZCM": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "GADT": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "GAL": {
+      "compliant": true,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "GAMON": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "GATI": {
+      "compliant": true,
+      "sector": null
+    },
+    "GATM": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "GCIL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "GCIL-JANB": {
+      "compliant": null,
+      "sector": null
+    },
+    "GCWL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "GDL": {
+      "compliant": true,
+      "sector": null
+    },
+    "GEMMEL": {
+      "compliant": true,
+      "sector": null
+    },
+    "GEMPACRA": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "GFIL": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "GGGL": {
+      "compliant": true,
+      "sector": null
+    },
+    "GGL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "GGL-JANB": {
+      "compliant": null,
+      "sector": null
+    },
+    "GHGL": {
+      "compliant": true,
+      "sector": null
+    },
+    "GHNI": {
+      "compliant": true,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "GLAXO": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "GOC": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "GRR": {
+      "compliant": false,
+      "sector": "REAL ESTATE INVESTMENT TRUST"
+    },
+    "GRYL": {
+      "compliant": false,
+      "sector": "LEASING COMPANIES"
+    },
+    "GSPM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "GTYR": {
+      "compliant": true,
+      "sector": null
+    },
+    "GUSM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "GVGL": {
+      "compliant": true,
+      "sector": null
+    },
+    "GWLC": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "HABSM": {
+      "compliant": false,
+      "sector": null
+    },
+    "HAEL": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "HAFL": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "HALEON": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "HASCOL": {
+      "compliant": false,
+      "sector": null
+    },
+    "HBL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "HBL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "HBLTETF": {
+      "compliant": false,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "HCAR": {
+      "compliant": true,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "HGFA": {
+      "compliant": false,
+      "sector": "CLOSE - END MUTUAL FUND"
+    },
+    "HICL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "HIFA": {
+      "compliant": false,
+      "sector": "CLOSE - END MUTUAL FUND"
+    },
+    "HINO": {
+      "compliant": true,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "HINOON": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "HMB": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "HPL": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "HRPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "HTL": {
+      "compliant": true,
+      "sector": null
+    },
+    "HUBC": {
+      "compliant": true,
+      "sector": null
+    },
+    "HUBC-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "HUMNL": {
+      "compliant": false,
+      "sector": null
+    },
+    "HUMNL-DECC": {
+      "compliant": null,
+      "sector": null
+    },
+    "HUSI": {
+      "compliant": false,
+      "sector": "PROPERTY"
+    },
+    "HWQS": {
+      "compliant": false,
+      "sector": null
+    },
+    "IBFL": {
+      "compliant": true,
+      "sector": null
+    },
+    "IBLHL": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "ICCI": {
+      "compliant": true,
+      "sector": "TEXTILE WEAVING"
+    },
+    "ICIBL": {
+      "compliant": false,
+      "sector": null
+    },
+    "ICL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "IDEAL": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "IDRT": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "IDYM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "IGIHL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "IGIL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "ILP": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "IMAGE": {
+      "compliant": true,
+      "sector": "APPAREL"
+    },
+    "IMAGE-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "IML": {
+      "compliant": false,
+      "sector": null
+    },
+    "IMS": {
+      "compliant": false,
+      "sector": null
+    },
+    "INDU": {
+      "compliant": false,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "INIL": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "INKL": {
+      "compliant": false,
+      "sector": "APPAREL"
+    },
+    "IPAK": {
+      "compliant": true,
+      "sector": null
+    },
+    "IREIT": {
+      "compliant": true,
+      "sector": "REAL ESTATE INVESTMENT TRUST"
+    },
+    "ISIL": {
+      "compliant": true,
+      "sector": null
+    },
+    "ISL": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "ITANZ": {
+      "compliant": true,
+      "sector": null
+    },
+    "ITTEFAQ": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "JATM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "JAZZSURE": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "JDMT": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "JDWS": {
+      "compliant": false,
+      "sector": null
+    },
+    "JGICL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "JKSM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "JLICL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "JSBL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "JSCL": {
+      "compliant": false,
+      "sector": null
+    },
+    "JSGBETF": {
+      "compliant": false,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "JSGCL": {
+      "compliant": false,
+      "sector": null
+    },
+    "JSIL": {
+      "compliant": false,
+      "sector": null
+    },
+    "JSKSE100ETF": {
+      "compliant": false,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "JSMFETF": {
+      "compliant": false,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "JSML": {
+      "compliant": true,
+      "sector": null
+    },
+    "JSRR": {
+      "compliant": false,
+      "sector": "REAL ESTATE INVESTMENT TRUST"
+    },
+    "JUBS": {
+      "compliant": null,
+      "sector": null
+    },
+    "JVDC": {
+      "compliant": true,
+      "sector": "PROPERTY"
+    },
+    "JVDCPS": {
+      "compliant": false,
+      "sector": "PROPERTY"
+    },
+    "KAPCO": {
+      "compliant": false,
+      "sector": null
+    },
+    "KAPCO-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "KCL": {
+      "compliant": true,
+      "sector": null
+    },
+    "KEL": {
+      "compliant": false,
+      "sector": null
+    },
+    "KHTC": {
+      "compliant": false,
+      "sector": "TOBACCO"
+    },
+    "KHYT": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "KML": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "KOHC": {
+      "compliant": false,
+      "sector": "CEMENT"
+    },
+    "KOHE": {
+      "compliant": true,
+      "sector": null
+    },
+    "KOHP": {
+      "compliant": false,
+      "sector": null
+    },
+    "KOHTM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "KOIL": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "KOSM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "KPUS": {
+      "compliant": true,
+      "sector": null
+    },
+    "KSBP": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "KSTM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "KTML": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "LCI": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "LEUL": {
+      "compliant": true,
+      "sector": null
+    },
+    "LIVEN": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "LOADS": {
+      "compliant": true,
+      "sector": null
+    },
+    "LPGL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "LPL": {
+      "compliant": false,
+      "sector": null
+    },
+    "LSECL": {
+      "compliant": false,
+      "sector": null
+    },
+    "LSEFSL": {
+      "compliant": false,
+      "sector": null
+    },
+    "LSEVL": {
+      "compliant": false,
+      "sector": null
+    },
+    "LUCK": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "MACFL": {
+      "compliant": true,
+      "sector": null
+    },
+    "MACTER": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "MARI": {
+      "compliant": true,
+      "sector": null
+    },
+    "MCB": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "MCB-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "MCBIM": {
+      "compliant": false,
+      "sector": null
+    },
+    "MDTL": {
+      "compliant": false,
+      "sector": null
+    },
+    "MEBL": {
+      "compliant": null,
+      "sector": null
+    },
+    "MEBL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "MEHT": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "MERIT": {
+      "compliant": true,
+      "sector": null
+    },
+    "MFFL": {
+      "compliant": true,
+      "sector": null
+    },
+    "MFL": {
+      "compliant": false,
+      "sector": null
+    },
+    "MIIETF": {
+      "compliant": true,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "MIRKS": {
+      "compliant": true,
+      "sector": null
+    },
+    "MLCF": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "MQTM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "MRNS": {
+      "compliant": true,
+      "sector": null
+    },
+    "MSCL": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "MSOT": {
+      "compliant": true,
+      "sector": "APPAREL"
+    },
+    "MTL": {
+      "compliant": true,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "MTL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "MUGHAL": {
+      "compliant": true,
+      "sector": "ENGINEERING"
+    },
+    "MUGHAL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "MUGHALC": {
+      "compliant": false,
+      "sector": "ENGINEERING"
+    },
+    "MUREB": {
+      "compliant": false,
+      "sector": null
+    },
+    "MWMP": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "MZNPETF": {
+      "compliant": true,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "NAGC": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "NATF": {
+      "compliant": false,
+      "sector": null
+    },
+    "NATM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "NBP": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "NBPGETF": {
+      "compliant": false,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "NCL": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "NCML": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "NCPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "NCPL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "NESTLE": {
+      "compliant": true,
+      "sector": null
+    },
+    "NETSOL": {
+      "compliant": true,
+      "sector": null
+    },
+    "NEXT": {
+      "compliant": false,
+      "sector": null
+    },
+    "NGLEL": {
+      "compliant": false,
+      "sector": null
+    },
+    "NICL": {
+      "compliant": false,
+      "sector": "CHEMICAL"
+    },
+    "NITGETF": {
+      "compliant": false,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "NML": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "NML-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "NNAR": {
+      "compliant": true,
+      "sector": "REAL ESTATE INVESTMENT TRUST"
+    },
+    "NONS": {
+      "compliant": false,
+      "sector": null
+    },
+    "NOVENTRA": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "NPL": {
+      "compliant": false,
+      "sector": null
+    },
+    "NPL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "NRL": {
+      "compliant": true,
+      "sector": "REFINERY"
+    },
+    "NRSL": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "NSRM": {
+      "compliant": true,
+      "sector": null
+    },
+    "OBOY": {
+      "compliant": false,
+      "sector": null
+    },
+    "OCTOPUS": {
+      "compliant": true,
+      "sector": null
+    },
+    "OGDC": {
+      "compliant": true,
+      "sector": null
+    },
+    "OGDC-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "OLPL": {
+      "compliant": null,
+      "sector": null
+    },
+    "OLPM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "OML": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "ORM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "OTSU": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "PABC": {
+      "compliant": false,
+      "sector": "MISCELLANEOUS"
+    },
+    "PACE": {
+      "compliant": false,
+      "sector": "PROPERTY"
+    },
+    "PAEL": {
+      "compliant": true,
+      "sector": null
+    },
+    "PAKD": {
+      "compliant": true,
+      "sector": null
+    },
+    "PAKL": {
+      "compliant": false,
+      "sector": null
+    },
+    "PAKOXY": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "PAKQATAR": {
+      "compliant": true,
+      "sector": "INSURANCE"
+    },
+    "PAKRI": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "PAKT": {
+      "compliant": false,
+      "sector": "TOBACCO"
+    },
+    "PASL": {
+      "compliant": false,
+      "sector": null
+    },
+    "PASM": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "PCAL": {
+      "compliant": false,
+      "sector": null
+    },
+    "PECO": {
+      "compliant": false,
+      "sector": "ENGINEERING"
+    },
+    "PGLC": {
+      "compliant": false,
+      "sector": "LEASING COMPANIES"
+    },
+    "PIAHCLA": {
+      "compliant": false,
+      "sector": null
+    },
+    "PIAHCLB": {
+      "compliant": false,
+      "sector": null
+    },
+    "PIBTL": {
+      "compliant": true,
+      "sector": "TRANSPORT"
+    },
+    "PICT": {
+      "compliant": true,
+      "sector": "TRANSPORT"
+    },
+    "PIL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "PIM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "PINL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "PIOC": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "PKGI": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "PKGP": {
+      "compliant": false,
+      "sector": null
+    },
+    "PKGS": {
+      "compliant": true,
+      "sector": null
+    },
+    "PMRS": {
+      "compliant": false,
+      "sector": null
+    },
+    "PNSC": {
+      "compliant": false,
+      "sector": "TRANSPORT"
+    },
+    "POL": {
+      "compliant": false,
+      "sector": null
+    },
+    "POML": {
+      "compliant": true,
+      "sector": null
+    },
+    "POWER": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "PPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "PPL-DECC": {
+      "compliant": null,
+      "sector": null
+    },
+    "PPP": {
+      "compliant": true,
+      "sector": null
+    },
+    "PPVC": {
+      "compliant": false,
+      "sector": "CHEMICAL"
+    },
+    "PQGTL": {
+      "compliant": true,
+      "sector": "INSURANCE"
+    },
+    "PREMA": {
+      "compliant": true,
+      "sector": null
+    },
+    "PRET": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "PRL": {
+      "compliant": true,
+      "sector": "REFINERY"
+    },
+    "PRWM": {
+      "compliant": false,
+      "sector": "TEXTILE WEAVING"
+    },
+    "PSEL": {
+      "compliant": false,
+      "sector": "MISCELLANEOUS"
+    },
+    "PSO": {
+      "compliant": true,
+      "sector": null
+    },
+    "PSO-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "PSX": {
+      "compliant": false,
+      "sector": null
+    },
+    "PSYL": {
+      "compliant": true,
+      "sector": null
+    },
+    "PTC": {
+      "compliant": false,
+      "sector": null
+    },
+    "PTL": {
+      "compliant": true,
+      "sector": null
+    },
+    "QTECH": {
+      "compliant": true,
+      "sector": null
+    },
+    "QUET": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "QUICE": {
+      "compliant": true,
+      "sector": null
+    },
+    "REDCO": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "RICL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "RMPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "RPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "RUBY": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "RUPL": {
+      "compliant": true,
+      "sector": null
+    },
+    "SAIF": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "SANSM": {
+      "compliant": true,
+      "sector": null
+    },
+    "SAPT": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "SARC": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "SASML": {
+      "compliant": true,
+      "sector": null
+    },
+    "SAZEW": {
+      "compliant": true,
+      "sector": "AUTOMOBILE ASSEMBLER"
+    },
+    "SAZEW-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "SBL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "SCBPL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "SEARL": {
+      "compliant": true,
+      "sector": "PHARMACEUTICALS"
+    },
+    "SEL": {
+      "compliant": true,
+      "sector": null
+    },
+    "SELECT": {
+      "compliant": false,
+      "sector": null
+    },
+    "SEPL": {
+      "compliant": false,
+      "sector": null
+    },
+    "SERT": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "SFL": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "SGF": {
+      "compliant": true,
+      "sector": null
+    },
+    "SHCM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "SHDT": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "SHEZ": {
+      "compliant": true,
+      "sector": null
+    },
+    "SHFA": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "SHJS": {
+      "compliant": false,
+      "sector": null
+    },
+    "SHNI": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "SHSML": {
+      "compliant": true,
+      "sector": null
+    },
+    "SIBL": {
+      "compliant": false,
+      "sector": null
+    },
+    "SIEM": {
+      "compliant": true,
+      "sector": null
+    },
+    "SINDM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "SITC": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "SKRS": {
+      "compliant": false,
+      "sector": null
+    },
+    "SLGL": {
+      "compliant": true,
+      "sector": "TRANSPORT"
+    },
+    "SLM": {
+      "compliant": true,
+      "sector": null
+    },
+    "SLYT": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "SMCPL": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "SNAI": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "SNBL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "SNGP": {
+      "compliant": true,
+      "sector": null
+    },
+    "SNGP-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "SNGP-JANB": {
+      "compliant": null,
+      "sector": null
+    },
+    "SOYASUP": {
+      "compliant": true,
+      "sector": null
+    },
+    "SPAC2": {
+      "compliant": false,
+      "sector": null
+    },
+    "SPEL": {
+      "compliant": true,
+      "sector": null
+    },
+    "SPL": {
+      "compliant": false,
+      "sector": "CHEMICAL"
+    },
+    "SPSL": {
+      "compliant": true,
+      "sector": null
+    },
+    "SPWL": {
+      "compliant": false,
+      "sector": null
+    },
+    "SRR": {
+      "compliant": true,
+      "sector": "REAL ESTATE INVESTMENT TRUST"
+    },
+    "SRVI": {
+      "compliant": true,
+      "sector": null
+    },
+    "SSGC": {
+      "compliant": true,
+      "sector": null
+    },
+    "SSML": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "SSOM": {
+      "compliant": true,
+      "sector": null
+    },
+    "STCL": {
+      "compliant": true,
+      "sector": null
+    },
+    "STJT": {
+      "compliant": true,
+      "sector": "TEXTILE WEAVING"
+    },
+    "STL": {
+      "compliant": true,
+      "sector": null
+    },
+    "STML": {
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "STPL": {
+      "compliant": false,
+      "sector": "MISCELLANEOUS"
+    },
+    "STYLERS": {
+      "compliant": true,
+      "sector": "APPAREL"
+    },
+    "SUHJ": {
+      "compliant": false,
+      "sector": "JUTE"
+    },
+    "SURC": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "SUTM": {
+      "compliant": false,
+      "sector": "TEXTILE SPINNING"
+    },
+    "SYM": {
+      "compliant": true,
+      "sector": null
+    },
+    "SYS": {
+      "compliant": null,
+      "sector": null
+    },
+    "SZTM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "TATM": {
+      "compliant": true,
+      "sector": "TEXTILE SPINNING"
+    },
+    "TBL": {
+      "compliant": false,
+      "sector": null
+    },
+    "TCORP": {
+      "compliant": true,
+      "sector": null
+    },
+    "TELE": {
+      "compliant": true,
+      "sector": null
+    },
+    "TGL": {
+      "compliant": true,
+      "sector": null
+    },
+    "THALL": {
+      "compliant": false,
+      "sector": null
+    },
+    "THCCL": {
+      "compliant": true,
+      "sector": "CEMENT"
+    },
+    "THCCL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "THCCL-JANB": {
+      "compliant": null,
+      "sector": null
+    },
+    "TICL": {
+      "compliant": true,
+      "sector": null
+    },
+    "TISL": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "TOMCL": {
+      "compliant": true,
+      "sector": null
+    },
+    "TOWL": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "TPL": {
+      "compliant": false,
+      "sector": null
+    },
+    "TPLL": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "TPLP": {
+      "compliant": true,
+      "sector": "PROPERTY"
+    },
+    "TPLRF1": {
+      "compliant": true,
+      "sector": "REAL ESTATE INVESTMENT TRUST"
+    },
+    "TPLT": {
+      "compliant": false,
+      "sector": null
+    },
+    "TREET": {
+      "compliant": true,
+      "sector": null
+    },
+    "TRG": {
+      "compliant": false,
+      "sector": null
+    },
+    "TRIPF": {
+      "compliant": false,
+      "sector": "MISCELLANEOUS"
+    },
+    "TRSM": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "TSBL": {
+      "compliant": false,
+      "sector": null
+    },
+    "TSMF": {
+      "compliant": false,
+      "sector": "CLOSE - END MUTUAL FUND"
+    },
+    "TSML": {
+      "compliant": false,
+      "sector": null
+    },
+    "TSPL": {
+      "compliant": false,
+      "sector": null
+    },
+    "UBDL": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "UBL": {
+      "compliant": false,
+      "sector": "COMMERCIAL BANKS"
+    },
+    "UBL-DECB": {
+      "compliant": null,
+      "sector": null
+    },
+    "UBLPETF": {
+      "compliant": false,
+      "sector": "EXCHANGE TRADED FUNDS"
+    },
+    "UCAPM": {
+      "compliant": false,
+      "sector": "MODARABAS"
+    },
+    "UDLI": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "UDPL": {
+      "compliant": true,
+      "sector": "MISCELLANEOUS"
+    },
+    "UNIC": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "UNITY": {
+      "compliant": false,
+      "sector": null
+    },
+    "UPFL": {
+      "compliant": true,
+      "sector": null
+    },
+    "UVIC": {
+      "compliant": false,
+      "sector": "INSURANCE"
+    },
+    "WAFI": {
+      "compliant": true,
+      "sector": null
+    },
+    "WAHDAT": {
+      "compliant": true,
+      "sector": null
+    },
+    "WAHN": {
+      "compliant": true,
+      "sector": "CHEMICAL"
+    },
+    "WASL": {
+      "compliant": true,
+      "sector": "MODARABAS"
+    },
+    "WAVES": {
+      "compliant": true,
+      "sector": null
+    },
+    "WAVESAPP": {
+      "compliant": true,
+      "sector": null
+    },
+    "WTL": {
+      "compliant": false,
+      "sector": null
+    },
+    "YOUW": {
+      "compliant": false,
+      "sector": "TEXTILE WEAVING"
+    },
+    "ZAHID": {
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
+    },
+    "ZAL": {
+      "compliant": true,
+      "sector": null
+    },
+    "ZIL": {
+      "compliant": true,
+      "sector": null
+    },
+    "ZTL": {
+      "compliant": true,
+      "sector": "TEXTILE WEAVING"
+    },
+    "ZUMA": {
+      "compliant": false,
+      "sector": null
+    }
+  }
+}
