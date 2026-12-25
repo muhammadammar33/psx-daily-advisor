@@ -68,6 +68,22 @@ Blending value with trend beat either alone — confirming the live model's desi
 direction is sound. (It still couldn't beat simply owning *everything* in this
 exceptional bull market — the lesson is **diversify widely**, which DCA does.)
 
+### How many buys per month? (why `picks_per_month: 2`)
+
+Same DCA sim, varying how many names you split each month's Rs 7,500 across:
+
+| Buys/month | Final value | Return | Worst dip | # names | Cash actually deployed |
+|---|---|---|---|---|---|
+| 1 | Rs 617k | +71% | −31% | 20 | 96% |
+| **2** | **Rs 630k** | **+75%** | **−29%** | 29 | **95%** |
+| 3 | Rs 610k | +70% | −28% | 34 | 93% |
+| 4 | Rs 585k | +63% | −28% | 39 | 91% |
+
+**2 wins.** Splitting into 3–4 only shaves the drawdown by ~1 point but **lowers
+return and wastes more cash** to whole-share rounding (a Rs 2,500 slice can't buy
+a sensible lot of a Rs 1,260 share). So the system stays at 2 — revisit only if
+your monthly contribution grows a lot.
+
 ## Point-in-time fundamentals — why not yet, and the fix
 
 The true P/E + dividend-yield tilt (60% of the live score) **can't be backtested

@@ -12,7 +12,10 @@ strategy:
   shariah_only: true        # Shariah-compliant stocks ONLY
 
 rules:
-  picks_per_month: 2              # deploy each month's cash into the top 1–2 names
+  picks_per_month: 2              # backtest-optimal: 2 gave the best return (+75%)
+                                  # and least whole-share rounding waste; 3–4 was
+                                  # worse (see BACKTEST.md). Raise only if your
+                                  # monthly amount grows a lot.
   require_fundamentals_for_picks: true   # only BUY companies whose fundamentals
                                          # (P/E, dividend yield) we can actually see
                                          # — the watchlist can still show others
