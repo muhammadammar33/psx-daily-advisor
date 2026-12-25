@@ -102,7 +102,8 @@ python scripts/build_shariah_universe.py        # refresh Shariah list
 - **v1.3 (now):** research layer — market regime (breadth + index trend),
   sector strength, and latest Pakistan market news on the dashboard & email;
   optional LLM news-sentiment score. ✅
-- **next:** backtesting on accumulated history; better sector coverage;
+- **backtest:** see [BACKTEST.md](BACKTEST.md) — real walk-forward test; honest ~55% monthly / ~73% 6-month hit-rate (no 90% exists)
+- **next:** point-in-time fundamentals backtest; better sector coverage;
   per-company news/sentiment via the LLM layer.
 
 ## Layout
