@@ -8,6 +8,8 @@ import html
 from pathlib import Path
 from datetime import datetime, timezone
 
+from .chart import render_performance_svg
+
 DISCLAIMER = (
     "Rules-based decision support for your own research — NOT investment advice "
     "and NOT a guarantee of profit. Markets carry risk; you can lose money. "
@@ -63,6 +65,8 @@ th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
 td.r,th.r{text-align:right}
 .score{font-weight:700}
 .pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
+.hero{font-size:26px;font-weight:800;margin:0 0 10px}
+.hero .name{font-size:13px;font-weight:400}
 .disc{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.5}
 .empty{color:var(--muted);font-style:italic}
 """
@@ -156,7 +160,24 @@ def _portfolio_card(pnl: dict) -> str:
       <div class="name" style="margin-top:10px">{total_line}</div></div>"""
 
 
-def render_dashboard_html(rec: dict, meta: dict) -> str:
+def _performance_card(rec: dict, history: list[dict] | None) -> str:
+    pnl = rec.get("pnl", {})
+    chart = render_performance_svg(history or [])
+    hero = ""
+    if pnl.get("holdings") and pnl.get("total_value") is not None:
+        tp = pnl.get("total_pnl")
+        if tp is None:
+            hero = f'<div class="hero">Rs {_fmt(pnl["total_value"],0)}<span class="name"> total value</span></div>'
+        else:
+            cls = "pos" if tp >= 0 else "neg"
+            sign = "+" if tp >= 0 else ""
+            hero = (f'<div class="hero">Rs {_fmt(pnl["total_value"],0)}'
+                    f'<span class="{cls}" style="font-size:16px"> {sign}{_fmt(pnl.get("total_return_pct"),1)}%</span>'
+                    f'<span class="name"> total value · {sign}Rs {_fmt(tp,0)} all-time</span></div>')
+    return f'<div class="card"><h2>Performance</h2>{hero}{chart}</div>'
+
+
+def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = None) -> str:
     cash = rec.get("cash_left_after_buys", 0)
     cash_note = (f'<div class="name" style="margin-top:8px">Cash left over after buys: '
                  f'Rs {_fmt(cash,0)} (carry to next month)</div>') if rec.get("buys") else ""
@@ -174,6 +195,8 @@ def render_dashboard_html(rec: dict, meta: dict) -> str:
     {_buy_rows(rec.get('buys', []))}{cash_note}</div>
 
   {_portfolio_card(rec.get('pnl', {}))}
+
+  {_performance_card(rec, history)}
 
   <div class="card"><h2>Your holdings — action needed</h2>{_review_rows(rec.get('reviews', []))}</div>
 

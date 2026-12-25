@@ -1,5 +1,5 @@
 {
-  "_comment": "Your current holdings. Update after you actually trade. shares = number of shares you own; avg_cost = your average buy price (optional). cash_pkr = un-invested cash you're holding. Start empty.",
+  "_comment": "Your current holdings. Update after you actually trade. shares = number of shares you own; avg_cost = your average buy price (optional). cash_pkr = un-invested cash you are holding. Start empty.",
   "cash_pkr": 0,
   "holdings": {}
 }

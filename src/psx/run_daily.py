@@ -32,6 +32,15 @@ def load_config() -> dict:
     return yaml.safe_load((ROOT / "config.yaml").read_text())
 
 
+def _load_portfolio_history() -> list[dict]:
+    import csv
+    path = DATA / "portfolio_history.csv"
+    if not path.exists():
+        return []
+    with path.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def _log_portfolio_history(pnl: dict, day) -> None:
     """Append today's portfolio totals to data/portfolio_history.csv."""
     import csv
@@ -142,11 +151,12 @@ def main() -> int:
         "version": __version__,
     }
 
+    history = _load_portfolio_history()
     write_payload(rec, meta, DATA / "latest.json")
     DOCS.mkdir(exist_ok=True)
-    (DOCS / "index.html").write_text(render_dashboard_html(rec, meta))
+    (DOCS / "index.html").write_text(render_dashboard_html(rec, meta, history))
     (DOCS / "reports").mkdir(exist_ok=True)
-    (DOCS / "reports" / f"{today}.html").write_text(render_dashboard_html(rec, meta))
+    (DOCS / "reports" / f"{today}.html").write_text(render_dashboard_html(rec, meta, history))
 
     if cfg.get("email", {}).get("enabled"):
         prefix = cfg["email"].get("subject_prefix", "[PSX Advisor]")

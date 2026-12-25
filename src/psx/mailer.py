@@ -22,8 +22,10 @@ def send_email(subject: str, html_body: str) -> bool:
     to = os.environ.get("EMAIL_TO", "").strip()
     user = os.environ.get("SMTP_USER", "").strip()
     password = os.environ.get("SMTP_PASSWORD", "").strip()
-    host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip()
-    port = int(os.environ.get("SMTP_PORT", "587"))
+    # Use `or` so an env var that exists but is EMPTY (common when an optional
+    # GitHub secret is unset) falls back to the default instead of crashing.
+    host = (os.environ.get("SMTP_HOST") or "smtp.gmail.com").strip()
+    port = int((os.environ.get("SMTP_PORT") or "587").strip())
 
     if not (to and user and password):
         print("Email not configured (EMAIL_TO / SMTP_USER / SMTP_PASSWORD) — skipping send.")
