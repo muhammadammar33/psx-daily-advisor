@@ -44,6 +44,10 @@ Everything you control lives in `config.yaml`: monthly contribution, max % per
 stock, max % per sector, liquidity floor, how many picks per month, sectors or
 symbols to exclude. Edit it on GitHub and commit — the next run uses it.
 
+## First trade walkthrough
+
+New to this? **[FIRST_TRADE.md](FIRST_TRADE.md)** walks you from the daily pick → placing the KTrade order → recording it for profit/loss tracking.
+
 ## Your holdings & profit tracking — `data/portfolio.json`
 
 After you actually buy or sell, update this file so the advisor knows what you
