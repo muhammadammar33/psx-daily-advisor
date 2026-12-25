@@ -36,68 +36,84 @@ def write_payload(rec: dict, meta: dict, path: str | Path) -> Path:
 
 # ─────────────────────────── HTML dashboard ────────────────────────────────
 _CSS = """
-:root{color-scheme:light dark;--bg:#0f1115;--card:#1a1d24;--fg:#e8eaed;
---muted:#9aa0a6;--line:#2a2e37;--green:#2fbf71;--amber:#f5a623;--red:#e5534b;
---accent:#4c9aff}
-@media(prefers-color-scheme:light){:root{--bg:#f6f7f9;--card:#fff;--fg:#1a1d24;
---muted:#5f6368;--line:#e3e6ea}}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Roboto,
-Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
-.wrap{max-width:1080px;margin:0 auto;padding:20px}
-h1{font-size:22px;margin:0 0 2px}.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
-padding:16px 18px;margin:14px 0}
-.card h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;
-color:var(--muted);margin:0 0 12px}
+:root{color-scheme:light dark;
+--bg:#0d1016;--bg2:#141821;--card:#191e28;--fg:#e9ecf1;--muted:#9aa4b4;
+--line:#252c38;--green:#34d399;--amber:#f5b942;--red:#f26d6d;--accent:#6ea8fe;
+--accentw:rgba(110,168,254,.14);--shadow:0 1px 3px rgba(0,0,0,.45)}
+@media(prefers-color-scheme:light){:root{--bg:#eef1f6;--bg2:#e6ebf2;--card:#fff;
+--fg:#131823;--muted:#5b6472;--line:#e3e8f0;--green:#0f9d58;--amber:#c9820a;
+--red:#d64545;--accent:#2f6bff;--accentw:rgba(47,107,255,.09);
+--shadow:0 1px 3px rgba(20,30,50,.08)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+-webkit-font-smoothing:antialiased;
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 20px 44px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:11px;color:#fff;font-weight:800;font-size:19px;
+display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+background:linear-gradient(135deg,var(--accent),#9b7cff)}
+h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:12.5px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(162px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi.accent{background:linear-gradient(135deg,var(--accentw),transparent)}
+.kpi .k-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:7px;font-weight:600}
+.kpi .k-val{font-size:24px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.kpi .k-sub{font-size:11.5px;color:var(--muted);margin-top:6px}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:5px;margin-bottom:18px;box-shadow:var(--shadow);overflow-x:auto}
+.tab{flex:1;min-width:max-content;border:0;background:none;color:var(--muted);font:inherit;
+font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:.15s}
+.tab:hover{color:var(--fg)}
+.tab.active{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+.panel[hidden]{display:none}
+.panel{animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card:last-child{margin-bottom:0}
+.card h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 12px;font-weight:700}
 .buy{border-left:4px solid var(--green)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
-.sym{font-weight:700;font-size:17px}.name{color:var(--muted);font-size:13px}
-.big{font-size:17px;font-weight:700}.reasons{color:var(--muted);font-size:13px;margin-top:4px}
-.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
-.p-buy{background:rgba(47,191,113,.15);color:var(--green)}
-.p-sell{background:rgba(229,83,75,.15);color:var(--red)}
-.p-trim,.p-review{background:rgba(245,166,35,.15);color:var(--amber)}
-.p-hold{background:rgba(154,160,166,.15);color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
-th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+padding:11px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.sym{font-weight:700;font-size:16px}.name{color:var(--muted);font-size:12.5px}
+.big{font-size:16px;font-weight:700}.reasons{color:var(--muted);font-size:12.5px;margin-top:4px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.p-buy{background:rgba(52,211,153,.16);color:var(--green)}
+.p-sell{background:rgba(242,109,109,.16);color:var(--red)}
+.p-trim,.p-review{background:rgba(245,185,66,.16);color:var(--amber)}
+.p-hold{background:rgba(154,164,178,.16);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 6px;border-top:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
 td.r,th.r{text-align:right}
 .score{font-weight:700}
 .pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
-.hero{font-size:26px;font-weight:800;margin:0 0 10px}
+.hero{font-size:26px;font-weight:800;margin:0 0 10px;letter-spacing:-.02em}
 .hero .name{font-size:13px;font-weight:400}
-.row2{padding:3px 0;font-size:14px}
-.pf-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.pf-cash{font-size:14px;color:var(--muted);margin-left:auto}
-.pf-totals{font-size:14px;color:var(--muted);margin:8px 0 2px}
-.pfbtn{background:var(--bg);border:1px solid var(--line);color:var(--fg);
-  padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
-.pfbtn:hover{border-color:var(--accent)}
-.pfbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-.pfbtn.link{color:var(--accent)}
-.pfx{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px}
-.pf-json{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;
-  font-size:12px;overflow:auto;max-height:160px;color:var(--muted);white-space:pre}
-.pf-msg{font-size:13px;color:var(--green)}
-#pf-table input{background:var(--bg);border:1px solid var(--line);color:var(--fg);
-  border-radius:6px;padding:5px 7px;font-size:13px}
-/* ---- dashboard layout ---- */
-.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
-  gap:10px;margin-bottom:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
-.kpi.accent{border-left:4px solid var(--accent)}
-.kpi .k-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
-.kpi .k-val{font-size:23px;font-weight:800;line-height:1.1}
-.kpi .k-sub{font-size:12px;color:var(--muted);margin-top:5px}
+.row2{padding:3px 0;font-size:13.5px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .grid .card{margin:0}
 .span2{grid-column:1 / -1}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
-ul.news{margin:4px 0;padding-left:18px}ul.news li{margin:5px 0;font-size:14px}
+.pf-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pf-cash{font-size:13.5px;color:var(--muted);margin-left:auto}
+.pf-totals{font-size:14px;color:var(--muted);margin:10px 0 2px}
+.pfbtn{background:var(--bg2);border:1px solid var(--line);color:var(--fg);
+padding:8px 13px;border-radius:9px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.pfbtn:hover{border-color:var(--accent)}
+.pfbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.pfbtn.link{color:var(--accent)}
+.pfx{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px}
+.pf-json{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:11px;
+font-size:12px;overflow:auto;max-height:150px;color:var(--muted);white-space:pre}
+.pf-msg{font-size:13px;color:var(--green)}
+#pf-table input{background:var(--bg2);border:1px solid var(--line);color:var(--fg);
+border-radius:7px;padding:6px 8px;font-size:13px}
+#pf-table input:focus{outline:2px solid var(--accentw);border-color:var(--accent)}
+ul.news{margin:4px 0;padding-left:18px}ul.news li{margin:7px 0;font-size:13.5px}
 ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decoration:underline}
-.disc{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.5}
+.disc{color:var(--muted);font-size:11.5px;margin-top:22px;line-height:1.55}
 .empty{color:var(--muted);font-style:italic}
 """
 
@@ -432,35 +448,65 @@ def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = No
 <title>{_esc(meta.get('title','PSX Daily Advisor'))}</title><style>{_CSS}</style></head>
 <body><div class="wrap">
   <div class="topbar">
-    <div><h1>{_esc(meta.get('title','PSX Daily Advisor'))}</h1>
-    <div class="sub" style="margin:0">Shariah-compliant · long-term · updated {_esc(meta.get('generated'))}</div></div>
-    <div class="sub" style="margin:0">{meta.get('eligible_count','?')} eligible of
-     {meta.get('universe_count','?')} companies · {meta.get('history_sessions','?')} sessions of history</div>
+    <div class="brand"><div class="logo">₨</div>
+      <div><h1>{_esc(meta.get('title','PSX Daily Advisor'))}</h1>
+      <div class="sub">Shariah-compliant · long-term · updated {_esc(meta.get('generated'))}</div></div></div>
+    <div class="sub">{meta.get('eligible_count','?')} eligible of
+     {meta.get('universe_count','?')} companies · {meta.get('history_sessions','?')} sessions</div>
   </div>
 
   {_kpi_row(rec, meta)}
 
-  <div class="card buy span2"><h2>This month — deploy Rs {_fmt(rec.get('monthly_contribution'),0)}</h2>
-    {_buy_rows(rec.get('buys', []))}{cash_note}</div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="portfolio">Portfolio</button>
+    <button class="tab" data-tab="watchlist">Watchlist</button>
+    <button class="tab" data-tab="news">News</button>
+  </nav>
 
-  <div class="grid">
-    {_market_card(rec.get('research', {}))}
-    {_portfolio_card(rec.get('pnl', {}))}
+  <section class="panel" id="tab-today">
+    <div class="card buy"><h2>This month — deploy Rs {_fmt(rec.get('monthly_contribution'),0)}</h2>
+      {_buy_rows(rec.get('buys', []))}{cash_note}</div>
+    <div class="grid">
+      {_market_card(rec.get('research', {}))}
+      <div class="card"><h2>Your holdings — action needed</h2>{_review_rows(rec.get('reviews', []))}</div>
+    </div>
+  </section>
 
-    <div class="span2">{_portfolio_form(rec, meta)}</div>
+  <section class="panel" id="tab-portfolio" hidden>
+    <div class="grid">
+      {_portfolio_card(rec.get('pnl', {}))}
+      {_performance_card(rec, history)}
+    </div>
+    {_portfolio_form(rec, meta)}
+  </section>
 
-    <div class="span2">{_performance_card(rec, history)}</div>
-
-    <div class="card"><h2>Your holdings — action needed</h2>{_review_rows(rec.get('reviews', []))}</div>
-    {_news_card(rec.get('research', {}))}
-
-    <div class="card span2"><h2>Top watchlist (highest-scoring eligible)</h2>
+  <section class="panel" id="tab-watchlist" hidden>
+    <div class="card"><h2>Top watchlist (highest-scoring eligible)</h2>
       <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
       {_watch_rows(rec.get('top_watchlist', []))}</table></div>
-  </div>
+  </section>
+
+  <section class="panel" id="tab-news" hidden>
+    {_news_card(rec.get('research', {})) or '<div class="card"><h2>Latest market news</h2><div class="empty">No headlines available right now.</div></div>'}
+  </section>
 
   <div class="disc">⚠️ {_esc(DISCLAIMER)}</div>
-</div></body></html>"""
+</div>
+<script>
+(function(){{
+  var tabs=document.querySelectorAll('.tab'), KEY='psx_tab';
+  function show(id){{
+    document.querySelectorAll('.panel').forEach(function(p){{p.hidden=(p.id!=='tab-'+id);}});
+    tabs.forEach(function(t){{t.classList.toggle('active',t.dataset.tab===id);}});
+    try{{localStorage.setItem(KEY,id);}}catch(e){{}}
+  }}
+  tabs.forEach(function(t){{t.addEventListener('click',function(){{show(t.dataset.tab);}});}});
+  var s=null; try{{s=localStorage.getItem(KEY);}}catch(e){{}}
+  show(s&&document.getElementById('tab-'+s)?s:'today');
+}})();
+</script>
+</body></html>"""
 
 
 def render_email_html(rec: dict, meta: dict) -> str:
