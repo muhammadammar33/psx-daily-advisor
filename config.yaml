@@ -27,14 +27,14 @@ rules:
   exclude_symbols: []             # e.g. ["XYZ"] to never recommend a specific company
 
 # How much each factor counts toward a company's score (auto-renormalised if a
-# factor has no data yet — e.g. fundamentals before v1.1, or trend before enough
-# price history has accumulated).
+# factor has no data yet — e.g. trend before enough price history has
+# accumulated). Value & income come from the weekly fundamentals cache.
 scoring:
   weights:
-    trend: 0.30         # is the price in a healthy long-term uptrend?
-    momentum: 0.20      # 3–6 month relative strength
-    value: 0.20         # cheapness (P/E, P/B)      — needs fundamentals (v1.1)
-    income: 0.20        # dividend yield            — needs fundamentals (v1.1)
+    trend: 0.25         # is the price in a healthy long-term uptrend?
+    momentum: 0.15      # 3–6 month relative strength
+    value: 0.25         # cheapness — lower P/E ranks higher
+    income: 0.25        # dividend yield — higher ranks higher
     liquidity: 0.10     # easy to buy/sell without moving the price
 
 email:

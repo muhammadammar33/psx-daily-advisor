@@ -62,6 +62,7 @@ th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
 th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
 td.r,th.r{text-align:right}
 .score{font-weight:700}
+.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
 .disc{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.5}
 .empty{color:var(--muted);font-style:italic}
 """
@@ -114,6 +115,47 @@ def _watch_rows(watch):
     return "".join(out)
 
 
+def _portfolio_card(pnl: dict) -> str:
+    rows = pnl.get("holdings", [])
+    if not rows:
+        return ('<div class="card"><h2>Your portfolio — profit / loss</h2>'
+                '<div class="empty">No holdings tracked yet. After you buy, add them to '
+                'data/portfolio.json (shares + avg_cost) and your profit/loss shows here.</div></div>')
+    body = []
+    for r in rows:
+        pnl_v = r.get("pnl")
+        pct = r.get("pnl_pct")
+        if pnl_v is None:
+            tag = '<span class="name">add avg_cost for P&amp;L</span>'
+        else:
+            cls = "pos" if pnl_v >= 0 else "neg"
+            sign = "+" if pnl_v >= 0 else ""
+            tag = (f'<span class="{cls}">{sign}Rs {_fmt(pnl_v,0)}'
+                   f' ({sign}{_fmt(pct,1)}%)</span>')
+        body.append(f"""<tr><td><b>{_esc(r['symbol'])}</b><div class="name">{r['shares']} sh
+          @ Rs {_fmt(r.get('avg_cost'))}</div></td>
+          <td class="r">Rs {_fmt(r.get('price'))}</td>
+          <td class="r">Rs {_fmt(r.get('value'),0)}</td>
+          <td class="r">{tag}</td></tr>""")
+    tp = pnl.get("total_pnl")
+    tr = pnl.get("total_return_pct")
+    if tp is None:
+        total_line = (f'Market value Rs {_fmt(pnl.get("market_value"),0)} · '
+                      f'cash Rs {_fmt(pnl.get("cash_pkr"),0)} · '
+                      f'<b>total Rs {_fmt(pnl.get("total_value"),0)}</b>')
+    else:
+        cls = "pos" if tp >= 0 else "neg"
+        sign = "+" if tp >= 0 else ""
+        total_line = (f'Invested Rs {_fmt(pnl.get("invested_cost"),0)} → '
+                      f'now Rs {_fmt(pnl.get("market_value"),0)} · '
+                      f'<b class="{cls}">{sign}Rs {_fmt(tp,0)} ({sign}{_fmt(tr,1)}%)</b> · '
+                      f'cash Rs {_fmt(pnl.get("cash_pkr"),0)}')
+    return f"""<div class="card"><h2>Your portfolio — profit / loss</h2>
+      <table><tr><th>Holding</th><th class="r">Price</th><th class="r">Value</th>
+      <th class="r">Unrealised P&amp;L</th></tr>{''.join(body)}</table>
+      <div class="name" style="margin-top:10px">{total_line}</div></div>"""
+
+
 def render_dashboard_html(rec: dict, meta: dict) -> str:
     cash = rec.get("cash_left_after_buys", 0)
     cash_note = (f'<div class="name" style="margin-top:8px">Cash left over after buys: '
@@ -130,6 +172,8 @@ def render_dashboard_html(rec: dict, meta: dict) -> str:
 
   <div class="card buy"><h2>This month — deploy Rs {_fmt(rec.get('monthly_contribution'),0)}</h2>
     {_buy_rows(rec.get('buys', []))}{cash_note}</div>
+
+  {_portfolio_card(rec.get('pnl', {}))}
 
   <div class="card"><h2>Your holdings — action needed</h2>{_review_rows(rec.get('reviews', []))}</div>
 
@@ -160,9 +204,23 @@ def render_email_html(rec: dict, meta: dict) -> str:
                  or "<li>Nothing to sell or trim.</li>")
     watch = "".join(f'<li>{_esc(w["symbol"])} ({_fmt(w["score"],1)})</li>'
                     for w in rec.get("top_watchlist", [])[:5])
+    pnl = rec.get("pnl", {})
+    if pnl.get("holdings"):
+        tp = pnl.get("total_pnl")
+        if tp is None:
+            pnl_line = line("Portfolio:", f"value Rs {_fmt(pnl.get('total_value'),0)} "
+                            f"(add avg_cost in portfolio.json to see profit/loss).")
+        else:
+            sign = "+" if tp >= 0 else ""
+            pnl_line = line("Portfolio:", f"invested Rs {_fmt(pnl.get('invested_cost'),0)} → "
+                            f"now Rs {_fmt(pnl.get('market_value'),0)} "
+                            f"({sign}Rs {_fmt(tp,0)}, {sign}{_fmt(pnl.get('total_return_pct'),1)}%).")
+    else:
+        pnl_line = ""
     return f"""<html><body style="font-family:Arial,sans-serif;color:#1a1d24">
     <h2>PSX Daily Advisor — {_esc(meta.get('generated'))}</h2>
     {line('Plan:', f"deploy Rs {_fmt(rec.get('monthly_contribution'),0)} this month, Shariah-compliant, long-term.")}
+    {pnl_line}
     <h3>Buy</h3>{buy_block}
     <h3>Your holdings</h3><ul>{rev_block}</ul>
     <h3>Top of the watchlist</h3><ul>{watch}</ul>

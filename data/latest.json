@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-25 05:26 UTC",
+    "generated": "2026-12-25 05:48 UTC",
     "universe_count": 527,
     "eligible_count": 167,
     "compliant_count": 272,
@@ -207,6 +207,15 @@
           "ranked on size/liquidity while price history builds"
         ]
       }
-    ]
+    ],
+    "pnl": {
+      "holdings": [],
+      "cash_pkr": 0.0,
+      "invested_cost": 0.0,
+      "market_value": 0.0,
+      "total_value": 0.0,
+      "total_pnl": null,
+      "total_return_pct": null
+    }
   }
 }

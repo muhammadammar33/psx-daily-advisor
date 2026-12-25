@@ -1,0 +1,12 @@
+{
+  "name": "psx-daily-advisor-scraper",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Playwright fundamentals scraper for PSX Daily Advisor (weekly batch).",
+  "scripts": {
+    "fundamentals": "node scripts/build_fundamentals.js"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0"
+  }
+}

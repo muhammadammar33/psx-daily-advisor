@@ -1,4 +1,4 @@
-name: Weekly Shariah universe refresh
+name: Weekly Shariah + fundamentals refresh
 
 on:
   schedule:
@@ -11,22 +11,36 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Rebuild Shariah universe
+
+      - name: Rebuild Shariah universe (prices + compliance)
         run: python scripts/build_shariah_universe.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Rebuild fundamentals (dividend yield, P/E, EPS, P/B)
+        run: node scripts/build_fundamentals.js
+
       - name: Commit
         run: |
           git config user.name  "psx-advisor-bot"
           git config user.email "actions@github.com"
-          git add data/shariah_universe.json
+          git add data/shariah_universe.json data/fundamentals.json
           if git diff --cached --quiet; then
             echo "No changes."
           else
-            git commit -m "Weekly Shariah universe refresh $(date -u +%Y-%m-%d)"
+            git commit -m "Weekly Shariah + fundamentals refresh $(date -u +%Y-%m-%d)"
             git push
           fi

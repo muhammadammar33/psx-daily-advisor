@@ -20,7 +20,7 @@ Every weekday 08:30 AM PKT (GitHub Actions, free)
   1. Fetch all ~527 PSX companies (price, volume) from www.psx.com.pk
   2. Save a daily snapshot  → data/snapshots/  (your price history grows for free)
   3. Keep only Shariah-compliant + liquid + sensibly-priced companies
-  4. Score them (trend, momentum, liquidity; value & dividends coming in v1.1)
+  4. Score them (value/P-E, dividend yield, trend, momentum, liquidity)
   5. Size this month's Rs. 5,000–10,000 across the top 1–2, within your caps
   6. Flag any holding to SELL / TRIM / REVIEW
   7. Email you + update your dashboard
@@ -35,14 +35,19 @@ Everything you control lives in `config.yaml`: monthly contribution, max % per
 stock, max % per sector, liquidity floor, how many picks per month, sectors or
 symbols to exclude. Edit it on GitHub and commit — the next run uses it.
 
-## Your holdings — `data/portfolio.json`
+## Your holdings & profit tracking — `data/portfolio.json`
 
 After you actually buy or sell, update this file so the advisor knows what you
-own (and can tell you what to trim or exit):
+own. Include `avg_cost` (your average buy price) and it will show your
+**profit/loss** — per holding and overall — on the dashboard and in the email:
 
 ```json
 { "cash_pkr": 0, "holdings": { "MEBL": { "shares": 10, "avg_cost": 530 } } }
 ```
+
+Every run also appends your portfolio's total value to
+`data/portfolio_history.csv`, so your performance over time is recorded (and
+charts can be built from it later).
 
 ## One-time setup (≈5 minutes)
 
@@ -73,12 +78,13 @@ python scripts/build_shariah_universe.py        # refresh Shariah list
 
 ## Roadmap
 
-- **v1 (now):** full pipeline — prices, Shariah filter, trend/momentum/liquidity
-  scoring, DCA sizing, email + dashboard, daily buy/trim/sell actions.
-- **v1.1:** fundamentals (dividend yield, P/E, EPS, earnings quality) folded into
-  the score, via `dps.psx.com.pk` / rendered sources — makes long-term picks
-  genuinely fundamentals-driven.
-- **v1.2:** backtesting on accumulated history; performance tracking of past calls.
+- **v1:** full pipeline — prices, Shariah filter, trend/momentum/liquidity
+  scoring, DCA sizing, email + dashboard, daily buy/trim/sell actions. ✅
+- **v1.1 (now):** fundamentals (dividend yield, P/E, EPS, P/B) folded into the
+  score so long-term picks are value- and income-driven; plus **portfolio
+  profit/loss tracking** and a daily performance log. ✅
+- **v1.2 (next):** backtesting on accumulated history; a performance chart on the
+  dashboard; better sector coverage.
 
 ## Layout
 
@@ -86,10 +92,13 @@ python scripts/build_shariah_universe.py        # refresh Shariah list
 config.yaml                  your settings
 data/snapshots/              daily price snapshots (history)
 data/shariah_universe.json   cached Shariah-compliant list (weekly)
-data/portfolio.json          your holdings
+data/fundamentals.json       cached dividend yield / P/E / EPS / P/B (weekly)
+data/portfolio.json          your holdings (+ avg_cost for profit/loss)
+data/portfolio_history.csv   your portfolio value logged over time
 data/latest.json             machine-readable latest recommendation
 docs/index.html              your dashboard (GitHub Pages)
 src/psx/                      the engine (fetch, score, recommend, report)
-scripts/                      batch jobs
+scripts/build_shariah_universe.py   weekly: compliance (Python)
+scripts/build_fundamentals.js       weekly: fundamentals (Node + Playwright)
 .github/workflows/           the daily & weekly automation
 ```

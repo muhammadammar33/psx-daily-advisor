@@ -61,6 +61,38 @@ def test_position_sizing_respects_cash_and_caps():
         assert abs(b["amount"] - b["shares"] * b["price"]) < 1e-6
 
 
+def test_fundamentals_drive_value_and_income():
+    # Two names, identical technicals; A is cheaper (low P/E) and pays more.
+    def mk(sym, closes):
+        rows = [{"close": c, "high": None, "low": None, "volume": 50000} for c in closes]
+        ind = indicators.compute(rows)
+        ind["avg_volume"] = 50000
+        return {"symbol": sym, "name": sym, "sector": "X", "ind": ind}
+    flat = [20.0] * 60
+    a = mk("A", flat); a["fund"] = {"pe": 5.0, "dividend_yield": 10.0}
+    b = mk("B", flat); b["fund"] = {"pe": 25.0, "dividend_yield": 1.0}
+    weights = {"trend": 0.25, "momentum": 0.15, "value": 0.25,
+               "income": 0.25, "liquidity": 0.10}
+    scored = score.score_universe([a, b], weights)
+    assert scored[0]["symbol"] == "A"          # cheaper + higher yield wins
+    assert scored[0]["subscores"]["value"] is not None
+    assert scored[0]["subscores"]["income"] is not None
+
+
+def test_pnl_computes_gains_and_totals():
+    port = {"cash_pkr": 100,
+            "holdings": {"X": {"shares": 10, "avg_cost": 50.0},
+                         "Y": {"shares": 5, "avg_cost": 200.0}}}
+    prices = {"X": 60.0, "Y": 180.0}
+    pnl = recommend.compute_pnl(port, prices, {"X": "Xco", "Y": "Yco"})
+    assert pnl["invested_cost"] == 10 * 50 + 5 * 200      # 1500
+    assert pnl["market_value"] == 10 * 60 + 5 * 180       # 1500
+    assert pnl["total_pnl"] == 0.0                        # +100 on X, -100 on Y
+    xrow = next(h for h in pnl["holdings"] if h["symbol"] == "X")
+    assert xrow["pnl"] == 100.0 and round(xrow["pnl_pct"], 1) == 20.0
+    assert pnl["total_value"] == 1500 + 100               # + cash
+
+
 def test_noncompliant_holding_is_flagged_sell():
     rec = recommend.build_recommendation(
         scored=[], portfolio={"cash_pkr": 0, "holdings": {"HBL": {"shares": 10}}},

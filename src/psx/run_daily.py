@@ -11,13 +11,15 @@ from datetime import datetime, timezone
 
 import yaml
 
+import json
+
 from . import __version__
 from .fetch_prices import fetch_quotes
 from .store import save_snapshot, load_history
 from .indicators import compute as compute_indicators
 from .shariah import load_universe, compliant_symbols
 from .score import score_universe
-from .recommend import load_portfolio, build_recommendation
+from .recommend import load_portfolio, build_recommendation, compute_pnl
 from .report import (write_payload, render_dashboard_html, render_email_html)
 from .mailer import send_email
 
@@ -28,6 +30,21 @@ DOCS = ROOT / "docs"
 
 def load_config() -> dict:
     return yaml.safe_load((ROOT / "config.yaml").read_text())
+
+
+def _log_portfolio_history(pnl: dict, day) -> None:
+    """Append today's portfolio totals to data/portfolio_history.csv."""
+    import csv
+    path = DATA / "portfolio_history.csv"
+    new = not path.exists()
+    with path.open("a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["date", "invested_cost", "market_value", "cash",
+                        "total_value", "total_pnl", "total_return_pct"])
+        w.writerow([day.isoformat(), pnl["invested_cost"], pnl["market_value"],
+                    pnl["cash_pkr"], pnl["total_value"], pnl["total_pnl"],
+                    pnl["total_return_pct"]])
 
 
 def eligible(sym, ind, price, compliant, rules) -> bool:
@@ -68,6 +85,17 @@ def main() -> int:
         print("WARNING: no shariah_universe.json yet — run scripts/build_shariah_universe.py")
         compliant, sector_of = set(), {}
 
+    # Fundamentals (cached weekly by scripts/build_fundamentals.js). Optional.
+    fund_path = DATA / "fundamentals.json"
+    fund_by_symbol = {}
+    if fund_path.exists():
+        fund_by_symbol = json.loads(fund_path.read_text()).get("stocks", {})
+        n_fund = sum(1 for v in fund_by_symbol.values() if v and v.get("pe") is not None)
+        print(f"Fundamentals loaded for {n_fund} companies.")
+    else:
+        print("No fundamentals.json yet — scoring on technicals only "
+              "(run scripts/build_fundamentals.js to add value/income factors).")
+
     price_by_symbol = {q.symbol: q.current for q in quotes if q.current}
 
     # Build candidate list (eligible only)
@@ -80,10 +108,11 @@ def main() -> int:
         if not ind.get("avg_volume") and q.volume:
             ind["avg_volume"] = q.volume
         if eligible(q.symbol, ind, q.current, compliant, rules):
+            fund = fund_by_symbol.get(q.symbol) or None
             candidates.append({
                 "symbol": q.symbol, "name": q.name,
                 "sector": sector_of.get(q.symbol, "UNKNOWN"),
-                "ind": ind, "fund": None,  # fundamentals land in v1.1
+                "ind": ind, "fund": fund,
             })
 
     print(f"Eligible (Shariah + liquid + priced): {len(candidates)} companies.")
@@ -96,6 +125,12 @@ def main() -> int:
         float(cfg["investor"]["monthly_contribution_pkr"]),
         eligible_syms, compliant, price_by_symbol,
     )
+
+    # Portfolio profit/loss tracking
+    name_by_symbol = {q.symbol: q.name for q in quotes}
+    pnl = compute_pnl(portfolio, price_by_symbol, name_by_symbol)
+    rec["pnl"] = pnl
+    _log_portfolio_history(pnl, today)
 
     meta = {
         "title": cfg.get("dashboard", {}).get("title", "PSX Daily Advisor"),

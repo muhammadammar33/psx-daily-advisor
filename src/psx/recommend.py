@@ -33,6 +33,53 @@ def portfolio_value(portfolio: dict, price_by_symbol: dict[str, float]) -> float
     return total
 
 
+def compute_pnl(portfolio: dict, price_by_symbol: dict[str, float],
+                name_by_symbol: dict[str, str] | None = None) -> dict:
+    """Per-holding and total profit/loss, using avg_cost from portfolio.json.
+
+    Returns holdings with current value, cost basis, unrealised P&L (Rs & %),
+    plus portfolio totals: invested, market value, cash, total P&L and return %.
+    """
+    name_by_symbol = name_by_symbol or {}
+    rows: list[dict] = []
+    total_cost = total_mkt = 0.0
+    for sym, h in portfolio.get("holdings", {}).items():
+        shares = h.get("shares", 0)
+        if shares <= 0:
+            continue
+        price = price_by_symbol.get(sym)
+        avg_cost = h.get("avg_cost")
+        mkt = shares * price if price else None
+        cost = shares * avg_cost if avg_cost else None
+        pnl = (mkt - cost) if (mkt is not None and cost is not None) else None
+        pnl_pct = (pnl / cost * 100.0) if (pnl is not None and cost) else None
+        if mkt is not None:
+            total_mkt += mkt
+        if cost is not None:
+            total_cost += cost
+        rows.append({
+            "symbol": sym, "name": name_by_symbol.get(sym, sym), "shares": shares,
+            "avg_cost": avg_cost, "price": round(price, 2) if price else None,
+            "cost": round(cost, 2) if cost is not None else None,
+            "value": round(mkt, 2) if mkt is not None else None,
+            "pnl": round(pnl, 2) if pnl is not None else None,
+            "pnl_pct": round(pnl_pct, 2) if pnl_pct is not None else None,
+        })
+    rows.sort(key=lambda r: (r["value"] is None, -(r["value"] or 0)))
+    cash = float(portfolio.get("cash_pkr", 0.0))
+    total_pnl = (total_mkt - total_cost) if total_cost else None
+    return {
+        "holdings": rows,
+        "cash_pkr": round(cash, 2),
+        "invested_cost": round(total_cost, 2),
+        "market_value": round(total_mkt, 2),
+        "total_value": round(total_mkt + cash, 2),
+        "total_pnl": round(total_pnl, 2) if total_pnl is not None else None,
+        "total_return_pct": round(total_pnl / total_cost * 100.0, 2)
+                            if total_pnl is not None and total_cost else None,
+    }
+
+
 def build_recommendation(
     scored: list[dict],
     portfolio: dict,
