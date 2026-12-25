@@ -189,6 +189,7 @@ def main() -> int:
     pnl = compute_pnl(portfolio, price_by_symbol, name_by_symbol)
     rec["pnl"] = pnl
     rec["portfolio"] = portfolio          # for the dashboard portfolio editor
+    rec["prices"] = {s: round(p, 2) for s, p in price_by_symbol.items()}
     _log_portfolio_history(pnl, today)
 
     meta = {

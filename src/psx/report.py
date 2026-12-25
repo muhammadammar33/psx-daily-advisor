@@ -43,7 +43,7 @@ _CSS = """
 --muted:#5f6368;--line:#e3e6ea}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Roboto,
 Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
-.wrap{max-width:860px;margin:0 auto;padding:20px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
 h1{font-size:22px;margin:0 0 2px}.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
 padding:16px 18px;margin:14px 0}
@@ -70,17 +70,31 @@ td.r,th.r{text-align:right}
 .row2{padding:3px 0;font-size:14px}
 .pf-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .pf-cash{font-size:14px;color:var(--muted);margin-left:auto}
-.pfbtn{background:var(--card2,#1b1f27);border:1px solid var(--border,#2a2f3a);color:var(--text,#e6e6e6);
+.pf-totals{font-size:14px;color:var(--muted);margin:8px 0 2px}
+.pfbtn{background:var(--bg);border:1px solid var(--line);color:var(--fg);
   padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
 .pfbtn:hover{border-color:var(--accent)}
 .pfbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .pfbtn.link{color:var(--accent)}
 .pfx{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px}
-.pf-json{background:#0d1017;border:1px solid var(--border,#2a2f3a);border-radius:8px;padding:10px;
-  font-size:12px;overflow:auto;max-height:180px;color:#9ecbff;white-space:pre}
+.pf-json{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;
+  font-size:12px;overflow:auto;max-height:160px;color:var(--muted);white-space:pre}
 .pf-msg{font-size:13px;color:var(--green)}
-#pf-table input{background:#0d1017;border:1px solid var(--border,#2a2f3a);color:var(--text,#e6e6e6);
+#pf-table input{background:var(--bg);border:1px solid var(--line);color:var(--fg);
   border-radius:6px;padding:5px 7px;font-size:13px}
+/* ---- dashboard layout ---- */
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
+  gap:10px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.kpi.accent{border-left:4px solid var(--accent)}
+.kpi .k-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.kpi .k-val{font-size:23px;font-weight:800;line-height:1.1}
+.kpi .k-sub{font-size:12px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.grid .card{margin:0}
+.span2{grid-column:1 / -1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
 ul.news{margin:4px 0;padding-left:18px}ul.news li{margin:5px 0;font-size:14px}
 ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decoration:underline}
 .disc{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.5}
@@ -237,7 +251,9 @@ _PF_FORM = r"""<div class="card" id="pf-editor"><h2>Update your portfolio</h2>
   profit/loss and performance chart update on the next daily run. Nothing is sent
   anywhere — this runs entirely in your browser.</p>
   <table id="pf-table"><thead><tr><th>Symbol</th><th class="r">Shares</th>
-    <th class="r">Avg cost (Rs)</th><th></th></tr></thead><tbody></tbody></table>
+    <th class="r">Avg cost (Rs)</th><th class="r">Value now (Rs)</th><th></th></tr></thead>
+    <tbody></tbody></table>
+  <div id="pf-totals" class="pf-totals"></div>
   <div class="pf-row">
     <button class="pfbtn" onclick="pfAddRow()">+ Add row</button>
     <button class="pfbtn" onclick="pfAddPicks()">+ Add today's picks</button>
@@ -258,6 +274,7 @@ _PF_FORM = r"""<div class="card" id="pf-editor"><h2>Update your portfolio</h2>
 (function(){
   var DATA = __PF_DATA__;
   var rows = (DATA.holdings||[]).map(function(h){return {s:h.symbol,n:h.shares,c:h.avg_cost};});
+  if (DATA.cash!=null) document.getElementById("pf-cash").value = DATA.cash;
   var LS = "psx_portfolio_draft";
   try { var saved = JSON.parse(localStorage.getItem(LS)||"null");
         if (saved && saved.rows && saved.rows.length) { rows = saved.rows;
@@ -274,6 +291,7 @@ _PF_FORM = r"""<div class="card" id="pf-editor"><h2>Update your portfolio</h2>
       tr.innerHTML='<td><input value="'+esc(r.s)+'" placeholder="OGDC" oninput="pfEdit('+i+',\'s\',this.value)" style="width:90px;text-transform:uppercase"></td>'+
         '<td class="r"><input type="number" min="0" step="1" value="'+esc(r.n)+'" oninput="pfEdit('+i+',\'n\',this.value)" style="width:90px"></td>'+
         '<td class="r"><input type="number" min="0" step="0.01" value="'+esc(r.c)+'" oninput="pfEdit('+i+',\'c\',this.value)" style="width:110px"></td>'+
+        '<td class="r big pfval" data-i="'+i+'">—</td>'+
         '<td><button class="pfx" onclick="pfDel('+i+')">✕</button></td>';
       b.appendChild(tr);
     });
@@ -288,8 +306,29 @@ _PF_FORM = r"""<div class="card" id="pf-editor"><h2>Update your portfolio</h2>
     var cash=parseFloat(document.getElementById("pf-cash").value)||0;
     return {cash_pkr:cash, holdings:h};
   }
+  var PRICES = DATA.prices||{};
+  function fmt(n){return Math.round(n).toLocaleString("en-PK");}
   window.pfSync=function(){
     document.getElementById("pf-json").textContent=JSON.stringify(build(),null,2);
+    // live rupee value per row + running totals
+    var mkt=0, invested=0, haveCost=false;
+    document.querySelectorAll(".pfval").forEach(function(td){
+      var r=rows[+td.dataset.i]; var sym=(r.s||"").trim().toUpperCase();
+      var sh=parseInt(r.n,10)||0; var px=PRICES[sym];
+      if(px&&sh){ var v=px*sh; td.textContent="Rs "+fmt(v); mkt+=v; }
+      else td.textContent="—";
+      var c=parseFloat(r.c); if(px&&sh&&c>0){ invested+=c*sh; haveCost=true; }
+    });
+    var cash=parseFloat(document.getElementById("pf-cash").value)||0;
+    var t=document.getElementById("pf-totals");
+    var pl = mkt - invested;
+    var cls = pl>=0 ? "pos" : "neg";
+    var sign = pl>=0 ? "+" : "";
+    var plHtml = haveCost ? ' · <b>P/L</b> <span class="'+cls+'">'+sign+"Rs "+fmt(pl)+
+       " ("+sign+(invested?((pl/invested*100).toFixed(1)):"0.0")+"%)</span>" : "";
+    t.innerHTML = mkt||cash ?
+      ('<b>Holdings value</b> Rs '+fmt(mkt)+(cash?' · <b>Cash</b> Rs '+fmt(cash):"")+
+       ' · <b>Total</b> Rs '+fmt(mkt+cash)+plHtml) : "";
     try{localStorage.setItem(LS,JSON.stringify({rows:rows,cash:document.getElementById("pf-cash").value}));}catch(e){}
   };
   window.pfEdit=function(i,k,v){rows[i][k]=v;pfSync();};
@@ -334,9 +373,53 @@ def _portfolio_form(rec: dict, meta: dict) -> str:
     picks = [{"symbol": b["symbol"], "shares": b["shares"], "price": b["price"]}
              for b in rec.get("buys", [])]
     data = {"holdings": holdings, "cash": port.get("cash_pkr", 0),
-            "picks": picks, "repo": meta.get("github_repo", "")}
+            "picks": picks, "repo": meta.get("github_repo", ""),
+            "prices": rec.get("prices", {})}   # so any typed symbol values live
     blob = json.dumps(data).replace("</", "<\\/")
     return _PF_FORM.replace("__PF_DATA__", blob)
+
+
+def _kpi(label: str, val: str, sub: str = "", accent: bool = False) -> str:
+    cls = "kpi accent" if accent else "kpi"
+    sub = f'<div class="k-sub">{sub}</div>' if sub else ""
+    return f'<div class="{cls}"><div class="k-label">{_esc(label)}</div>' \
+           f'<div class="k-val">{val}</div>{sub}</div>'
+
+
+def _kpi_row(rec: dict, meta: dict) -> str:
+    pnl = rec.get("pnl", {}) or {}
+    has = bool(pnl.get("holdings"))
+    # Portfolio value
+    if has:
+        pv = _kpi("Portfolio value", f'Rs {_fmt(pnl.get("total_value"), 0)}',
+                  f'{len(pnl["holdings"])} holding(s)')
+    else:
+        pv = _kpi("Portfolio value", "Rs 0", "No holdings yet — use the editor below")
+    # Total P/L
+    tp = pnl.get("total_pnl")
+    if has and tp is not None:
+        sign = "+" if tp >= 0 else ""
+        cls = "pos" if tp >= 0 else "neg"
+        pl = _kpi("Total profit / loss",
+                  f'<span class="{cls}">{sign}Rs {_fmt(tp, 0)}</span>',
+                  f'{sign}{_fmt(pnl.get("total_return_pct"), 1)}% on Rs {_fmt(pnl.get("invested_cost"), 0)} invested')
+    else:
+        pl = _kpi("Total profit / loss", "—",
+                  "Add avg_cost in the editor to track gains")
+    # This month
+    nb = len(rec.get("buys", []))
+    deploy = _kpi("This month to deploy", f'Rs {_fmt(rec.get("monthly_contribution"), 0)}',
+                  f'{nb} buy(s) ready below' if nb else "No buy clears the rules today",
+                  accent=True)
+    # Market regime
+    reg = (rec.get("research", {}) or {}).get("regime", {})
+    br = (rec.get("research", {}) or {}).get("breadth", {})
+    lbl = reg.get("label", "neutral")
+    cls = {"risk-on": "pos", "risk-off": "neg"}.get(lbl, "")
+    mk = _kpi("Market today",
+              f'<span class="{cls}">{_esc(lbl.upper())}</span>',
+              f'{br.get("pct_positive", "?")}% of stocks up')
+    return f'<div class="kpis">{pv}{pl}{deploy}{mk}</div>'
 
 
 def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = None) -> str:
@@ -348,29 +431,33 @@ def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = No
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{_esc(meta.get('title','PSX Daily Advisor'))}</title><style>{_CSS}</style></head>
 <body><div class="wrap">
-  <h1>{_esc(meta.get('title','PSX Daily Advisor'))}</h1>
-  <div class="sub">Shariah-compliant · long-term · updated {_esc(meta.get('generated'))} ·
-   {meta.get('eligible_count','?')} eligible of {meta.get('universe_count','?')} companies ·
-   price history: {meta.get('history_sessions','?')} sessions</div>
+  <div class="topbar">
+    <div><h1>{_esc(meta.get('title','PSX Daily Advisor'))}</h1>
+    <div class="sub" style="margin:0">Shariah-compliant · long-term · updated {_esc(meta.get('generated'))}</div></div>
+    <div class="sub" style="margin:0">{meta.get('eligible_count','?')} eligible of
+     {meta.get('universe_count','?')} companies · {meta.get('history_sessions','?')} sessions of history</div>
+  </div>
 
-  <div class="card buy"><h2>This month — deploy Rs {_fmt(rec.get('monthly_contribution'),0)}</h2>
+  {_kpi_row(rec, meta)}
+
+  <div class="card buy span2"><h2>This month — deploy Rs {_fmt(rec.get('monthly_contribution'),0)}</h2>
     {_buy_rows(rec.get('buys', []))}{cash_note}</div>
 
-  {_market_card(rec.get('research', {}))}
+  <div class="grid">
+    {_market_card(rec.get('research', {}))}
+    {_portfolio_card(rec.get('pnl', {}))}
 
-  {_portfolio_card(rec.get('pnl', {}))}
+    <div class="span2">{_portfolio_form(rec, meta)}</div>
 
-  {_portfolio_form(rec, meta)}
+    <div class="span2">{_performance_card(rec, history)}</div>
 
-  {_performance_card(rec, history)}
+    <div class="card"><h2>Your holdings — action needed</h2>{_review_rows(rec.get('reviews', []))}</div>
+    {_news_card(rec.get('research', {}))}
 
-  <div class="card"><h2>Your holdings — action needed</h2>{_review_rows(rec.get('reviews', []))}</div>
-
-  <div class="card"><h2>Top watchlist (highest-scoring eligible)</h2>
-    <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
-    {_watch_rows(rec.get('top_watchlist', []))}</table></div>
-
-  {_news_card(rec.get('research', {}))}
+    <div class="card span2"><h2>Top watchlist (highest-scoring eligible)</h2>
+      <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
+      {_watch_rows(rec.get('top_watchlist', []))}</table></div>
+  </div>
 
   <div class="disc">⚠️ {_esc(DISCLAIMER)}</div>
 </div></body></html>"""
