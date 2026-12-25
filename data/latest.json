@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-25 06:59 UTC",
+    "generated": "2026-12-25 07:14 UTC",
     "universe_count": 527,
     "eligible_count": 167,
     "compliant_count": 272,
     "history_sessions": 1,
-    "version": "0.1.0"
+    "version": "1.3.0"
   },
   "recommendation": {
     "portfolio_value": 0.0,
@@ -233,6 +233,126 @@
       "total_value": 0.0,
       "total_pnl": null,
       "total_return_pct": null
+    },
+    "research": {
+      "regime": {
+        "label": "neutral",
+        "score": 0,
+        "note": "Mixed market \u2014 deploy as normal; nothing unusual."
+      },
+      "breadth": {
+        "advancers": 242,
+        "decliners": 285,
+        "pct_positive": 45.9
+      },
+      "proxy_level": 997.8,
+      "sectors": {
+        "strongest": [
+          {
+            "sector": "LEASING COMPANIES",
+            "avg_change_pct": 2.53,
+            "n": 2
+          },
+          {
+            "sector": "MODARABAS",
+            "avg_change_pct": 1.29,
+            "n": 16
+          },
+          {
+            "sector": "TRANSPORT",
+            "avg_change_pct": 1.27,
+            "n": 5
+          },
+          {
+            "sector": "PROPERTY",
+            "avg_change_pct": 0.83,
+            "n": 4
+          },
+          {
+            "sector": "COMMERCIAL BANKS",
+            "avg_change_pct": -0.03,
+            "n": 17
+          }
+        ],
+        "weakest": [
+          {
+            "sector": "JUTE",
+            "avg_change_pct": -2.98,
+            "n": 2
+          },
+          {
+            "sector": "REFINERY",
+            "avg_change_pct": -2.38,
+            "n": 4
+          },
+          {
+            "sector": "APPAREL",
+            "avg_change_pct": -1.23,
+            "n": 3
+          },
+          {
+            "sector": "INSURANCE",
+            "avg_change_pct": -1.03,
+            "n": 27
+          },
+          {
+            "sector": "CLOSE - END MUTUAL FUND",
+            "avg_change_pct": -0.98,
+            "n": 3
+          }
+        ]
+      },
+      "news": [
+        {
+          "id": "40455259",
+          "slug": "lcci-islamabad-chamber-join-hands-to-drive-industrial-growth",
+          "title": "Lcci islamabad chamber join hands to drive industrial growth",
+          "url": "https://www.brecorder.com/news/40455259/lcci-islamabad-chamber-join-hands-to-drive-industrial-growth"
+        },
+        {
+          "id": "40455252",
+          "slug": "mcr-amp-feel-sbp-amends-regulatory-instructions-for-exchange-companies",
+          "title": "Mcr amp feel sbp amends regulatory instructions for exchange companies",
+          "url": "https://www.brecorder.com/news/40455252/mcr-amp-feel-sbp-amends-regulatory-instructions-for-exchange-companies"
+        },
+        {
+          "id": "40455243",
+          "slug": "makkah-pact-pakistan-ksa-discuss-convening-their-next-meeting",
+          "title": "Makkah pact pakistan ksa discuss convening their next meeting",
+          "url": "https://www.brecorder.com/news/40455243/makkah-pact-pakistan-ksa-discuss-convening-their-next-meeting"
+        },
+        {
+          "id": "40455241",
+          "slug": "property-tax-boost-world-bank-sets-strict-conditions-for-sindh-govt",
+          "title": "Property tax boost world bank sets strict conditions for sindh govt",
+          "url": "https://www.brecorder.com/news/40455241/property-tax-boost-world-bank-sets-strict-conditions-for-sindh-govt"
+        },
+        {
+          "id": "40455240",
+          "slug": "proposed-two-part-tariff-for-industrial-consumers-aptma-urges-govt-to-rationalise-mdi-based-fixed-charges",
+          "title": "Proposed two part tariff for industrial consumers aptma urges govt to rationalise mdi based fixed charges",
+          "url": "https://www.brecorder.com/news/40455240/proposed-two-part-tariff-for-industrial-consumers-aptma-urges-govt-to-rationalise-mdi-based-fixed-charges"
+        },
+        {
+          "id": "40455228",
+          "slug": "failure-to-recover-rs112trn-in-alleged-tax-evasion-in-fata-pata-senate-panel-summons-presidents-of-all-banks-on-28th",
+          "title": "Failure to recover rs112trn in alleged tax evasion in fata pata senate panel summons presidents of all banks on 28th",
+          "url": "https://www.brecorder.com/news/40455228/failure-to-recover-rs112trn-in-alleged-tax-evasion-in-fata-pata-senate-panel-summons-presidents-of-all-banks-on-28th"
+        },
+        {
+          "id": "40455224",
+          "slug": "businesses-urged-to-enhance-pakistan-south-africa-trade-volume",
+          "title": "Businesses urged to enhance pakistan south africa trade volume",
+          "url": "https://www.brecorder.com/news/40455224/businesses-urged-to-enhance-pakistan-south-africa-trade-volume"
+        },
+        {
+          "id": "40455210",
+          "slug": "ogdc-signs-contract-with-slb-to-deploy-digital-drilling-platform",
+          "title": "Ogdc signs contract with slb to deploy digital drilling platform",
+          "url": "https://www.brecorder.com/news/40455210/ogdc-signs-contract-with-slb-to-deploy-digital-drilling-platform"
+        }
+      ],
+      "sentiment_avg": null
     }
   }
 }

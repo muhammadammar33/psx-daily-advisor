@@ -4,7 +4,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from psx import indicators, score, recommend
+from psx import indicators, score, recommend, research, news
+
+
+class _Q:  # tiny stand-in for a Quote
+    def __init__(self, symbol, ldcp, current, volume, name=""):
+        self.symbol, self.ldcp, self.current, self.volume = symbol, ldcp, current, volume
+        self.name = name or symbol
+        self.change = (current - ldcp) if (current and ldcp) else None
 
 
 def test_indicators_short_history_is_graceful():
@@ -103,6 +110,36 @@ def test_noncompliant_holding_is_flagged_sell():
         price_by_symbol={"HBL": 100.0})
     sells = [r for r in rec["reviews"] if r["action"] == "SELL"]
     assert sells and sells[0]["symbol"] == "HBL"
+
+
+def test_market_breadth_and_regime():
+    quotes = [_Q("A", 100, 102, 5000), _Q("B", 50, 49, 3000),
+              _Q("C", 20, 21, 1000), _Q("D", 10, 10, 0)]
+    br = research.market_breadth(quotes)
+    assert br["advancers"] == 2 and br["decliners"] == 1
+    assert br["pct_positive"] == round(2 / 3 * 100, 1)
+    # proxy above its trend + positive breadth -> risk-on
+    assert research.market_regime(br, 110.0, 100.0)["label"] == "risk-on"
+    weak = {"advancers": 1, "decliners": 9, "pct_positive": 10.0}
+    assert research.market_regime(weak, 90.0, 100.0)["label"] == "risk-off"
+
+
+def test_sector_strength_ranks_by_avg_move():
+    quotes = [_Q("A", 100, 105, 5000), _Q("B", 100, 103, 5000),   # TECH +4% avg
+              _Q("C", 100, 98, 5000), _Q("D", 100, 96, 5000)]     # BANK -3% avg
+    sec = {"A": "TECH", "B": "TECH", "C": "BANK", "D": "BANK"}
+    out = research.sector_strength(quotes, sec, top_n=2)
+    assert out["strongest"][0]["sector"] == "TECH"
+    assert out["weakest"][0]["sector"] == "BANK"
+
+
+def test_pakistan_relevance_filter():
+    heads = [
+        {"id": "1", "slug": "sbp-raises-policy-rate", "title": "", "url": ""},
+        {"id": "2", "slug": "shanghai-copper-ends-week-higher", "title": "", "url": ""},
+    ]
+    rel = news.pakistan_relevant(heads)
+    assert len(rel) == 1 and rel[0]["id"] == "1"
 
 
 if __name__ == "__main__":

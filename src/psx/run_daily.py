@@ -20,6 +20,8 @@ from .indicators import compute as compute_indicators
 from .shariah import load_universe, compliant_symbols
 from .score import score_universe
 from .recommend import load_portfolio, build_recommendation, compute_pnl
+from . import research, news
+from .indicators import sma as _sma
 from .report import (write_payload, render_dashboard_html, render_email_html)
 from .mailer import send_email
 
@@ -30,6 +32,29 @@ DOCS = ROOT / "docs"
 
 def load_config() -> dict:
     return yaml.safe_load((ROOT / "config.yaml").read_text())
+
+
+def _update_market_history(breadth: dict, proxy_ret: float | None, day):
+    """Record today's market stats (idempotent per day), return (level, sma20)."""
+    import csv
+    path = DATA / "market_history.csv"
+    rows = []
+    if path.exists():
+        with path.open(newline="") as f:
+            rows = list(csv.DictReader(f))
+    # Drop any existing row for today so re-runs don't double-count the index.
+    today_iso = day.isoformat()
+    rows = [r for r in rows if r["date"] != today_iso]
+    prev_level = float(rows[-1]["proxy_level"]) if rows else 1000.0
+    level = round(prev_level * (1 + (proxy_ret or 0) / 100.0), 2)
+    rows.append({"date": today_iso, "pct_positive": breadth["pct_positive"],
+                 "proxy_return": proxy_ret if proxy_ret is not None else "",
+                 "proxy_level": level})
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["date", "pct_positive", "proxy_return", "proxy_level"])
+        w.writeheader()
+        w.writerows(rows)
+    return level, _sma([float(r["proxy_level"]) for r in rows], 20)
 
 
 def _load_portfolio_history() -> list[dict]:
@@ -150,6 +175,30 @@ def main() -> int:
         "history_sessions": sessions,
         "version": __version__,
     }
+
+    # ---- research layer: market regime, sector strength, news ----------------
+    breadth = research.market_breadth(quotes)
+    proxy_ret = research.market_proxy_return(quotes)
+    proxy_level, proxy_sma = _update_market_history(breadth, proxy_ret, today)
+    regime = research.market_regime(breadth, proxy_level, proxy_sma)
+    sectors = research.sector_strength(quotes, sector_of)
+    try:
+        headlines = news.pakistan_relevant(news.fetch_headlines(limit=60))
+    except Exception as exc:  # noqa: BLE001 - news is best-effort context
+        print(f"News fetch skipped (non-fatal): {exc}")
+        headlines = []
+    sentiment = news.score_sentiment(headlines)
+    research_ctx = {
+        "regime": regime, "breadth": breadth,
+        "proxy_level": round(proxy_level, 1),
+        "sectors": sectors,
+        "news": headlines[:8],
+        "sentiment_avg": (round(sum(sentiment.values()) / len(sentiment), 2)
+                          if sentiment else None),
+    }
+    rec["research"] = research_ctx
+    print(f"Market regime: {regime['label']} | breadth {breadth['pct_positive']}% positive"
+          + (f" | news sentiment {research_ctx['sentiment_avg']:+}" if sentiment else ""))
 
     history = _load_portfolio_history()
     write_payload(rec, meta, DATA / "latest.json")

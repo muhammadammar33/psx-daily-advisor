@@ -67,6 +67,9 @@ td.r,th.r{text-align:right}
 .pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
 .hero{font-size:26px;font-weight:800;margin:0 0 10px}
 .hero .name{font-size:13px;font-weight:400}
+.row2{padding:3px 0;font-size:14px}
+ul.news{margin:4px 0;padding-left:18px}ul.news li{margin:5px 0;font-size:14px}
+ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decoration:underline}
 .disc{color:var(--muted);font-size:12px;margin-top:20px;line-height:1.5}
 .empty{color:var(--muted);font-style:italic}
 """
@@ -177,6 +180,44 @@ def _performance_card(rec: dict, history: list[dict] | None) -> str:
     return f'<div class="card"><h2>Performance</h2>{hero}{chart}</div>'
 
 
+def _market_card(research: dict) -> str:
+    if not research:
+        return ""
+    reg = research.get("regime", {})
+    br = research.get("breadth", {})
+    label = reg.get("label", "neutral")
+    cls = {"risk-on": "pos", "risk-off": "neg"}.get(label, "")
+    sectors = research.get("sectors", {})
+    strong = ", ".join(f'{s["sector"].title()} ({s["avg_change_pct"]:+.1f}%)'
+                       for s in sectors.get("strongest", [])[:3]) or "—"
+    weak = ", ".join(f'{s["sector"].title()} ({s["avg_change_pct"]:+.1f}%)'
+                     for s in sectors.get("weakest", [])[:3]) or "—"
+    sent = research.get("sentiment_avg")
+    sent_line = (f'<div class="row2"><b>News tone</b> '
+                 f'<span class="{"pos" if sent>=0 else "neg"}">{sent:+.2f}</span> '
+                 f'(−1 to +1)</div>') if sent is not None else ""
+    return f"""<div class="card"><h2>Market context</h2>
+      <div class="row2"><b>Market regime</b> <span class="pill {('p-buy' if cls=='pos' else 'p-sell' if cls=='neg' else 'p-hold')}">{_esc(label.upper())}</span>
+        &nbsp;· {br.get('pct_positive','?')}% of stocks up today</div>
+      <div class="reasons" style="margin:4px 0 10px">{_esc(reg.get('note',''))}</div>
+      <div class="row2"><b>Strongest sectors</b> <span class="name">{_esc(strong)}</span></div>
+      <div class="row2"><b>Weakest sectors</b> <span class="name">{_esc(weak)}</span></div>
+      {sent_line}</div>"""
+
+
+def _news_card(research: dict) -> str:
+    items = (research or {}).get("news", [])
+    if not items:
+        return ""
+    rows = "".join(
+        f'<li><a href="{_esc(h["url"])}" target="_blank" rel="noopener">{_esc(h["title"])}</a></li>'
+        for h in items)
+    return f"""<div class="card"><h2>Latest market news</h2>
+      <ul class="news">{rows}</ul>
+      <div class="reasons">Pakistan business &amp; market headlines (Business Recorder).
+      General context — not company-specific advice.</div></div>"""
+
+
 def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = None) -> str:
     cash = rec.get("cash_left_after_buys", 0)
     cash_note = (f'<div class="name" style="margin-top:8px">Cash left over after buys: '
@@ -194,6 +235,8 @@ def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = No
   <div class="card buy"><h2>This month — deploy Rs {_fmt(rec.get('monthly_contribution'),0)}</h2>
     {_buy_rows(rec.get('buys', []))}{cash_note}</div>
 
+  {_market_card(rec.get('research', {}))}
+
   {_portfolio_card(rec.get('pnl', {}))}
 
   {_performance_card(rec, history)}
@@ -203,6 +246,8 @@ def render_dashboard_html(rec: dict, meta: dict, history: list[dict] | None = No
   <div class="card"><h2>Top watchlist (highest-scoring eligible)</h2>
     <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
     {_watch_rows(rec.get('top_watchlist', []))}</table></div>
+
+  {_news_card(rec.get('research', {}))}
 
   <div class="disc">⚠️ {_esc(DISCLAIMER)}</div>
 </div></body></html>"""
@@ -240,12 +285,24 @@ def render_email_html(rec: dict, meta: dict) -> str:
                             f"({sign}Rs {_fmt(tp,0)}, {sign}{_fmt(pnl.get('total_return_pct'),1)}%).")
     else:
         pnl_line = ""
+    research = rec.get("research", {})
+    regime = research.get("regime", {})
+    reg_line = (line("Market:", f'{regime.get("label","neutral").upper()} — '
+                     f'{research.get("breadth",{}).get("pct_positive","?")}% of stocks up. '
+                     f'{_esc(regime.get("note",""))}') if regime else "")
+    news_items = research.get("news", [])[:3]
+    news_block = ("".join(
+        f'<li><a href="{_esc(h["url"])}" style="color:#4c63d2">{_esc(h["title"])}</a></li>'
+        for h in news_items)) if news_items else ""
+    news_html = (f"<h3>Market news</h3><ul>{news_block}</ul>" if news_block else "")
     return f"""<html><body style="font-family:Arial,sans-serif;color:#1a1d24">
     <h2>PSX Daily Advisor — {_esc(meta.get('generated'))}</h2>
     {line('Plan:', f"deploy Rs {_fmt(rec.get('monthly_contribution'),0)} this month, Shariah-compliant, long-term.")}
+    {reg_line}
     {pnl_line}
     <h3>Buy</h3>{buy_block}
     <h3>Your holdings</h3><ul>{rev_block}</ul>
     <h3>Top of the watchlist</h3><ul>{watch}</ul>
+    {news_html}
     <p style="color:#888;font-size:12px;margin-top:18px">⚠️ {_esc(DISCLAIMER)}</p>
     </body></html>"""
