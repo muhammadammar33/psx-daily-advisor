@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-25 06:53 UTC",
+    "generated": "2026-12-25 06:59 UTC",
     "universe_count": 527,
     "eligible_count": 167,
     "compliant_count": 272,
@@ -19,7 +19,7 @@
         "price": 279.12,
         "shares": 13,
         "amount": 3628.56,
-        "score": 87.0,
+        "score": 86.6,
         "reasons": [
           "P/E 4.6 (cheap vs market)",
           "dividend yield 6.6%",
@@ -33,7 +33,7 @@
         "price": 1260.67,
         "shares": 2,
         "amount": 2521.34,
-        "score": 82.7,
+        "score": 82.5,
         "reasons": [
           "P/E 3.3 (cheap vs market)",
           "dividend yield 4.8%",
@@ -48,7 +48,7 @@
         "symbol": "OGDC",
         "name": "Oil & Gas Dev",
         "sector": "UNKNOWN",
-        "score": 87.0,
+        "score": 86.6,
         "price": 279.12,
         "reasons": [
           "P/E 4.6 (cheap vs market)",
@@ -60,7 +60,7 @@
         "symbol": "APL",
         "name": "Attock Petroleum",
         "sector": "UNKNOWN",
-        "score": 85.7,
+        "score": 86.6,
         "price": 563.45,
         "reasons": [
           "P/E 3.5 (cheap vs market)",
@@ -72,7 +72,7 @@
         "symbol": "HUBC",
         "name": "Hub Power Co.",
         "sector": "UNKNOWN",
-        "score": 85.7,
+        "score": 85.5,
         "price": 207.3,
         "reasons": [
           "P/E 5.3 (cheap vs market)",
@@ -84,7 +84,7 @@
         "symbol": "GHGL",
         "name": "Ghani Glass Ltd",
         "sector": "UNKNOWN",
-        "score": 83.8,
+        "score": 84.3,
         "price": 36.97,
         "reasons": [
           "P/E 4.8 (cheap vs market)",
@@ -96,7 +96,7 @@
         "symbol": "SAZEW",
         "name": "Sazgar Engineering",
         "sector": "AUTOMOBILE ASSEMBLER",
-        "score": 82.7,
+        "score": 82.5,
         "price": 1260.67,
         "reasons": [
           "P/E 3.3 (cheap vs market)",
@@ -108,7 +108,7 @@
         "symbol": "PPL",
         "name": "Pak Petroleum",
         "sector": "UNKNOWN",
-        "score": 81.1,
+        "score": 80.6,
         "price": 199.51,
         "reasons": [
           "P/E 5.3 (cheap vs market)",
@@ -120,7 +120,7 @@
         "symbol": "SNGP",
         "name": "Sui North Gas",
         "sector": "UNKNOWN",
-        "score": 79.0,
+        "score": 78.7,
         "price": 79.66,
         "reasons": [
           "P/E 3.4 (cheap vs market)",
@@ -132,7 +132,7 @@
         "symbol": "NCPL",
         "name": "Nishat ChunPower",
         "sector": "UNKNOWN",
-        "score": 78.8,
+        "score": 78.5,
         "price": 40.3,
         "reasons": [
           "P/E 6.0 (cheap vs market)",
@@ -144,7 +144,7 @@
         "symbol": "FABL",
         "name": "Faysal Bank",
         "sector": "COMMERCIAL BANKS",
-        "score": 77.3,
+        "score": 77.6,
         "price": 90.86,
         "reasons": [
           "P/E 6.1 (cheap vs market)",
@@ -156,7 +156,7 @@
         "symbol": "PSO",
         "name": "P.S.O.",
         "sector": "UNKNOWN",
-        "score": 77.3,
+        "score": 76.7,
         "price": 342.24,
         "reasons": [
           "P/E 3.6 (cheap vs market)",
@@ -168,7 +168,7 @@
         "symbol": "ATRL",
         "name": "Attock Refinery",
         "sector": "REFINERY",
-        "score": 77.1,
+        "score": 76.7,
         "price": 826.0,
         "reasons": [
           "P/E 2.0 (cheap vs market)",
@@ -180,7 +180,7 @@
         "symbol": "IPAK",
         "name": "Int. Packaging",
         "sector": "UNKNOWN",
-        "score": 74.7,
+        "score": 76.4,
         "price": 28.76,
         "reasons": [
           "P/E 4.3 (cheap vs market)",
@@ -192,7 +192,7 @@
         "symbol": "ECOP",
         "name": "ECOPACK Ltd",
         "sector": "MISCELLANEOUS",
-        "score": 74.0,
+        "score": 75.5,
         "price": 40.16,
         "reasons": [
           "P/E 4.9 (cheap vs market)",
@@ -201,27 +201,27 @@
         ]
       },
       {
-        "symbol": "NML",
-        "name": "Nishat Mills Ltd",
-        "sector": "TEXTILE COMPOSITE",
-        "score": 72.9,
-        "price": 120.28,
-        "reasons": [
-          "P/E 2.7 (cheap vs market)",
-          "dividend yield 1.7%",
-          "highly liquid (easy to buy/sell)"
-        ]
-      },
-      {
         "symbol": "HCAR",
         "name": "Honda Atlas Cars",
         "sector": "AUTOMOBILE ASSEMBLER",
-        "score": 72.0,
+        "score": 72.6,
         "price": 188.17,
         "reasons": [
           "P/E 4.8 (cheap vs market)",
           "dividend yield 4.8%",
           "moderately liquid (easy to buy/sell)"
+        ]
+      },
+      {
+        "symbol": "NML",
+        "name": "Nishat Mills Ltd",
+        "sector": "TEXTILE COMPOSITE",
+        "score": 72.6,
+        "price": 120.28,
+        "reasons": [
+          "P/E 2.7 (cheap vs market)",
+          "dividend yield 1.7%",
+          "highly liquid (easy to buy/sell)"
         ]
       }
     ],

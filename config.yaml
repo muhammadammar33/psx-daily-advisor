@@ -34,11 +34,11 @@ rules:
 # accumulated). Value & income come from the weekly fundamentals cache.
 scoring:
   weights:
-    trend: 0.25         # is the price in a healthy long-term uptrend?
-    momentum: 0.15      # 3–6 month relative strength
-    value: 0.25         # cheapness — lower P/E ranks higher
-    income: 0.25        # dividend yield — higher ranks higher
-    liquidity: 0.10     # easy to buy/sell without moving the price
+    value: 0.30         # cheapness — lower P/E ranks higher (core for long-term)
+    income: 0.30        # dividend yield — higher ranks higher (income + inflation hedge)
+    trend: 0.20         # is the price in a healthy long-term uptrend? (avoids value traps)
+    momentum: 0.10      # 3–6 month relative strength (minor for a value investor)
+    liquidity: 0.10     # easy to buy/sell without moving the price (hygiene floor)
 
 email:
   enabled: true
