@@ -1,7 +1,7 @@
 {
-  "count_compliant": 272,
+  "count_compliant": 276,
   "count_total": 527,
-  "generated_utc": "2026-12-25T05:24:07Z",
+  "generated_utc": "2026-12-27T23:32:27Z",
   "stocks": {
     "786": {
       "compliant": false,
@@ -296,8 +296,8 @@
       "sector": "TEXTILE COMPOSITE"
     },
     "BIFO": {
-      "compliant": null,
-      "sector": null
+      "compliant": true,
+      "sector": "CHEMICAL"
     },
     "BIPL": {
       "compliant": true,
@@ -684,8 +684,8 @@
       "sector": "CEMENT"
     },
     "FML": {
-      "compliant": null,
-      "sector": null
+      "compliant": true,
+      "sector": "TEXTILE COMPOSITE"
     },
     "FNEL": {
       "compliant": false,
@@ -717,7 +717,7 @@
     },
     "FTSM": {
       "compliant": true,
-      "sector": "UNDEFINED"
+      "sector": "MODARABAS"
     },
     "FZCM": {
       "compliant": true,
@@ -1084,8 +1084,8 @@
       "sector": "REAL ESTATE INVESTMENT TRUST"
     },
     "JUBS": {
-      "compliant": null,
-      "sector": null
+      "compliant": false,
+      "sector": "TEXTILE COMPOSITE"
     },
     "JVDC": {
       "compliant": true,
@@ -1232,8 +1232,8 @@
       "sector": null
     },
     "MEBL": {
-      "compliant": null,
-      "sector": null
+      "compliant": true,
+      "sector": "COMMERCIAL BANKS"
     },
     "MEBL-DECB": {
       "compliant": null,
@@ -1432,7 +1432,7 @@
       "sector": null
     },
     "OLPL": {
-      "compliant": null,
+      "compliant": false,
       "sector": null
     },
     "OLPM": {
@@ -1904,7 +1904,7 @@
       "sector": null
     },
     "SYS": {
-      "compliant": null,
+      "compliant": true,
       "sector": null
     },
     "SZTM": {
