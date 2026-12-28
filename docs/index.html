@@ -2,23 +2,22 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PSX Daily Advisor</title><style>
-:root{color-scheme:light dark;
---bg:#0d1016;--bg2:#141821;--card:#191e28;--fg:#e9ecf1;--muted:#9aa4b4;
---line:#252c38;--green:#34d399;--amber:#f5b942;--red:#f26d6d;--accent:#6ea8fe;
---accentw:rgba(110,168,254,.14);--shadow:0 1px 3px rgba(0,0,0,.45)}
-@media(prefers-color-scheme:light){:root{--bg:#eef1f6;--bg2:#e6ebf2;--card:#fff;
---fg:#131823;--muted:#5b6472;--line:#e3e8f0;--green:#0f9d58;--amber:#c9820a;
---red:#d64545;--accent:#2f6bff;--accentw:rgba(47,107,255,.09);
---shadow:0 1px 3px rgba(20,30,50,.08)}}
+:root{color-scheme:dark;
+--bg:#06070b;--bg2:#0c0e14;--card:#0e1017;--card2:#12151d;--fg:#eaedf4;--muted:#7e8699;
+--line:#191d28;--line2:#242a38;--green:#2fd98a;--amber:#f5b942;--red:#f2676b;
+--accent:#6c8cff;--accent2:#9b7cff;--accentw:rgba(108,140,255,.15);
+--shadow:0 1px 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.25)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
 -webkit-font-smoothing:antialiased;
+background-image:radial-gradient(900px 480px at 50% -8%,rgba(108,140,255,.08),transparent 70%);
+background-attachment:fixed;
 font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:1060px;margin:0 auto;padding:22px 20px 44px}
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:40px;height:40px;border-radius:11px;color:#fff;font-weight:800;font-size:19px;
 display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
-background:linear-gradient(135deg,var(--accent),#9b7cff)}
+background:linear-gradient(135deg,var(--accent),var(--accent2))}
 h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:12.5px;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(162px,1fr));gap:12px;margin-bottom:16px}
@@ -32,7 +31,8 @@ padding:5px;margin-bottom:18px;box-shadow:var(--shadow);overflow-x:auto}
 .tab{flex:1;min-width:max-content;border:0;background:none;color:var(--muted);font:inherit;
 font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:.15s}
 .tab:hover{color:var(--fg)}
-.tab.active{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+box-shadow:0 2px 14px rgba(108,140,255,.4)}
 .panel[hidden]{display:none}
 .panel{animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
@@ -68,7 +68,8 @@ td.r,th.r{text-align:right}
 .pfbtn{background:var(--bg2);border:1px solid var(--line);color:var(--fg);
 padding:8px 13px;border-radius:9px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
 .pfbtn:hover{border-color:var(--accent)}
-.pfbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.pfbtn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));
+border-color:transparent;color:#fff;font-weight:600;box-shadow:0 2px 12px rgba(108,140,255,.35)}
 .pfbtn.link{color:var(--accent)}
 .pfx{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px}
 .pf-json{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:11px;
@@ -86,12 +87,12 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
   <div class="topbar">
     <div class="brand"><div class="logo">₨</div>
       <div><h1>PSX Daily Advisor</h1>
-      <div class="sub">Shariah-compliant · long-term · updated 2026-12-25 18:14 UTC</div></div></div>
-    <div class="sub">167 eligible of
-     527 companies · 1 sessions</div>
+      <div class="sub">Shariah-compliant · long-term · updated 2026-12-28 07:24 UTC</div></div></div>
+    <div class="sub">164 eligible of
+     499 companies · 2 sessions</div>
   </div>
 
-  <div class="kpis"><div class="kpi"><div class="k-label">Portfolio value</div><div class="k-val">Rs 0</div><div class="k-sub">No holdings yet — use the editor below</div></div><div class="kpi"><div class="k-label">Total profit / loss</div><div class="k-val">—</div><div class="k-sub">Add avg_cost in the editor to track gains</div></div><div class="kpi accent"><div class="k-label">This month to deploy</div><div class="k-val">Rs 7,500</div><div class="k-sub">2 buy(s) ready below</div></div><div class="kpi"><div class="k-label">Market today</div><div class="k-val"><span class="">NEUTRAL</span></div><div class="k-sub">45.9% of stocks up</div></div></div>
+  <div class="kpis"><div class="kpi"><div class="k-label">Portfolio value</div><div class="k-val">Rs 0</div><div class="k-sub">No holdings yet — use the editor below</div></div><div class="kpi"><div class="k-label">Total profit / loss</div><div class="k-val">—</div><div class="k-sub">Add avg_cost in the editor to track gains</div></div><div class="kpi accent"><div class="k-label">This month to deploy</div><div class="k-val">Rs 7,500</div><div class="k-sub">2 buy(s) ready below</div></div><div class="kpi"><div class="k-label">Market today</div><div class="k-val"><span class="">NEUTRAL</span></div><div class="k-sub">46.9% of stocks up</div></div></div>
 
   <nav class="tabs">
     <button class="tab active" data-tab="today">Today</button>
@@ -104,30 +105,30 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
     <div class="card buy"><h2>This month — deploy Rs 7,500</h2>
       
         <div class="row">
-          <div><span class="sym">OGDC</span>
-            <span class="pill p-buy">BUY 13</span>
-            <div class="name">Oil &amp; Gas Dev · UNKNOWN</div>
-            <div class="reasons">P/E 4.6 (cheap vs market); dividend yield 6.6%; highly liquid (easy to buy/sell)</div></div>
+          <div><span class="sym">ADAMS</span>
+            <span class="pill p-buy">BUY 43</span>
+            <div class="name">Adam Sugar · UNKNOWN</div>
+            <div class="reasons">P/E 8.5 (cheap vs market); dividend yield 5.7%; moderately liquid (easy to buy/sell)</div></div>
           <div style="text-align:right">
-            <div class="big">Rs 3,629</div>
-            <div class="name">13 × Rs 279.12</div></div>
+            <div class="big">Rs 3,730</div>
+            <div class="name">43 × Rs 86.74</div></div>
         </div>
         <div class="row">
-          <div><span class="sym">SAZEW</span>
-            <span class="pill p-buy">BUY 2</span>
-            <div class="name">Sazgar Engineering · AUTOMOBILE ASSEMBLER</div>
-            <div class="reasons">P/E 3.3 (cheap vs market); dividend yield 4.8%; highly liquid (easy to buy/sell)</div></div>
+          <div><span class="sym">AGP</span>
+            <span class="pill p-buy">BUY 25</span>
+            <div class="name">AGP Limited · PHARMACEUTICALS</div>
+            <div class="reasons">P/E 12.3 (pricey vs market); dividend yield 5.1%; moderately liquid (easy to buy/sell)</div></div>
           <div style="text-align:right">
-            <div class="big">Rs 2,521</div>
-            <div class="name">2 × Rs 1,260.67</div></div>
-        </div><div class="name" style="margin-top:8px">Cash left over after buys: Rs 1,350 (carry to next month)</div></div>
+            <div class="big">Rs 3,665</div>
+            <div class="name">25 × Rs 146.61</div></div>
+        </div><div class="name" style="margin-top:8px">Cash left over after buys: Rs 105 (carry to next month)</div></div>
     <div class="grid">
       <div class="card"><h2>Market context</h2>
       <div class="row2"><b>Market regime</b> <span class="pill p-hold">NEUTRAL</span>
-        &nbsp;· 45.9% of stocks up today</div>
+        &nbsp;· 46.9% of stocks up today</div>
       <div class="reasons" style="margin:4px 0 10px">Mixed market — deploy as normal; nothing unusual.</div>
-      <div class="row2"><b>Strongest sectors</b> <span class="name">Leasing Companies (+2.5%), Modarabas (+1.3%), Transport (+1.3%)</span></div>
-      <div class="row2"><b>Weakest sectors</b> <span class="name">Jute (-3.0%), Refinery (-2.4%), Apparel (-1.2%)</span></div>
+      <div class="row2"><b>Strongest sectors</b> <span class="name">Textile Weaving (+1.9%), Textile Spinning (+1.3%), Jute (+1.1%)</span></div>
+      <div class="row2"><b>Weakest sectors</b> <span class="name">Fertilizer (-1.8%), Refinery (-1.3%), Tobacco (-1.1%)</span></div>
       </div>
       <div class="card"><h2>Your holdings — action needed</h2><div class="empty">Nothing to sell or trim — all holdings within plan.</div></div>
     </div>
@@ -165,7 +166,7 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
 </div>
 <script>
 (function(){
-  var DATA = {"holdings": [], "cash": 0, "picks": [{"symbol": "OGDC", "shares": 13, "price": 279.12}, {"symbol": "SAZEW", "shares": 2, "price": 1260.67}], "repo": "muhammadammar33/psx-daily-advisor", "prices": {"IMAGE": 21.04, "INKL": 195.0, "MSOT": 123.16, "STYLERS": 48.95, "AGTL": 418.35, "ATLH": 1610.05, "DFML": 14.83, "GAL": 496.06, "GHNI": 1098.38, "HINO": 301.57, "HCAR": 188.17, "INDU": 1796.86, "MTL": 295.9, "SAZEW": 1260.67, "AGIL": 121.5, "ATBA": 152.57, "BWHL": 220.94, "BELA": 97.0, "DWAE": 21.95, "EXIDE": 379.08, "GTYR": 22.84, "LOADS": 11.07, "PTL": 47.58, "SLM": 20.14, "THALL": 509.76, "TBL": 8.14, "EMCO": 38.84, "FCL": 23.04, "PAEL": 28.25, "PCAL": 110.27, "SIEM": 1558.63, "WAVES": 8.07, "WAVESAPP": 6.15, "ACPL": 245.0, "BWCL": 451.25, "CHCC": 280.5, "DGKC": 191.02, "DBCI": 8.77, "DNCC": 29.5, "DCL": 9.38, "FCCL": 57.36, "FECTC": 84.94, "FLYNG": 41.74, "GWLC": 41.96, "KOHC": 87.63, "LUCK": 402.33, "MLCF": 98.24, "PIOC": 255.79, "POWER": 19.66, "SMCPL": 47.0, "THCCL": 68.73, "ARPL": 370.61, "BAPL": 6.32, "BERG": 95.28, "BIFO": 96.55, "BUXL": 295.54, "DAAG": 152.23, "DOL": 30.28, "DYNO": 215.01, "EPCLPS": 14.05, "EPCL": 33.22, "GCIL": 30.31, "GCWL": 10.17, "GGL": 19.02, "ICL": 127.74, "LPGL": 96.92, "LCI": 172.41, "NICL": 275.84, "NRSL": 35.76, "NOVENTRA": 24.5, "PAKOXY": 350.0, "PPVC": 16.62, "SARC": 71.0, "SITC": 493.99, "SPL": 41.52, "WAHN": 228.39, "HGFA": 13.24, "HIFA": 5.0, "TSMF": 14.92, "ABL": 172.19, "AKBL": 110.1, "BOP": 27.53, "BAFL": 58.3, "BAHL": 163.51, "BML": 55.81, "BOK": 24.53, "BIPL": 23.83, "FABL": 90.86, "HBL": 286.36, "HMB": 101.96, "JSBL": 10.57, "MCB": 384.93, "MEBL": 535.67, "NBP": 173.82, "SBL": 11.22, "SNBL": 18.6, "SCBPL": 59.75, "UBL": 294.69, "AGHA": 5.8, "ASLCPS": 68.07, "ASLPS": 16.73, "ASL": 13.84, "ASTL": 16.87, "BECO": 3.9, "BCL": 94.72, "CSAP": 78.35, "DADX": 153.21, "DSL": 4.3, "INIL": 138.45, "ISL": 80.25, "ITTEFAQ": 7.67, "KSBP": 214.07, "MSCL": 21.64, "MUGHAL": 57.84, "MUGHALC": 62.0, "PECO": 1001.37, "ACIETF": 16.13, "HBLTETF": 109.1, "JSGBETF": 37.68, "JSKSE100ETF": 9.82, "JSMFETF": 9.49, "MIIETF": 16.29, "MZNPETF": 17.58, "NBPGETF": 25.25, "NITGETF": 32.23, "UBLPETF": 28.09, "AGL": 44.34, "AGLNCPS": 40.31, "AHCL": 13.11, "EFERT": 224.02, "FATIMA": 146.87, "FFC": 575.4, "SOYASUP": 25.71, "ASC": 7.14, "PREMA": 29.5, "BFAGRO": 27.26, "BBFL": 33.02, "BNL": 5.43, "CLOV": 5.47, "COLG": 1304.25, "FFL": 14.06, "FCEPL": 143.2, "GDL": 16.56, "ISIL": 1708.18, "MFL": 46.89, "MFFL": 131.5, "MUREB": 901.79, "NATF": 68.29, "NESTLE": 7114.68, "QUICE": 25.89, "RMPL": 8375.83, "SHEZ": 295.84, "TOMCL": 27.47, "TREET": 23.93, "UPFL": 26100.0, "UNITY": 8.63, "WAHDAT": 13.05, "ZIL": 347.11, "AKBL-DECB": 110.01, "BAFL-DECB": 58.4, "BML-JANB": 39.48, "DGKC-DECB": 190.97, "EFERT-DECB": 223.75, "FFC-DECB": 575.29, "FABL-DECB": 91.59, "GCIL-JANB": 30.97, "GGL-JANB": 19.24, "HBL-DECB": 286.67, "HUBC-DECB": 206.88, "HUMNL-DECC": 7.64, "IMAGE-DECB": 21.03, "KAPCO-DECB": 25.52, "MCB-DECB": 385.0, "MEBL-DECB": 537.0, "MTL-DECB": 295.1, "MUGHAL-DECB": 57.47, "NCPL-DECB": 40.18, "NML-DECB": 120.33, "NPL-DECB": 45.09, "OGDC-DECB": 278.52, "PSO-DECB": 341.96, "PPL-DECC": 199.38, "SAZEW-DECB": 1261.46, "SNGP-DECB": 79.63, "SNGP-JANB": 80.43, "THCCL-DECB": 68.52, "THCCL-JANB": 69.23, "UBL-DECB": 294.36, "BGL": 8.68, "FRCL": 107.35, "GHGL": 36.97, "GVGL": 44.98, "GGGL": 7.52, "KCL": 228.72, "STCL": 8.5, "TGL": 183.16, "AICL": 75.44, "ALIFE": 25.86, "ASIC": 27.28, "AGIC": 46.41, "ALAC": 21.07, "ATIL": 83.1, "CENI": 38.72, "CSIL": 6.05, "EWIC": 108.8, "EFUG": 120.0, "EFUL": 112.91, "HICL": 8.65, "IGIHL": 228.75, "IGIL": 18.5, "JAZZSURE": 74.0, "JLICL": 100.0, "JGICL": 76.84, "PKGI": 22.06, "PAKQATAR": 15.38, "PQGTL": 11.55, "PAKRI": 16.44, "PIL": 5.56, "PINL": 6.84, "RICL": 11.79, "SHNI": 7.75, "TPLL": 15.68, "UNIC": 12.15, "UVIC": 9.9, "786": 18.89, "ABHI": 12.56, "AKDSL": 26.31, "AMBL": 29.82, "AHL": 104.49, "ARMG": 73.02, "DEL": 16.54, "DLL": 43.62, "ENGROH": 296.91, "ESBL": 10.65, "FNEL": 1.04, "FCIBL": 52.44, "FCEL": 5.0, "FDPL": 4.86, "IML": 21.27, "IMS": 17.74, "ICIBL": 14.88, "FCSC": 5.02, "JSCL": 18.5, "JSGCL": 130.76, "JSIL": 34.75, "LSECL": 1.06, "LSEFSL": 2.27, "SPAC2": 15.46, "LSEVL": 2.16, "MCBIM": 127.5, "NEXT": 16.48, "OLPL": 45.51, "PSX": 38.57, "PASL": 6.3, "PIAHCLB": 13315.0, "PIAHCLA": 25.34, "SIBL": 8.35, "TSBL": 1.99, "CJPL": 13.3, "SUHJ": 166.21, "GRYL": 32.59, "PGLC": 15.42, "BATA": 809.38, "FIL": 308.12, "LEUL": 258.8, "PAKL": 126.26, "SGF": 101.32, "SRVI": 162.86, "AKDHL": 150.36, "AKGL": 70.39, "ARPAK": 115.27, "DIIL": 82.55, "ECOP": 40.16, "GAMON": 25.43, "GOC": 186.06, "MWMP": 55.99, "OML": 100.54, "PSEL": 1099.38, "PABC": 91.4, "SHFA": 432.43, "STPL": 7.41, "TISL": 5.22, "TRIPF": 119.26, "UDLI": 15.49, "UBDL": 27.8, "UDPL": 96.69, "FFLM": 12.79, "FANM": 11.91, "BFMOD": 29.75, "FECM": 19.9, "FEM": 12.75, "FTMM": 24.71, "FHAM": 28.29, "FIBLM": 15.15, "FIMM": 246.47, "OLPM": 25.8, "ORM": 13.89, "FPRM": 16.61, "PIM": 113.81, "FPJM": 15.51, "SINDM": 53.25, "FTSM": 30.05, "TRSM": 12.83, "UCAPM": 27.29, "WASL": 6.27, "MARI": 672.22, "OGDC": 279.12, "POL": 702.34, "PPL": 199.51, "APL": 563.45, "BPL": 102.8, "HASCOL": 13.84, "HTL": 35.19, "OBOY": 11.63, "PSO": 342.24, "SPSL": 11.52, "SNGP": 79.66, "SSGC": 22.87, "WAFI": 158.85, "CEPB": 21.5, "CPPL": 77.26, "IPAK": 28.76, "MACFL": 44.18, "MERIT": 8.19, "PKGS": 632.35, "PPP": 145.14, "RPL": 15.59, "SEPL": 141.03, "SPEL": 42.22, "ABOT": 1030.31, "AGP": 146.67, "BFBIO": 125.84, "CPHL": 59.96, "CWHC": 17.11, "FEROZ": 345.03, "GLAXO": 327.93, "HALEON": 668.48, "HINOON": 969.71, "HPL": 3954.0, "IBLHL": 39.09, "LIVEN": 41.29, "MACTER": 43.76, "OTSU": 458.69, "SEARL": 73.22, "ALTN": 6.61, "EPQL": 24.95, "HUBC": 207.3, "KEL": 5.35, "KOHE": 14.66, "KOHP": 22.01, "KAPCO": 25.83, "LPL": 17.5, "NGLEL": 10.75, "NCPL": 40.3, "NPL": 45.24, "PKGP": 29.46, "SPWL": 7.45, "SEL": 30.0, "TSPL": 24.94, "BRRG": 36.45, "HUSI": 44.17, "JVDC": 131.57, "JVDCPS": 50.0, "PACE": 6.95, "TPLP": 10.25, "DCR": 38.96, "GRR": 16.98, "IREIT": 7.88, "JSRR": 10.5, "NNAR": 22.0, "SRR": 17.91, "TPLRF1": 7.97, "ATRL": 826.0, "CNERGY": 10.33, "NRL": 400.8, "PRL": 72.29, "AGSML": 8.77, "ADAMS": 89.06, "AABS": 752.2, "ALNRS": 125.95, "ANSM": 20.7, "BAFS": 772.1, "CHAS": 92.55, "DWSM": 7.59, "FRSM": 40.16, "HRPL": 21.85, "HABSM": 83.5, "HWQS": 17.69, "JDWS": 900.23, "JSML": 52.03, "KPUS": 966.5, "MRNS": 57.77, "MIRKS": 28.77, "NONS": 90.94, "PMRS": 402.99, "SKRS": 21.98, "SANSM": 131.44, "SHSML": 334.89, "SHJS": 144.4, "SASML": 260.0, "TSML": 543.89, "TCORP": 19.64, "TICL": 895.97, "GATI": 85.57, "IBFL": 241.05, "NSRM": 210.35, "PSYL": 271.52, "RUPL": 25.8, "AIRLINK": 95.3, "AVN": 23.71, "HUMNL": 7.76, "ITANZ": 35.67, "MDTL": 5.49, "NETSOL": 110.25, "OCTOPUS": 22.73, "PTC": 40.29, "PAKD": 109.0, "QTECH": 32.69, "SELECT": 23.96, "STL": 22.63, "SYM": 9.23, "SYS": 114.04, "TELE": 6.42, "TPL": 18.78, "TPLT": 39.68, "TRG": 53.51, "WTL": 1.15, "ZAL": 27.41, "ZUMA": 37.19, "AHTM": 82.48, "ANTM": 43.52, "ADMM": 49.52, "ARUJ": 14.83, "ANL": 9.0, "ANLNV": 7.7, "BHAT": 1025.24, "BTL": 882.61, "CHBL": 8.87, "CLCPS": 4.12, "CRTM": 60.15, "FASM": 356.02, "FSWL": 213.32, "FZCM": 293.47, "FML": 38.74, "GFIL": 24.91, "GATM": 21.26, "HAFL": 499.03, "HAEL": 28.0, "ILP": 97.99, "JUBS": 69.7, "KHYT": 1709.72, "KOIL": 33.52, "KML": 8.04, "KTML": 41.49, "MEHT": 136.86, "NCL": 43.96, "NML": 120.28, "PASM": 8.17, "QUET": 19.55, "REDCO": 33.95, "SFL": 947.16, "SAPT": 1578.37, "STML": 47.48, "SURC": 129.01, "TOWL": 122.23, "ZAHID": 64.26, "AATM": 54.38, "AMTEX": 3.91, "ARCTM": 48.38, "ASTM": 46.58, "CTM": 5.83, "CCM": 46.71, "CFL": 87.49, "DMC": 177.55, "DSIL": 73.72, "DFSM": 11.95, "DWTM": 9.96, "DINT": 59.85, "ELCM": 287.95, "ELSM": 182.47, "GADT": 288.24, "GUSM": 9.15, "GSPM": 8.13, "IDEAL": 86.36, "IDRT": 32.99, "IDYM": 141.1, "JATM": 52.62, "JKSM": 282.26, "JDMT": 118.71, "KSTM": 20.21, "KOHTM": 89.11, "KOSM": 5.07, "MQTM": 26.73, "NATM": 85.01, "NAGC": 127.84, "NCML": 19.4, "PRET": 608.98, "RUBY": 23.0, "SAIF": 49.16, "SLYT": 23.86, "SNAI": 34.57, "SSML": 29.32, "SERT": 34.08, "SHDT": 41.18, "SHCM": 63.24, "SZTM": 140.47, "SUTM": 126.55, "TATM": 112.48, "ASHT": 40.99, "ICCI": 23.22, "PRWM": 120.95, "STJT": 103.03, "YOUW": 5.82, "ZTL": 15.38, "KHTC": 291.32, "PAKT": 1575.47, "BLUEX": 5.45, "CLVL": 26.93, "PNSC": 649.92, "PIBTL": 12.15, "PICT": 42.27, "SLGL": 14.73, "POML": 205.64, "SSOM": 749.71, "BNWM": 63.11, "GEMPACRA": 46.35, "GEMMEL": 74.98}};
+  var DATA = {"holdings": [], "cash": 0, "picks": [{"symbol": "ADAMS", "shares": 43, "price": 86.74}, {"symbol": "AGP", "shares": 25, "price": 146.61}], "repo": "muhammadammar33/psx-daily-advisor", "prices": {"IMAGE": 21.28, "INKL": 186.0, "MSOT": 125.99, "STYLERS": 49.49, "AGTL": 421.0, "ATLH": 1612.99, "DFML": 14.89, "GAL": 488.51, "GHNI": 1096.0, "HINO": 300.0, "HCAR": 188.48, "INDU": 1798.0, "MTL": 293.37, "SAZEW": 1242.03, "AGIL": 123.95, "ATBA": 152.5, "BWHL": 221.0, "BELA": 99.01, "DWAE": 22.01, "EXIDE": 384.98, "GTYR": 22.62, "LOADS": 11.13, "PTL": 47.1, "SLM": 19.97, "THALL": 519.5, "TBL": 8.29, "EMCO": 38.81, "FCL": 22.71, "PAEL": 27.69, "PCAL": 111.98, "SIEM": 1558.63, "WAVES": 8.12, "WAVESAPP": 6.16, "ACPL": 245.5, "BWCL": 448.9, "CHCC": 280.0, "DGKC": 190.8, "DBCI": 8.7, "DNCC": 29.65, "DCL": 9.33, "FCCL": 57.08, "FECTC": 84.51, "FLYNG": 43.5, "GWLC": 42.02, "KOHC": 87.86, "LUCK": 401.65, "MLCF": 97.56, "PIOC": 252.9, "POWER": 19.56, "SMCPL": 47.0, "THCCL": 68.81, "ARPL": 375.0, "BAPL": 6.5, "BERG": 95.72, "BIFO": 94.99, "BUXL": 295.21, "DAAG": 148.99, "DOL": 30.07, "DYNO": 213.01, "EPCLPS": 14.05, "EPCL": 33.4, "GCWLPRS": 103.2, "GCIL": 29.55, "GCWL": 10.01, "GGL": 19.05, "ICL": 127.75, "LPGL": 98.0, "LCI": 172.0, "NICL": 275.0, "NRSL": 35.5, "NOVENTRA": 23.75, "PAKOXY": 350.0, "PPVC": 18.28, "SARC": 74.38, "SITC": 506.5, "SPL": 41.49, "WAHN": 227.02, "HGFA": 13.39, "HIFA": 5.0, "TSMF": 14.7, "ABL": 171.01, "AKBL": 110.6, "BOP": 27.4, "BAFL": 58.44, "BAHL": 163.5, "BML": 50.23, "BOK": 24.8, "BIPL": 23.75, "FABL": 90.94, "HBL": 286.09, "HMB": 101.99, "JSBL": 10.7, "MCB": 387.4, "MEBL": 535.01, "NBP": 172.0, "SBL": 11.55, "SNBL": 18.57, "SCBPL": 59.85, "UBL": 296.04, "AGHA": 5.77, "ASLPS": 16.99, "ASL": 13.9, "ASTL": 16.85, "BECO": 3.89, "BCL": 85.52, "CSAP": 78.0, "DADX": 146.09, "DSL": 4.34, "INIL": 138.0, "ISL": 80.63, "ITTEFAQ": 7.68, "KSBP": 212.0, "MSCL": 22.2, "MUGHAL": 58.02, "MUGHALC": 60.2, "PECO": 1010.01, "ACIETF": 16.09, "HBLTETF": 109.1, "JSGBETF": 37.96, "JSKSE100ETF": 9.79, "JSMFETF": 9.47, "MIIETF": 16.28, "MZNPETF": 17.51, "NBPGETF": 25.25, "NITGETF": 32.34, "UBLPETF": 28.08, "AGL": 44.5, "AGLNCPS": 36.34, "AHCL": 13.05, "EFERT": 223.55, "FATIMA": 145.98, "FFC": 576.4, "SOYASUP": 25.39, "ASC": 7.0, "PREMA": 29.5, "BFAGRO": 27.42, "BBFL": 32.8, "BNL": 5.46, "CLOV": 5.45, "COLG": 1289.99, "FFL": 13.81, "FCEPL": 141.93, "GDL": 16.63, "ISIL": 1630.0, "MFL": 46.52, "MFFL": 130.0, "MUREB": 905.0, "NATF": 68.0, "NESTLE": 7154.98, "QUICE": 25.98, "RMPL": 8395.0, "SHEZ": 297.0, "TOMCL": 27.29, "TREET": 23.6, "UPFL": 26012.0, "UNITY": 8.49, "WAHDAT": 12.91, "ZIL": 335.0, "BML-JANB": 39.02, "GCIL-JANB": 29.84, "GGL-JANB": 19.22, "SNGP-JANB": 80.15, "THCCL-JANB": 69.63, "BGL": 8.79, "FRCL": 102.01, "GHGL": 36.96, "GVGL": 44.45, "GGGL": 7.48, "KCL": 207.45, "STCL": 8.58, "TGL": 184.4, "AICL": 75.2, "ALIFE": 26.76, "ASIC": 27.85, "AGIC": 47.85, "ALAC": 21.3, "ATIL": 82.99, "CENI": 38.85, "CSIL": 5.97, "EWIC": 100.0, "EFUG": 120.0, "EFUL": 113.94, "HICL": 8.68, "IGIHL": 228.75, "IGIL": 19.5, "JAZZSURE": 74.9, "JLICL": 102.9, "JGICL": 76.97, "PKGI": 22.25, "PAKQATAR": 15.26, "PQGTL": 11.52, "PAKRI": 16.45, "PIL": 5.55, "PINL": 6.52, "RICL": 11.95, "SHNI": 7.91, "TPLL": 15.35, "UNIC": 12.3, "UVIC": 10.28, "786": 19.11, "ABHI": 12.14, "AKDSL": 27.26, "AMBL": 28.85, "AHL": 103.85, "ARMG": 69.9, "DEL": 16.85, "DLL": 43.5, "ENGROH": 296.7, "ESBL": 10.82, "FNEL": 1.03, "FCIBL": 53.5, "FCEL": 4.95, "FDPL": 4.9, "IML": 21.38, "IMS": 17.25, "ICIBL": 15.14, "FCSC": 5.1, "JSCL": 18.11, "JSIL": 33.33, "LSECL": 1.07, "LSEFSL": 2.3, "SPAC2": 15.7, "LSEVL": 2.16, "NEXT": 15.89, "OLPL": 45.5, "PSX": 38.3, "PASL": 6.12, "PIAHCLB": 13770.0, "PIAHCLA": 25.36, "SIBL": 8.3, "TSBL": 1.98, "CJPL": 13.4, "SUHJ": 168.75, "GRYL": 32.75, "PGLC": 15.63, "BATA": 800.0, "FIL": 293.0, "LEUL": 257.9, "PAKL": 126.0, "SGF": 101.0, "SRVI": 163.1, "AKDHL": 150.36, "AKGL": 68.49, "ARPAK": 115.99, "DIIL": 81.62, "ECOP": 40.0, "GAMON": 25.59, "GOC": 180.2, "MWMP": 55.32, "OML": 102.99, "PSEL": 1095.0, "PABC": 91.98, "SHFA": 435.0, "STPL": 7.3, "TISL": 5.13, "TRIPF": 118.63, "UDLI": 15.31, "UBDL": 27.39, "UDPL": 94.0, "FFLM": 12.49, "FANM": 11.26, "BFMOD": 29.95, "FECM": 20.11, "FEM": 12.7, "FTMM": 24.24, "FHAM": 27.9, "FIBLM": 15.79, "FIMM": 271.12, "OLPM": 25.85, "ORM": 13.8, "FPRM": 16.4, "PIM": 112.0, "FPJM": 16.5, "SINDM": 53.35, "FTSM": 30.35, "TRSM": 12.8, "UCAPM": 30.02, "WASL": 6.27, "MARI": 669.97, "OGDC": 277.05, "POL": 705.9, "PPL": 197.74, "APL": 569.75, "BPL": 102.5, "HASCOL": 13.69, "HTL": 34.92, "OBOY": 11.45, "PSO": 341.6, "SPSL": 11.39, "SNGP": 79.55, "SSGC": 22.38, "WAFI": 157.99, "CEPB": 21.35, "CPPL": 77.7, "IPAK": 28.9, "MACFL": 43.62, "MERIT": 8.25, "PKGS": 634.0, "PPP": 144.79, "RPL": 15.26, "SEPL": 141.1, "SPEL": 41.96, "ABOT": 1041.0, "AGP": 146.61, "BFBIO": 126.0, "CPHL": 60.18, "CWHC": 17.19, "FEROZ": 342.0, "GLAXO": 329.0, "HALEON": 668.87, "HINOON": 962.52, "HPL": 3959.98, "IBLHL": 39.0, "LIVEN": 41.15, "MACTER": 42.9, "OTSU": 458.69, "SEARL": 71.86, "ALTN": 6.57, "EPQL": 24.47, "HUBC": 208.72, "KEL": 5.36, "KOHE": 14.59, "KOHP": 22.69, "KAPCO": 25.89, "LPL": 17.02, "NGLEL": 10.69, "NCPL": 39.85, "NPL": 44.35, "PKGP": 29.5, "SPWL": 7.54, "SEL": 29.9, "TSPL": 24.64, "BRRG": 36.4, "HUSI": 44.5, "JVDC": 130.44, "JVDCPS": 51.0, "PACE": 6.91, "TPLP": 9.92, "DCR": 39.06, "GRR": 16.9, "IREIT": 7.76, "JSRR": 10.46, "NNAR": 21.94, "SRR": 17.99, "TPLRF1": 7.8, "ATRL": 820.0, "CNERGY": 10.07, "NRL": 395.0, "PRL": 72.04, "AGSML": 8.69, "ADAMS": 86.74, "AABS": 752.0, "ALNRS": 125.03, "ANSM": 21.2, "BAFS": 729.96, "CHAS": 92.05, "DWSM": 7.5, "FRSM": 38.22, "HRPL": 21.64, "HABSM": 83.5, "HWQS": 18.28, "JDWS": 905.0, "JSML": 52.01, "KPUS": 960.0, "MRNS": 58.05, "NONS": 90.51, "PMRS": 413.65, "SKRS": 22.01, "SANSM": 132.12, "SHSML": 333.0, "SHJS": 145.1, "SML": 82.0, "SASML": 250.31, "TSML": 515.0, "TCORP": 19.94, "TICL": 907.88, "GATI": 85.0, "IBFL": 241.05, "NSRM": 210.0, "PSYL": 271.9, "RUPL": 25.5, "AIRLINK": 95.01, "AVN": 23.41, "HUMNL": 7.69, "ITANZ": 36.3, "MDTL": 5.93, "NETSOL": 110.98, "OCTOPUS": 22.75, "PTC": 39.9, "PAKD": 110.0, "QTECH": 32.9, "SELECT": 24.37, "STL": 22.37, "SYM": 9.32, "SYS": 113.89, "TELE": 6.4, "TPL": 18.25, "TPLT": 39.45, "TRG": 55.15, "WTL": 1.12, "ZAL": 26.35, "ZUMA": 37.0, "AHTM": 86.99, "ANTM": 42.96, "ADMM": 49.31, "ARUJ": 14.57, "ANL": 9.0, "ANLNV": 7.0, "BHAT": 1025.0, "BTL": 851.13, "CHBL": 8.67, "CLCPS": 4.15, "CRTM": 60.01, "FASM": 336.58, "FSWL": 212.98, "FZCM": 295.99, "FML": 38.0, "GFIL": 25.59, "GATM": 21.32, "HAFL": 499.1, "HAEL": 27.44, "ILP": 98.33, "JUBS": 73.96, "KHYT": 1855.0, "KOIL": 33.49, "KML": 8.12, "KTML": 41.8, "MEHT": 137.3, "NCL": 43.8, "NML": 120.2, "PASM": 8.6, "QUET": 19.14, "REDCO": 33.1, "SAPT": 1578.37, "STML": 44.1, "SURC": 130.0, "TOWL": 123.71, "ZAHID": 60.89, "AATM": 54.48, "AMTEX": 3.95, "ARCTM": 49.39, "ASTM": 46.05, "CTM": 5.94, "CCM": 46.5, "CFL": 84.02, "DMC": 195.31, "DSIL": 76.48, "DFSM": 11.94, "DINT": 59.98, "ELCM": 295.0, "ELSM": 175.5, "GADT": 286.95, "GUSM": 10.0, "GSPM": 8.0, "IDEAL": 87.5, "IDRT": 32.23, "IDYM": 141.0, "JATM": 52.6, "JKSM": 282.27, "JDMT": 119.98, "KSTM": 20.69, "KOHTM": 88.69, "KOSM": 5.11, "MQTM": 26.69, "NATM": 88.0, "NAGC": 130.0, "NCML": 20.2, "PRET": 615.0, "RUBY": 23.59, "SAIF": 54.08, "SLYT": 25.0, "SNAI": 34.32, "SSML": 30.98, "SERT": 34.99, "SHDT": 41.31, "SHCM": 63.0, "SZTM": 136.0, "SUTM": 128.79, "TATM": 111.0, "ASHT": 41.3, "ICCI": 22.99, "PRWM": 132.0, "STJT": 104.0, "YOUW": 5.93, "ZTL": 15.36, "KHTC": 285.0, "PAKT": 1575.99, "BLUEX": 5.45, "CLVL": 27.18, "PNSC": 640.0, "PIBTL": 12.02, "PICT": 42.3, "SLGL": 14.6, "POML": 211.1, "SSOM": 718.5, "BNWM": 62.6, "GEMPACRA": 50.95, "GEMNETS": 23.5}};
   var rows = (DATA.holdings||[]).map(function(h){return {s:h.symbol,n:h.shares,c:h.avg_cost};});
   if (DATA.cash!=null) document.getElementById("pf-cash").value = DATA.cash;
   var LS = "psx_portfolio_draft";
@@ -262,42 +263,42 @@ ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decorati
   <section class="panel" id="tab-watchlist" hidden>
     <div class="card"><h2>Top watchlist (highest-scoring eligible)</h2>
       <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
-      <tr><td><b>OGDC</b><div class="name">UNKNOWN</div></td>
-        <td class="score">86.6</td><td class="r">Rs 279.12</td>
-        <td class="name">P/E 4.6 (cheap vs market); dividend yield 6.6%</td></tr><tr><td><b>APL</b><div class="name">UNKNOWN</div></td>
-        <td class="score">86.6</td><td class="r">Rs 563.45</td>
-        <td class="name">P/E 3.5 (cheap vs market); dividend yield 10.7%</td></tr><tr><td><b>HUBC</b><div class="name">UNKNOWN</div></td>
-        <td class="score">85.5</td><td class="r">Rs 207.30</td>
-        <td class="name">P/E 5.3 (cheap vs market); dividend yield 9.7%</td></tr><tr><td><b>GHGL</b><div class="name">UNKNOWN</div></td>
-        <td class="score">84.3</td><td class="r">Rs 36.97</td>
-        <td class="name">P/E 4.8 (cheap vs market); dividend yield 10.8%</td></tr><tr><td><b>SAZEW</b><div class="name">AUTOMOBILE ASSEMBLER</div></td>
-        <td class="score">82.5</td><td class="r">Rs 1,260.67</td>
-        <td class="name">P/E 3.3 (cheap vs market); dividend yield 4.8%</td></tr><tr><td><b>PPL</b><div class="name">UNKNOWN</div></td>
-        <td class="score">80.6</td><td class="r">Rs 199.51</td>
-        <td class="name">P/E 5.3 (cheap vs market); dividend yield 6.0%</td></tr><tr><td><b>SNGP</b><div class="name">UNKNOWN</div></td>
-        <td class="score">78.7</td><td class="r">Rs 79.66</td>
-        <td class="name">P/E 3.4 (cheap vs market); dividend yield 3.8%</td></tr><tr><td><b>NCPL</b><div class="name">UNKNOWN</div></td>
-        <td class="score">78.5</td><td class="r">Rs 40.30</td>
-        <td class="name">P/E 6.0 (cheap vs market); dividend yield 6.2%</td></tr><tr><td><b>FABL</b><div class="name">COMMERCIAL BANKS</div></td>
-        <td class="score">77.6</td><td class="r">Rs 90.86</td>
-        <td class="name">P/E 6.1 (cheap vs market); dividend yield 7.2%</td></tr><tr><td><b>PSO</b><div class="name">UNKNOWN</div></td>
-        <td class="score">76.7</td><td class="r">Rs 342.24</td>
-        <td class="name">P/E 3.6 (cheap vs market); dividend yield 2.9%</td></tr><tr><td><b>ATRL</b><div class="name">REFINERY</div></td>
-        <td class="score">76.7</td><td class="r">Rs 826.00</td>
-        <td class="name">P/E 2.0 (cheap vs market); dividend yield 2.1%</td></tr><tr><td><b>IPAK</b><div class="name">UNKNOWN</div></td>
-        <td class="score">76.4</td><td class="r">Rs 28.76</td>
-        <td class="name">P/E 4.3 (cheap vs market); dividend yield 7.0%</td></tr><tr><td><b>ECOP</b><div class="name">MISCELLANEOUS</div></td>
-        <td class="score">75.5</td><td class="r">Rs 40.16</td>
-        <td class="name">P/E 4.9 (cheap vs market); dividend yield 7.5%</td></tr><tr><td><b>HCAR</b><div class="name">AUTOMOBILE ASSEMBLER</div></td>
-        <td class="score">72.6</td><td class="r">Rs 188.17</td>
-        <td class="name">P/E 4.8 (cheap vs market); dividend yield 4.8%</td></tr><tr><td><b>NML</b><div class="name">TEXTILE COMPOSITE</div></td>
-        <td class="score">72.6</td><td class="r">Rs 120.28</td>
-        <td class="name">P/E 2.7 (cheap vs market); dividend yield 1.7%</td></tr></table></div>
+      <tr><td><b>ADAMS</b><div class="name">UNKNOWN</div></td>
+        <td class="score">91.6</td><td class="r">Rs 86.74</td>
+        <td class="name">P/E 8.5 (cheap vs market); dividend yield 5.7%</td></tr><tr><td><b>OGDC</b><div class="name">UNKNOWN</div></td>
+        <td class="score">44.3</td><td class="r">Rs 277.05</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>SSGC</b><div class="name">UNKNOWN</div></td>
+        <td class="score">44.2</td><td class="r">Rs 22.38</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>LUCK</b><div class="name">CEMENT</div></td>
+        <td class="score">44.1</td><td class="r">Rs 401.65</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>PPL</b><div class="name">UNKNOWN</div></td>
+        <td class="score">44.0</td><td class="r">Rs 197.74</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>MLCF</b><div class="name">CEMENT</div></td>
+        <td class="score">43.9</td><td class="r">Rs 97.56</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>MEBL</b><div class="name">COMMERCIAL BANKS</div></td>
+        <td class="score">43.8</td><td class="r">Rs 535.01</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>PRL</b><div class="name">REFINERY</div></td>
+        <td class="score">43.8</td><td class="r">Rs 72.04</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>PSO</b><div class="name">UNKNOWN</div></td>
+        <td class="score">43.7</td><td class="r">Rs 341.60</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>HUBC</b><div class="name">UNKNOWN</div></td>
+        <td class="score">43.6</td><td class="r">Rs 208.72</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>FFC</b><div class="name">FERTILIZER</div></td>
+        <td class="score">43.5</td><td class="r">Rs 576.40</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>ENGROH</b><div class="name">UNKNOWN</div></td>
+        <td class="score">43.4</td><td class="r">Rs 296.70</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>DGKC</b><div class="name">CEMENT</div></td>
+        <td class="score">43.3</td><td class="r">Rs 190.80</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>EFERT</b><div class="name">FERTILIZER</div></td>
+        <td class="score">43.2</td><td class="r">Rs 223.55</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>NRL</b><div class="name">REFINERY</div></td>
+        <td class="score">43.1</td><td class="r">Rs 395.00</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr></table></div>
   </section>
 
   <section class="panel" id="tab-news" hidden>
     <div class="card"><h2>Latest market news</h2>
-      <ul class="news"><li><a href="https://www.brecorder.com/news/40455312/uae-markets-subdued-as-us-interest-rate-expectations-weigh" target="_blank" rel="noopener">Uae markets subdued as us interest rate expectations weigh</a></li><li><a href="https://www.brecorder.com/news/40455304/pm-shehbaz-pledges-to-mobilise-all-national-resources-to-empower-youth" target="_blank" rel="noopener">Pm shehbaz pledges to mobilise all national resources to empower youth</a></li><li><a href="https://www.brecorder.com/news/40455259/lcci-islamabad-chamber-join-hands-to-drive-industrial-growth" target="_blank" rel="noopener">Lcci islamabad chamber join hands to drive industrial growth</a></li><li><a href="https://www.brecorder.com/news/40455258/pakistan-records-fiscal-surplus-of-rs1274trn-in-first-quarter-of-fy27" target="_blank" rel="noopener">Pakistan records fiscal surplus of rs1274trn in first quarter of fy27</a></li><li><a href="https://www.brecorder.com/news/40455255/share-of-direct-taxes-in-pakistan-increases-to-506" target="_blank" rel="noopener">Share of direct taxes in pakistan increases to 506</a></li><li><a href="https://www.brecorder.com/news/40455252/mcr-amp-feel-sbp-amends-regulatory-instructions-for-exchange-companies" target="_blank" rel="noopener">Mcr amp feel sbp amends regulatory instructions for exchange companies</a></li><li><a href="https://www.brecorder.com/news/40455243/makkah-pact-pakistan-ksa-discuss-convening-their-next-meeting" target="_blank" rel="noopener">Makkah pact pakistan ksa discuss convening their next meeting</a></li><li><a href="https://www.brecorder.com/news/40455241/property-tax-boost-world-bank-sets-strict-conditions-for-sindh-govt" target="_blank" rel="noopener">Property tax boost world bank sets strict conditions for sindh govt</a></li></ul>
+      <ul class="news"><li><a href="https://www.brecorder.com/news/40455615/palm-slips-on-weaker-rival-oils-crude" target="_blank" rel="noopener">Palm slips on weaker rival oils crude</a></li><li><a href="https://www.brecorder.com/news/40455609/pakistan-refinery-restarts-operations-after-fire-shutdown" target="_blank" rel="noopener">Pakistan refinery restarts operations after fire shutdown</a></li><li><a href="https://www.brecorder.com/news/40455607/psx-equities-observe-buying-in-early-trade" target="_blank" rel="noopener">Psx equities observe buying in early trade</a></li><li><a href="https://www.brecorder.com/news/40455606/malaysias-maybank-restricts-web-banking-in-singapore-after-cyberattack" target="_blank" rel="noopener">Malaysias maybank restricts web banking in singapore after cyberattack</a></li><li><a href="https://www.brecorder.com/news/40455567/masood-nabi-emerges-as-front-runner-for-ppl-mds-post" target="_blank" rel="noopener">Masood nabi emerges as front runner for ppl mds post</a></li><li><a href="https://www.brecorder.com/news/40455560/naqvi-pays-surprise-visit-to-islamabad-airport" target="_blank" rel="noopener">Naqvi pays surprise visit to islamabad airport</a></li><li><a href="https://www.brecorder.com/news/40455534/benazirs-martyrdom-an-irreparable-loss-for-pakistan-says-sharjeel" target="_blank" rel="noopener">Benazirs martyrdom an irreparable loss for pakistan says sharjeel</a></li><li><a href="https://www.brecorder.com/news/40455530/adopting-strategy-for-solving-problems-facing-karachi-inevitable-pdp" target="_blank" rel="noopener">Adopting strategy for solving problems facing karachi inevitable pdp</a></li></ul>
       <div class="reasons">Pakistan business &amp; market headlines (Business Recorder).
       General context — not company-specific advice.</div></div>
   </section>
