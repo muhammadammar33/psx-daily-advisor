@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-28 11:58 UTC",
+    "generated": "2026-12-28 21:23 UTC",
     "universe_count": 506,
     "eligible_count": 186,
     "compliant_count": 276,
@@ -818,6 +818,24 @@
       },
       "news": [
         {
+          "id": "40455673",
+          "slug": "pakistan-demands-concrete-verifiable-action-from-afghan-taliban-against-terrorist-groups",
+          "title": "Pakistan demands concrete verifiable action from afghan taliban against terrorist groups",
+          "url": "https://www.brecorder.com/news/40455673/pakistan-demands-concrete-verifiable-action-from-afghan-taliban-against-terrorist-groups"
+        },
+        {
+          "id": "40455665",
+          "slug": "ecc-approves-rs129bn-to-clear-power-sector-circular-debt-rs15bn-for-digital-learning",
+          "title": "Ecc approves rs129bn to clear power sector circular debt rs15bn for digital learning",
+          "url": "https://www.brecorder.com/news/40455665/ecc-approves-rs129bn-to-clear-power-sector-circular-debt-rs15bn-for-digital-learning"
+        },
+        {
+          "id": "40455663",
+          "slug": "standard-chartered-hit-by-second-online-banking-outage-this-month-across-asia-africa",
+          "title": "Standard chartered hit by second online banking outage this month across asia africa",
+          "url": "https://www.brecorder.com/news/40455663/standard-chartered-hit-by-second-online-banking-outage-this-month-across-asia-africa"
+        },
+        {
           "id": "40455649",
           "slug": "intra-day-update-rupee-records-gain-against-us-dollar",
           "title": "Intra day update rupee records gain against us dollar",
@@ -837,33 +855,15 @@
         },
         {
           "id": "40455624",
-          "slug": "gold-price-drops-by-rs2700-per-tola-in-pakistan",
-          "title": "Gold price drops by rs2700 per tola in pakistan",
-          "url": "https://www.brecorder.com/news/40455624/gold-price-drops-by-rs2700-per-tola-in-pakistan"
+          "slug": "gold-price-per-tola-declines-rs3600-in-pakistan",
+          "title": "Gold price per tola declines rs3600 in pakistan",
+          "url": "https://www.brecorder.com/news/40455624/gold-price-per-tola-declines-rs3600-in-pakistan"
         },
         {
           "id": "40455620",
           "slug": "pakistan-joins-five-countries-in-rejecting-interference-in-sudan",
           "title": "Pakistan joins five countries in rejecting interference in sudan",
           "url": "https://www.brecorder.com/news/40455620/pakistan-joins-five-countries-in-rejecting-interference-in-sudan"
-        },
-        {
-          "id": "40455619",
-          "slug": "trg-pakistan-wins-legal-battle-against-former-ceo-zia-chishti-as-us-tribunal-dismisses-all-claims",
-          "title": "Trg pakistan wins legal battle against former ceo zia chishti as us tribunal dismisses all claims",
-          "url": "https://www.brecorder.com/news/40455619/trg-pakistan-wins-legal-battle-against-former-ceo-zia-chishti-as-us-tribunal-dismisses-all-claims"
-        },
-        {
-          "id": "40455615",
-          "slug": "palm-slips-on-weaker-rival-oils-crude",
-          "title": "Palm slips on weaker rival oils crude",
-          "url": "https://www.brecorder.com/news/40455615/palm-slips-on-weaker-rival-oils-crude"
-        },
-        {
-          "id": "40455609",
-          "slug": "pakistan-refinery-restarts-operations-after-fire-shutdown",
-          "title": "Pakistan refinery restarts operations after fire shutdown",
-          "url": "https://www.brecorder.com/news/40455609/pakistan-refinery-restarts-operations-after-fire-shutdown"
         }
       ],
       "sentiment_avg": null
