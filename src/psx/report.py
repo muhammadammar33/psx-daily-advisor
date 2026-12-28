@@ -36,23 +36,22 @@ def write_payload(rec: dict, meta: dict, path: str | Path) -> Path:
 
 # ─────────────────────────── HTML dashboard ────────────────────────────────
 _CSS = """
-:root{color-scheme:light dark;
---bg:#0d1016;--bg2:#141821;--card:#191e28;--fg:#e9ecf1;--muted:#9aa4b4;
---line:#252c38;--green:#34d399;--amber:#f5b942;--red:#f26d6d;--accent:#6ea8fe;
---accentw:rgba(110,168,254,.14);--shadow:0 1px 3px rgba(0,0,0,.45)}
-@media(prefers-color-scheme:light){:root{--bg:#eef1f6;--bg2:#e6ebf2;--card:#fff;
---fg:#131823;--muted:#5b6472;--line:#e3e8f0;--green:#0f9d58;--amber:#c9820a;
---red:#d64545;--accent:#2f6bff;--accentw:rgba(47,107,255,.09);
---shadow:0 1px 3px rgba(20,30,50,.08)}}
+:root{color-scheme:dark;
+--bg:#06070b;--bg2:#0c0e14;--card:#0e1017;--card2:#12151d;--fg:#eaedf4;--muted:#7e8699;
+--line:#191d28;--line2:#242a38;--green:#2fd98a;--amber:#f5b942;--red:#f2676b;
+--accent:#6c8cff;--accent2:#9b7cff;--accentw:rgba(108,140,255,.15);
+--shadow:0 1px 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.25)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
 -webkit-font-smoothing:antialiased;
+background-image:radial-gradient(900px 480px at 50% -8%,rgba(108,140,255,.08),transparent 70%);
+background-attachment:fixed;
 font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:1060px;margin:0 auto;padding:22px 20px 44px}
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:40px;height:40px;border-radius:11px;color:#fff;font-weight:800;font-size:19px;
 display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
-background:linear-gradient(135deg,var(--accent),#9b7cff)}
+background:linear-gradient(135deg,var(--accent),var(--accent2))}
 h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:12.5px;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(162px,1fr));gap:12px;margin-bottom:16px}
@@ -66,7 +65,8 @@ padding:5px;margin-bottom:18px;box-shadow:var(--shadow);overflow-x:auto}
 .tab{flex:1;min-width:max-content;border:0;background:none;color:var(--muted);font:inherit;
 font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:.15s}
 .tab:hover{color:var(--fg)}
-.tab.active{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+box-shadow:0 2px 14px rgba(108,140,255,.4)}
 .panel[hidden]{display:none}
 .panel{animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
@@ -102,7 +102,8 @@ td.r,th.r{text-align:right}
 .pfbtn{background:var(--bg2);border:1px solid var(--line);color:var(--fg);
 padding:8px 13px;border-radius:9px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
 .pfbtn:hover{border-color:var(--accent)}
-.pfbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.pfbtn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));
+border-color:transparent;color:#fff;font-weight:600;box-shadow:0 2px 12px rgba(108,140,255,.35)}
 .pfbtn.link{color:var(--accent)}
 .pfx{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px}
 .pf-json{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:11px;
