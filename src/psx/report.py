@@ -163,7 +163,10 @@ def _watch_rows(watch):
     out = []
     for w in watch:
         reasons = "; ".join(_esc(r) for r in (w.get("reasons") or [])[:2])
-        out.append(f"""<tr><td><b>{_esc(w['symbol'])}</b><div class="name">{_esc(w.get('sector') or '')}</div></td>
+        badge = ('<span class="warnbadge" title="Trailing loss (negative EPS) — '
+                 'cheap P/E is not a real value signal; not auto-recommended">'
+                 '⚠ loss-making</span>' if w.get("loss_making") else '')
+        out.append(f"""<tr><td><b>{_esc(w['symbol'])}</b>{badge}<div class="name">{_esc(w.get('sector') or '')}</div></td>
         <td class="score">{_fmt(w['score'],1)}</td><td class="r">Rs {_fmt(w.get('price'))}</td>
         <td class="name">{reasons}</td></tr>""")
     return "".join(out)

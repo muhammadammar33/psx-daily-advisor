@@ -203,7 +203,8 @@ def build_recommendation(
         "top_watchlist": [
             {"symbol": c["symbol"], "name": c.get("name", c["symbol"]),
              "sector": c.get("sector"), "score": c["score"],
-             "price": price_by_symbol.get(c["symbol"]), "reasons": c.get("reasons", [])}
+             "price": price_by_symbol.get(c["symbol"]), "reasons": c.get("reasons", []),
+             "loss_making": bool(c.get("loss_making"))}
             for c in scored[:15]
         ],
     }
