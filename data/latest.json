@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-29 14:29 UTC",
+    "generated": "2026-12-29 18:33 UTC",
     "universe_count": 507,
     "eligible_count": 187,
     "compliant_count": 276,
@@ -888,6 +888,24 @@
       },
       "news": [
         {
+          "id": "40455873",
+          "slug": "pakistan-jordan-agree-to-expand-cooperation-in-energy-and-minerals-sectors",
+          "title": "Pakistan jordan agree to expand cooperation in energy and minerals sectors",
+          "url": "https://www.brecorder.com/news/40455873/pakistan-jordan-agree-to-expand-cooperation-in-energy-and-minerals-sectors"
+        },
+        {
+          "id": "40455871",
+          "slug": "apns-congratulates-mazhar-abbas-on-election-as-karachi-press-club-president",
+          "title": "Apns congratulates mazhar abbas on election as karachi press club president",
+          "url": "https://www.brecorder.com/news/40455871/apns-congratulates-mazhar-abbas-on-election-as-karachi-press-club-president"
+        },
+        {
+          "id": "40455868",
+          "slug": "pakistan-adb-sign-165mn-loan-agreements",
+          "title": "Pakistan adb sign 165mn loan agreements",
+          "url": "https://www.brecorder.com/news/40455868/pakistan-adb-sign-165mn-loan-agreements"
+        },
+        {
           "id": "40455857",
           "slug": "banks-to-remain-closed-for-public-dealing-on-january-1",
           "title": "Banks to remain closed for public dealing on january 1",
@@ -916,24 +934,6 @@
           "slug": "intra-day-update-rupee-records-gain-against-us-dollar",
           "title": "Intra day update rupee records gain against us dollar",
           "url": "https://www.brecorder.com/news/40455843/intra-day-update-rupee-records-gain-against-us-dollar"
-        },
-        {
-          "id": "40455835",
-          "slug": "palm-hits-9-week-high-on-firmer-dalian-olein-soyoil",
-          "title": "Palm hits 9 week high on firmer dalian olein soyoil",
-          "url": "https://www.brecorder.com/news/40455835/palm-hits-9-week-high-on-firmer-dalian-olein-soyoil"
-        },
-        {
-          "id": "40455830",
-          "slug": "shaukat-khanum-cancer-hospital-inaugurated-in-karachi",
-          "title": "Shaukat khanum cancer hospital inaugurated in karachi",
-          "url": "https://www.brecorder.com/news/40455830/shaukat-khanum-cancer-hospital-inaugurated-in-karachi"
-        },
-        {
-          "id": "40455829",
-          "slug": "pakistans-citi-pharma-to-venture-into-ai-it-services",
-          "title": "Pakistans citi pharma to venture into ai it services",
-          "url": "https://www.brecorder.com/news/40455829/pakistans-citi-pharma-to-venture-into-ai-it-services"
         }
       ],
       "sentiment_avg": null
