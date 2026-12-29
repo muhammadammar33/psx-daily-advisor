@@ -195,6 +195,14 @@ def main() -> int:
     # Portfolio profit/loss tracking
     name_by_symbol = {q.symbol: q.name for q in quotes}
     pnl = compute_pnl(portfolio, price_by_symbol, name_by_symbol)
+    # Flag any held position whose latest fundamentals show a trailing loss
+    # (negative EPS), so the dashboard can badge it — the same earnings-quality
+    # caution the recommender applies to new picks, surfaced for what you own.
+    for h in pnl.get("holdings", []):
+        f = fund_by_symbol.get(h["symbol"]) or {}
+        eps = f.get("eps")
+        h["loss_making"] = eps is not None and eps <= 0
+        h["eps"] = eps
     rec["pnl"] = pnl
     rec["portfolio"] = portfolio          # for the dashboard portfolio editor
     rec["prices"] = {s: round(p, 2) for s, p in price_by_symbol.items()}

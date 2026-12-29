@@ -89,6 +89,9 @@ th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;le
 td.r,th.r{text-align:right}
 .score{font-weight:700}
 .pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
+.warnbadge{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;
+font-size:10.5px;font-weight:700;letter-spacing:.02em;vertical-align:middle;
+color:var(--amber);background:rgba(245,185,66,.13);border:1px solid rgba(245,185,66,.3)}
 .hero{font-size:26px;font-weight:800;margin:0 0 10px;letter-spacing:-.02em}
 .hero .name{font-size:13px;font-weight:400}
 .row2{padding:3px 0;font-size:13.5px}
@@ -183,7 +186,12 @@ def _portfolio_card(pnl: dict) -> str:
             sign = "+" if pnl_v >= 0 else ""
             tag = (f'<span class="{cls}">{sign}Rs {_fmt(pnl_v,0)}'
                    f' ({sign}{_fmt(pct,1)}%)</span>')
-        body.append(f"""<tr><td><b>{_esc(r['symbol'])}</b><div class="name">{r['shares']} sh
+        eps = r.get("eps")
+        badge = (f'<span class="warnbadge" title="Latest results show a trailing '
+                 f'loss (EPS {eps:+.2f}) — the low P/E is not a real value signal. '
+                 f'Watch this holding.">⚠ loss-making</span>'
+                 if r.get("loss_making") else '')
+        body.append(f"""<tr><td><b>{_esc(r['symbol'])}</b>{badge}<div class="name">{r['shares']} sh
           @ Rs {_fmt(r.get('avg_cost'))}</div></td>
           <td class="r">Rs {_fmt(r.get('price'))}</td>
           <td class="r">Rs {_fmt(r.get('value'),0)}</td>
