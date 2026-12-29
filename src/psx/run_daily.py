@@ -14,7 +14,7 @@ import yaml
 import json
 
 from . import __version__
-from .fetch_prices import fetch_quotes
+from .fetch_prices import fetch_quotes, MarketClosed
 from .store import save_snapshot, load_history
 from .indicators import compute as compute_indicators
 from .shariah import load_universe, compliant_symbols
@@ -123,7 +123,15 @@ def main() -> int:
     today = datetime.now(timezone.utc).date()
 
     print(f"PSX Daily Advisor v{__version__} — {today}")
-    quotes = fetch_quotes()
+    try:
+        quotes = fetch_quotes()
+    except MarketClosed as exc:
+        # Non-trading day (weekend/holiday) or a brief source outage: there's
+        # nothing new to compute. Leave the last good dashboard/report in place
+        # and exit cleanly so the workflow stays green and no error email fires.
+        print(f"Market closed / no data — {exc}")
+        print("Keeping the previous report unchanged. Nothing to do today.")
+        return 0
     print(f"Fetched {len(quotes)} companies.")
     save_snapshot(quotes, DATA, today)
 

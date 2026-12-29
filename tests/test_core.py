@@ -175,6 +175,38 @@ def test_pakistan_relevance_filter():
     assert len(rel) == 1 and rel[0]["id"] == "1"
 
 
+def test_market_closed_vs_layout_break():
+    # An empty market table (no data-srip rows) = holiday/weekend/outage ->
+    # MarketClosed (skip quietly). Rows present but unparsed = layout break ->
+    # a plain RuntimeError (surface it). The two must not be confused.
+    from psx import fetch_prices as fp
+
+    class FakeResp:
+        def __init__(self, text): self.text = text
+
+    orig_get = fp.get
+    try:
+        # closed: no data-srip anywhere
+        fp.get = lambda s, u: FakeResp("<table><tr><td>No Data</td></tr></table>")
+        err = None
+        try:
+            fp.fetch_quotes(session=object())
+        except Exception as e:
+            err = e
+        assert isinstance(err, fp.MarketClosed), err
+
+        # layout break: data-srip rows exist but can't be parsed into quotes
+        fp.get = lambda s, u: FakeResp('<tr data-srip="OGDC">x</tr>' * 50)
+        err = None
+        try:
+            fp.fetch_quotes(session=object())
+        except Exception as e:
+            err = e
+        assert isinstance(err, RuntimeError) and not isinstance(err, fp.MarketClosed), err
+    finally:
+        fp.get = orig_get
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

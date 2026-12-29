@@ -93,17 +93,36 @@ def parse_market_summary(raw: str) -> list[Quote]:
     return quotes
 
 
+class MarketClosed(RuntimeError):
+    """Raised when the PSX summary carries no trading data — a weekend, a
+    public holiday, or a source outage. Distinct from a parser/layout break so
+    the daily job can skip quietly instead of failing."""
+
+
 def fetch_quotes(session=None) -> list[Quote]:
     """Download and parse the full PSX cash-market snapshot."""
     session = session or make_session()
     resp = get(session, MARKET_SUMMARY_URL)
     quotes = parse_market_summary(resp.text)
-    if len(quotes) < 100:
-        raise RuntimeError(
-            f"Only parsed {len(quotes)} quotes — the PSX page layout may have "
-            "changed. Check fetch_prices.parse_market_summary."
+    if len(quotes) >= 100:
+        return quotes
+    # 0 quotes can mean two very different things. The page keys each scrip on a
+    # data-srip="..." attribute, so its presence tells them apart:
+    #  • no data-srip rows at all  → the market table is empty (holiday/weekend/
+    #    outage); the page typically shows "No Data"/"Holiday". Skip quietly.
+    #  • data-srip rows present but we parsed none → the layout changed and the
+    #    parser needs fixing. That's a real error worth surfacing.
+    srip_markers = resp.text.count('data-srip="')
+    if srip_markers == 0:
+        raise MarketClosed(
+            "PSX market summary has no trading rows — market appears closed "
+            "(weekend/holiday) or the source is temporarily unavailable."
         )
-    return quotes
+    raise RuntimeError(
+        f"Parsed only {len(quotes)} quotes but the page has {srip_markers} "
+        "data-srip rows — the PSX layout likely changed. Check "
+        "fetch_prices.parse_market_summary."
+    )
 
 
 if __name__ == "__main__":
