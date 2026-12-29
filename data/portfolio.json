@@ -1,9 +1,13 @@
 {
-  "cash_pkr": 1287.10,
+  "cash_pkr": 91.34,
   "holdings": {
     "ADAMS": {
       "shares": 42,
-      "avg_cost": 88.38
+      "avg_cost": 88.25
+    },
+    "AIRLINK": {
+      "shares": 39,
+      "avg_cost": 94.6
     }
   }
 }
