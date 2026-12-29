@@ -86,6 +86,39 @@ def test_fundamentals_drive_value_and_income():
     assert scored[0]["subscores"]["income"] is not None
 
 
+def test_lossmaking_pe_is_not_trusted_and_excluded_from_picks():
+    # A "cheap" P/E on a company that is actually losing money (negative EPS)
+    # must NOT count as a value signal, must be flagged, and must not be picked.
+    def mk(sym, closes):
+        rows = [{"close": c, "high": None, "low": None, "volume": 50000} for c in closes]
+        ind = indicators.compute(rows)
+        ind["avg_volume"] = 50000
+        ind["price"] = closes[-1]
+        return {"symbol": sym, "name": sym, "sector": "X", "ind": ind}
+    flat = [20.0] * 60
+    loser = mk("LOSS", flat); loser["fund"] = {"pe": 4.0, "dividend_yield": 6.0, "eps": -5.0}
+    good = mk("GOOD", flat); good["fund"] = {"pe": 9.0, "dividend_yield": 6.0, "eps": 3.0}
+    weights = {"trend": 0.2, "momentum": 0.1, "value": 0.4, "income": 0.2, "liquidity": 0.1}
+    scored = score.score_universe([loser, good], weights)
+    by = {c["symbol"]: c for c in scored}
+    # loss-maker's low P/E is NOT rewarded (value falls back to the cautious
+    # MISSING_FUND default, 35), so the profitable name scores its value higher
+    assert by["LOSS"]["loss_making"] is True
+    assert by["GOOD"]["subscores"]["value"] > by["LOSS"]["subscores"]["value"]
+    assert any("loss-making" in r for r in by["LOSS"]["reasons"])
+    # and the recommender refuses to auto-buy the loss-maker
+    rules = {"picks_per_month": 2, "exclude_lossmaking_for_picks": True,
+             "max_weight_per_stock": 1.0, "max_weight_per_sector": 1.0,
+             "exclude_symbols": []}
+    rec = recommend.build_recommendation(
+        scored, {"cash_pkr": 100000, "holdings": {}}, rules,
+        monthly_contribution=100000, eligible_symbols={"LOSS", "GOOD"},
+        compliant_symbols={"LOSS", "GOOD"},
+        price_by_symbol={"LOSS": 20.0, "GOOD": 20.0})
+    assert all(b["symbol"] != "LOSS" for b in rec["buys"])
+    assert any(b["symbol"] == "GOOD" for b in rec["buys"])
+
+
 def test_pnl_computes_gains_and_totals():
     port = {"cash_pkr": 100,
             "holdings": {"X": {"shares": 10, "avg_cost": 50.0},

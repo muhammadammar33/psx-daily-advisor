@@ -120,6 +120,11 @@ def build_recommendation(
     # and we're in fundamentals mode). The watchlist still shows the rest.
     require_fund = bool(rules.get("require_fundamentals_for_picks"))
     fundamentals_mode = any(c.get("has_fundamentals") for c in scored)
+    # Don't put fresh money into companies with a trailing loss (negative EPS):
+    # their "cheap" P/E is a mirage and the earnings base is shaky. They remain
+    # on the watchlist (with a ⚠ loss-making note) so nothing is hidden, but they
+    # aren't auto-recommended as a buy. Default on; set false to allow them.
+    exclude_loss = rules.get("exclude_lossmaking_for_picks", True)
 
     # Prefer distinct sectors for this month's picks (pass 1: new sectors only;
     # pass 2: allow a repeat sector only if we still can't fill the quota).
@@ -132,6 +137,8 @@ def build_recommendation(
             if any(b["symbol"] == sym for b in buys):
                 continue
             if require_fund and fundamentals_mode and not c.get("has_fundamentals"):
+                continue
+            if exclude_loss and c.get("loss_making"):
                 continue
             price = price_by_symbol.get(sym)
             if not price or price <= 0:

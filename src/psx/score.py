@@ -42,7 +42,16 @@ def score_universe(candidates: list[dict], weights: dict[str, float]) -> list[di
         if ind.get("price") and ind.get("avg_volume"):
             # log-ish liquidity via traded value
             liq_raw[sym] = ind["price"] * ind["avg_volume"]
-        if fund.get("pe") and fund["pe"] > 0:
+        # A low P/E is only a genuine "cheap" signal when the company is actually
+        # earning money. A positive P/E reported alongside a negative/zero EPS is
+        # contradictory data (P/E = price ÷ EPS cannot be positive if EPS ≤ 0) and
+        # usually means a recent loss — so DON'T reward it as cheap. We require
+        # positive earnings when EPS is known; if EPS is simply absent we fall
+        # back to the old behaviour (trust the P/E) so names without an EPS feed
+        # aren't all penalised.
+        eps = fund.get("eps")
+        earnings_ok = eps is None or eps > 0
+        if fund.get("pe") and fund["pe"] > 0 and earnings_ok:
             val_raw[sym] = -fund["pe"]          # cheaper (lower P/E) ranks higher
         if fund.get("dividend_yield") is not None:
             inc_raw[sym] = fund["dividend_yield"]
@@ -77,6 +86,11 @@ def score_universe(candidates: list[dict], weights: dict[str, float]) -> list[di
         subs["income"] = inc_rank.get(sym, MISSING_FUND if fundamentals_mode else None)
         fund = c.get("fund") or {}
         c["has_fundamentals"] = sym in val_raw or sym in inc_raw
+        # Earnings-quality flag: a trailing loss (EPS ≤ 0) makes the P/E value
+        # signal unreliable and is a caution the recommender uses to avoid
+        # auto-picking the name. We still show it so nothing is hidden.
+        eps = fund.get("eps")
+        c["loss_making"] = eps is not None and eps <= 0
         if sym in val_raw:
             reasons.append(f"P/E {fund['pe']:.1f} "
                            f"({'cheap' if val_rank[sym] >= 66 else 'pricey' if val_rank[sym] <= 33 else 'fair'} vs market)")
@@ -84,6 +98,8 @@ def score_universe(candidates: list[dict], weights: dict[str, float]) -> list[di
             reasons.append(f"dividend yield {fund['dividend_yield']:.1f}%")
         elif fundamentals_mode and not c["has_fundamentals"]:
             reasons.append("fundamentals not available — treated cautiously")
+        if c["loss_making"]:
+            reasons.append(f"⚠ loss-making (trailing EPS {eps:+.2f}) — P/E not a reliable value signal")
         # liquidity (relative)
         subs["liquidity"] = liq_rank.get(sym)
         if sym in liq_raw:
