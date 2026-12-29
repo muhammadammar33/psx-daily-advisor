@@ -1,9 +1,9 @@
 {
-  "cash_pkr": 0,
+  "cash_pkr": 1287.10,
   "holdings": {
     "ADAMS": {
       "shares": 42,
-      "avg_cost": 88.25
+      "avg_cost": 88.38
     }
   }
 }
