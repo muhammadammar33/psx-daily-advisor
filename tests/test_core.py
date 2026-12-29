@@ -175,36 +175,49 @@ def test_pakistan_relevance_filter():
     assert len(rel) == 1 and rel[0]["id"] == "1"
 
 
-def test_market_closed_vs_layout_break():
-    # An empty market table (no data-srip rows) = holiday/weekend/outage ->
-    # MarketClosed (skip quietly). Rows present but unparsed = layout break ->
-    # a plain RuntimeError (surface it). The two must not be confused.
+def test_fetch_quotes_closed_thin_and_layout_break():
+    # fetch_quotes must sort "not enough data" into three buckets:
+    #  • empty table (no data-srip)        -> MarketClosed (holiday/outage)
+    #  • some parsed but below the floor    -> MarketClosed (degraded/thin feed)
+    #  • rows present but none parse        -> RuntimeError (layout break)
     from psx import fetch_prices as fp
 
     class FakeResp:
         def __init__(self, text): self.text = text
 
-    orig_get = fp.get
-    try:
-        # closed: no data-srip anywhere
-        fp.get = lambda s, u: FakeResp("<table><tr><td>No Data</td></tr></table>")
-        err = None
-        try:
-            fp.fetch_quotes(session=object())
-        except Exception as e:
-            err = e
-        assert isinstance(err, fp.MarketClosed), err
+    orig_get, orig_parse = fp.get, fp.parse_market_summary
 
-        # layout break: data-srip rows exist but can't be parsed into quotes
-        fp.get = lambda s, u: FakeResp('<tr data-srip="OGDC">x</tr>' * 50)
+    def run():
         err = None
         try:
-            fp.fetch_quotes(session=object())
+            fp.fetch_quotes(session=object(), min_complete=250)
         except Exception as e:
             err = e
-        assert isinstance(err, RuntimeError) and not isinstance(err, fp.MarketClosed), err
+        return err
+
+    try:
+        # 1) empty market → MarketClosed
+        fp.get = lambda s, u: FakeResp("<table><tr><td>No Data</td></tr></table>")
+        fp.parse_market_summary = lambda _t: []
+        assert isinstance(run(), fp.MarketClosed)
+
+        # 2) thin/degraded feed: rows present, 107 parsed (< floor) → MarketClosed
+        fp.get = lambda s, u: FakeResp('data-srip="X" ' * 107)
+        fp.parse_market_summary = lambda _t: list(range(107))
+        e = run()
+        assert isinstance(e, fp.MarketClosed) and "107" in str(e), e
+
+        # 3) layout break: rows present but none parse → RuntimeError (not Closed)
+        fp.get = lambda s, u: FakeResp('data-srip="X" ' * 400)
+        fp.parse_market_summary = lambda _t: []
+        e = run()
+        assert isinstance(e, RuntimeError) and not isinstance(e, fp.MarketClosed), e
+
+        # 4) healthy feed → returns the quotes
+        fp.parse_market_summary = lambda _t: list(range(400))
+        assert fp.fetch_quotes(session=object(), min_complete=250) == list(range(400))
     finally:
-        fp.get = orig_get
+        fp.get, fp.parse_market_summary = orig_get, orig_parse
 
 
 if __name__ == "__main__":

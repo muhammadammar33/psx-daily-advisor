@@ -94,34 +94,48 @@ def parse_market_summary(raw: str) -> list[Quote]:
 
 
 class MarketClosed(RuntimeError):
-    """Raised when the PSX summary carries no trading data — a weekend, a
-    public holiday, or a source outage. Distinct from a parser/layout break so
-    the daily job can skip quietly instead of failing."""
+    """Raised when the PSX summary carries no usable trading data — a weekend, a
+    public holiday, a source outage, or a degraded/partial feed. Distinct from a
+    parser/layout break so the daily job can skip quietly instead of failing."""
 
 
-def fetch_quotes(session=None) -> list[Quote]:
-    """Download and parse the full PSX cash-market snapshot."""
+# A healthy PSX cash session lists several hundred scrips (typically 400–520).
+# We only publish recommendations off a reasonably complete snapshot, so a
+# thin/intermittent feed can't push unrepresentative picks to real money.
+MIN_COMPLETE = 250
+
+
+def fetch_quotes(session=None, min_complete: int = MIN_COMPLETE) -> list[Quote]:
+    """Download and parse the full PSX cash-market snapshot.
+
+    Raises MarketClosed when there's nothing usable to act on (empty or thin
+    feed) and RuntimeError only when the page clearly changed shape (rows are
+    present but none parse) — the one case that needs a human to fix the parser.
+    """
     session = session or make_session()
     resp = get(session, MARKET_SUMMARY_URL)
     quotes = parse_market_summary(resp.text)
-    if len(quotes) >= 100:
+    if len(quotes) >= min_complete:
         return quotes
-    # 0 quotes can mean two very different things. The page keys each scrip on a
-    # data-srip="..." attribute, so its presence tells them apart:
-    #  • no data-srip rows at all  → the market table is empty (holiday/weekend/
-    #    outage); the page typically shows "No Data"/"Holiday". Skip quietly.
-    #  • data-srip rows present but we parsed none → the layout changed and the
-    #    parser needs fixing. That's a real error worth surfacing.
+    # Below the completeness floor — figure out which kind of "not enough":
+    # the page keys each scrip on a data-srip="..." attribute.
     srip_markers = resp.text.count('data-srip="')
     if srip_markers == 0:
         raise MarketClosed(
             "PSX market summary has no trading rows — market appears closed "
             "(weekend/holiday) or the source is temporarily unavailable."
         )
-    raise RuntimeError(
-        f"Parsed only {len(quotes)} quotes but the page has {srip_markers} "
-        "data-srip rows — the PSX layout likely changed. Check "
-        "fetch_prices.parse_market_summary."
+    if not quotes:
+        # Rows are present but none parsed → the layout changed. Surface it.
+        raise RuntimeError(
+            f"Parsed 0 quotes from {srip_markers} data-srip rows — the PSX "
+            "layout likely changed. Check fetch_prices.parse_market_summary."
+        )
+    # Some parsed, but well under a healthy session. Treat as a degraded/partial
+    # feed and skip rather than recommend off an unrepresentative universe.
+    raise MarketClosed(
+        f"Only {len(quotes)} companies in the feed (healthy sessions list "
+        f"{min_complete}+) — treating as an incomplete snapshot and skipping."
     )
 
 
