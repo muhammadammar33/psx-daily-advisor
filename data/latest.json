@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-29 11:23 UTC",
+    "generated": "2026-12-29 14:29 UTC",
     "universe_count": 507,
     "eligible_count": 187,
     "compliant_count": 276,
@@ -10,7 +10,7 @@
     "github_repo": "muhammadammar33/psx-daily-advisor"
   },
   "recommendation": {
-    "portfolio_value": 7334.45,
+    "portfolio_value": 8530.21,
     "monthly_contribution": 7500.0,
     "buys": [
       {
@@ -266,12 +266,12 @@
           "symbol": "AIRLINK",
           "name": "Air Link Commun",
           "shares": 39,
-          "avg_cost": 94.6,
+          "avg_cost": 95.39,
           "price": 94.99,
-          "cost": 3689.4,
+          "cost": 3720.21,
           "value": 3704.61,
-          "pnl": 15.21,
-          "pnl_pct": 0.41,
+          "pnl": -15.6,
+          "pnl_pct": -0.42,
           "loss_making": false,
           "eps": 14.18
         },
@@ -279,33 +279,33 @@
           "symbol": "ADAMS",
           "name": "Adam Sugar",
           "shares": 42,
-          "avg_cost": 88.25,
+          "avg_cost": 88.38,
           "price": 84.25,
-          "cost": 3706.5,
+          "cost": 3711.96,
           "value": 3538.5,
-          "pnl": -168.0,
-          "pnl_pct": -4.53,
+          "pnl": -173.46,
+          "pnl_pct": -4.67,
           "loss_making": true,
           "eps": -5.93
         }
       ],
-      "cash_pkr": 91.34,
-      "invested_cost": 7395.9,
+      "cash_pkr": 1287.1,
+      "invested_cost": 7432.17,
       "market_value": 7243.11,
-      "total_value": 7334.45,
-      "total_pnl": -152.79,
-      "total_return_pct": -2.07
+      "total_value": 8530.21,
+      "total_pnl": -189.06,
+      "total_return_pct": -2.54
     },
     "portfolio": {
-      "cash_pkr": 91.34,
+      "cash_pkr": 1287.1,
       "holdings": {
         "ADAMS": {
           "shares": 42,
-          "avg_cost": 88.25
+          "avg_cost": 88.38
         },
         "AIRLINK": {
           "shares": 39,
-          "avg_cost": 94.6
+          "avg_cost": 95.39
         }
       }
     },
@@ -888,6 +888,36 @@
       },
       "news": [
         {
+          "id": "40455857",
+          "slug": "banks-to-remain-closed-for-public-dealing-on-january-1",
+          "title": "Banks to remain closed for public dealing on january 1",
+          "url": "https://www.brecorder.com/news/40455857/banks-to-remain-closed-for-public-dealing-on-january-1"
+        },
+        {
+          "id": "40455846",
+          "slug": "three-dutch-banks-limit-service-due-to-cybersecurity-threats",
+          "title": "Three dutch banks limit service due to cybersecurity threats",
+          "url": "https://www.brecorder.com/news/40455846/three-dutch-banks-limit-service-due-to-cybersecurity-threats"
+        },
+        {
+          "id": "40455845",
+          "slug": "pakistan-to-cut-industrial-power-tariff-to-rs2520-per-unit-from-january",
+          "title": "Pakistan to cut industrial power tariff to rs2520 per unit from january",
+          "url": "https://www.brecorder.com/news/40455845/pakistan-to-cut-industrial-power-tariff-to-rs2520-per-unit-from-january"
+        },
+        {
+          "id": "40455844",
+          "slug": "pakistan-bangladesh-agree-to-develop-five-year-plan-to-boost-trade-ties-ahsan-iqbal",
+          "title": "Pakistan bangladesh agree to develop five year plan to boost trade ties ahsan iqbal",
+          "url": "https://www.brecorder.com/news/40455844/pakistan-bangladesh-agree-to-develop-five-year-plan-to-boost-trade-ties-ahsan-iqbal"
+        },
+        {
+          "id": "40455843",
+          "slug": "intra-day-update-rupee-records-gain-against-us-dollar",
+          "title": "Intra day update rupee records gain against us dollar",
+          "url": "https://www.brecorder.com/news/40455843/intra-day-update-rupee-records-gain-against-us-dollar"
+        },
+        {
           "id": "40455835",
           "slug": "palm-hits-9-week-high-on-firmer-dalian-olein-soyoil",
           "title": "Palm hits 9 week high on firmer dalian olein soyoil",
@@ -904,36 +934,6 @@
           "slug": "pakistans-citi-pharma-to-venture-into-ai-it-services",
           "title": "Pakistans citi pharma to venture into ai it services",
           "url": "https://www.brecorder.com/news/40455829/pakistans-citi-pharma-to-venture-into-ai-it-services"
-        },
-        {
-          "id": "40455819",
-          "slug": "gold-price-gains-rs500-per-tola-in-pakistan",
-          "title": "Gold price gains rs500 per tola in pakistan",
-          "url": "https://www.brecorder.com/news/40455819/gold-price-gains-rs500-per-tola-in-pakistan"
-        },
-        {
-          "id": "40455815",
-          "slug": "pakistan-bangladesh-eye-closer-cooperation-on-development-planning",
-          "title": "Pakistan bangladesh eye closer cooperation on development planning",
-          "url": "https://www.brecorder.com/news/40455815/pakistan-bangladesh-eye-closer-cooperation-on-development-planning"
-        },
-        {
-          "id": "40455813",
-          "slug": "palm-extends-gains-for-third-session-on-firmer-rival-oils-crude",
-          "title": "Palm extends gains for third session on firmer rival oils crude",
-          "url": "https://www.brecorder.com/news/40455813/palm-extends-gains-for-third-session-on-firmer-rival-oils-crude"
-        },
-        {
-          "id": "40455810",
-          "slug": "australia-shares-hit-two-week-high-in-thin-year-end-trade-banks-lead",
-          "title": "Australia shares hit two week high in thin year end trade banks lead",
-          "url": "https://www.brecorder.com/news/40455810/australia-shares-hit-two-week-high-in-thin-year-end-trade-banks-lead"
-        },
-        {
-          "id": "40455799",
-          "slug": "south-korea-plans-income-tax-relief-to-address-cost-of-living-pressure",
-          "title": "South korea plans income tax relief to address cost of living pressure",
-          "url": "https://www.brecorder.com/news/40455799/south-korea-plans-income-tax-relief-to-address-cost-of-living-pressure"
         }
       ],
       "sentiment_avg": null
