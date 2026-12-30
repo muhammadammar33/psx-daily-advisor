@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "PSX Daily Advisor",
-    "generated": "2026-12-30 10:59 UTC",
+    "generated": "2026-12-30 18:18 UTC",
     "universe_count": 506,
     "eligible_count": 198,
     "compliant_count": 276,
@@ -887,6 +887,12 @@
       },
       "news": [
         {
+          "id": "40456046",
+          "slug": "pakistan-kills-record-4813-terrorists-in-2026-ministry",
+          "title": "Pakistan kills record 4813 terrorists in 2026 ministry",
+          "url": "https://www.brecorder.com/news/40456046/pakistan-kills-record-4813-terrorists-in-2026-ministry"
+        },
+        {
           "id": "40456019",
           "slug": "pakistans-gdp-grows-384-in-1qfy27",
           "title": "Pakistans gdp grows 384 in 1qfy27",
@@ -899,16 +905,10 @@
           "url": "https://www.brecorder.com/news/40456017/aluminium-hits-18-month-low-as-lme-squeeze-unwinds-supply-outlook-improves"
         },
         {
-          "id": "40456015",
-          "slug": "newly-elected-fpcci-president-sm-tanveer-pays-tribute-to-the-prime-minister-for-the-historic-reduction-in-industrial-electricity-tariffs-bringing-the-rate-to-rs-2520-per-unit",
-          "title": "Newly elected fpcci president sm tanveer pays tribute to the prime minister for the historic reduction in industrial electricity tariffs bringing the rate to rs 2520 per unit",
-          "url": "https://www.brecorder.com/news/40456015/newly-elected-fpcci-president-sm-tanveer-pays-tribute-to-the-prime-minister-for-the-historic-reduction-in-industrial-electricity-tariffs-bringing-the-rate-to-rs-2520-per-unit"
-        },
-        {
           "id": "40456011",
-          "slug": "gold-price-drops-by-rs2700-per-tola-in-pakistan",
-          "title": "Gold price drops by rs2700 per tola in pakistan",
-          "url": "https://www.brecorder.com/news/40456011/gold-price-drops-by-rs2700-per-tola-in-pakistan"
+          "slug": "gold-price-per-tola-drops-by-rs5900-in-pakistan",
+          "title": "Gold price per tola drops by rs5900 in pakistan",
+          "url": "https://www.brecorder.com/news/40456011/gold-price-per-tola-drops-by-rs5900-in-pakistan"
         },
         {
           "id": "40456004",
@@ -923,16 +923,16 @@
           "url": "https://www.brecorder.com/news/40456001/palm-oil-flat-as-firmer-rival-oils-offset-weaker-crude"
         },
         {
+          "id": "40455999",
+          "slug": "intra-day-update-rupee-records-gain-against-us-dollar",
+          "title": "Intra day update rupee records gain against us dollar",
+          "url": "https://www.brecorder.com/news/40455999/intra-day-update-rupee-records-gain-against-us-dollar"
+        },
+        {
           "id": "40455996",
           "slug": "nickel-falls-to-one-year-low-as-oversupply-concerns-persist",
           "title": "Nickel falls to one year low as oversupply concerns persist",
           "url": "https://www.brecorder.com/news/40455996/nickel-falls-to-one-year-low-as-oversupply-concerns-persist"
-        },
-        {
-          "id": "40455992",
-          "slug": "saudi-arabia-authorises-signing-of-pakistan-gcc-free-trade-agreement",
-          "title": "Saudi arabia authorises signing of pakistan gcc free trade agreement",
-          "url": "https://www.brecorder.com/news/40455992/saudi-arabia-authorises-signing-of-pakistan-gcc-free-trade-agreement"
         }
       ],
       "sentiment_avg": null
