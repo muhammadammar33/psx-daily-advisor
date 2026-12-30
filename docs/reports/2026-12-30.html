@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PSX Daily Advisor</title><style>
+:root{color-scheme:dark;
+--bg:#06070b;--bg2:#0c0e14;--card:#0e1017;--card2:#12151d;--fg:#eaedf4;--muted:#7e8699;
+--line:#191d28;--line2:#242a38;--green:#2fd98a;--amber:#f5b942;--red:#f2676b;
+--accent:#6c8cff;--accent2:#9b7cff;--accentw:rgba(108,140,255,.15);
+--shadow:0 1px 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.25)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(900px 480px at 50% -8%,rgba(108,140,255,.08),transparent 70%);
+background-attachment:fixed;
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 20px 44px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:11px;color:#fff;font-weight:800;font-size:19px;
+display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+background:linear-gradient(135deg,var(--accent),var(--accent2))}
+h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:12.5px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(162px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi.accent{background:linear-gradient(135deg,var(--accentw),transparent)}
+.kpi .k-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:7px;font-weight:600}
+.kpi .k-val{font-size:24px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.kpi .k-sub{font-size:11.5px;color:var(--muted);margin-top:6px}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:5px;margin-bottom:18px;box-shadow:var(--shadow);overflow-x:auto}
+.tab{flex:1;min-width:max-content;border:0;background:none;color:var(--muted);font:inherit;
+font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:.15s}
+.tab:hover{color:var(--fg)}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+box-shadow:0 2px 14px rgba(108,140,255,.4)}
+.panel[hidden]{display:none}
+.panel{animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card:last-child{margin-bottom:0}
+.card h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 12px;font-weight:700}
+.buy{border-left:4px solid var(--green)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+padding:11px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.sym{font-weight:700;font-size:16px}.name{color:var(--muted);font-size:12.5px}
+.big{font-size:16px;font-weight:700}.reasons{color:var(--muted);font-size:12.5px;margin-top:4px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.p-buy{background:rgba(52,211,153,.16);color:var(--green)}
+.p-sell{background:rgba(242,109,109,.16);color:var(--red)}
+.p-trim,.p-review{background:rgba(245,185,66,.16);color:var(--amber)}
+.p-hold{background:rgba(154,164,178,.16);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 6px;border-top:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+td.r,th.r{text-align:right}
+.score{font-weight:700}
+.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
+.warnbadge{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;
+font-size:10.5px;font-weight:700;letter-spacing:.02em;vertical-align:middle;
+color:var(--amber);background:rgba(245,185,66,.13);border:1px solid rgba(245,185,66,.3)}
+.hero{font-size:26px;font-weight:800;margin:0 0 10px;letter-spacing:-.02em}
+.hero .name{font-size:13px;font-weight:400}
+.row2{padding:3px 0;font-size:13.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.grid .card{margin:0}
+.span2{grid-column:1 / -1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.pf-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pf-cash{font-size:13.5px;color:var(--muted);margin-left:auto}
+.pf-totals{font-size:14px;color:var(--muted);margin:10px 0 2px}
+.pfbtn{background:var(--bg2);border:1px solid var(--line);color:var(--fg);
+padding:8px 13px;border-radius:9px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.pfbtn:hover{border-color:var(--accent)}
+.pfbtn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));
+border-color:transparent;color:#fff;font-weight:600;box-shadow:0 2px 12px rgba(108,140,255,.35)}
+.pfbtn.link{color:var(--accent)}
+.pfx{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px}
+.pf-json{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:11px;
+font-size:12px;overflow:auto;max-height:150px;color:var(--muted);white-space:pre}
+.pf-msg{font-size:13px;color:var(--green)}
+#pf-table input{background:var(--bg2);border:1px solid var(--line);color:var(--fg);
+border-radius:7px;padding:6px 8px;font-size:13px}
+#pf-table input:focus{outline:2px solid var(--accentw);border-color:var(--accent)}
+ul.news{margin:4px 0;padding-left:18px}ul.news li{margin:7px 0;font-size:13.5px}
+ul.news a{color:var(--accent);text-decoration:none}ul.news a:hover{text-decoration:underline}
+.disc{color:var(--muted);font-size:11.5px;margin-top:22px;line-height:1.55}
+.empty{color:var(--muted);font-style:italic}
+</style></head>
+<body><div class="wrap">
+  <div class="topbar">
+    <div class="brand"><div class="logo">₨</div>
+      <div><h1>PSX Daily Advisor</h1>
+      <div class="sub">Shariah-compliant · long-term · updated 2026-12-30 10:59 UTC</div></div></div>
+    <div class="sub">198 eligible of
+     506 companies · 4 sessions</div>
+  </div>
+
+  <div class="kpis"><div class="kpi"><div class="k-label">Portfolio value</div><div class="k-val">Rs 8,390</div><div class="k-sub">2 holding(s)</div></div><div class="kpi"><div class="k-label">Total profit / loss</div><div class="k-val"><span class="neg">Rs -329</span></div><div class="k-sub">-4.4% on Rs 7,432 invested</div></div><div class="kpi accent"><div class="k-label">This month to deploy</div><div class="k-val">Rs 7,500</div><div class="k-sub">2 buy(s) ready below</div></div><div class="kpi"><div class="k-label">Market today</div><div class="k-val"><span class="neg">RISK-OFF</span></div><div class="k-sub">43.3% of stocks up</div></div></div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="portfolio">Portfolio</button>
+    <button class="tab" data-tab="watchlist">Watchlist</button>
+    <button class="tab" data-tab="news">News</button>
+  </nav>
+
+  <section class="panel" id="tab-today">
+    <div class="card buy"><h2>This month — deploy Rs 7,500</h2>
+      
+        <div class="row">
+          <div><span class="sym">ABOT</span>
+            <span class="pill p-buy">BUY 3</span>
+            <div class="name">Abbott Lab. · PHARMACEUTICALS</div>
+            <div class="reasons">P/E 9.7 (fair vs market); dividend yield 3.8%; thinly traded (easy to buy/sell)</div></div>
+          <div style="text-align:right">
+            <div class="big">Rs 3,133</div>
+            <div class="name">3 × Rs 1,044.30</div></div>
+        </div>
+        <div class="row">
+          <div><span class="sym">AIRLINK</span>
+            <span class="pill p-buy">BUY 39</span>
+            <div class="name">Air Link Commun · UNKNOWN</div>
+            <div class="reasons">P/E 8.7 (cheap vs market); dividend yield 0.0%; highly liquid (easy to buy/sell)</div></div>
+          <div style="text-align:right">
+            <div class="big">Rs 3,677</div>
+            <div class="name">39 × Rs 94.29</div></div>
+        </div><div class="name" style="margin-top:8px">Cash left over after buys: Rs 690 (carry to next month)</div></div>
+    <div class="grid">
+      <div class="card"><h2>Market context</h2>
+      <div class="row2"><b>Market regime</b> <span class="pill p-sell">RISK-OFF</span>
+        &nbsp;· 43.3% of stocks up today</div>
+      <div class="reasons" style="margin:4px 0 10px">Market soft/weak — consider deploying part now and keeping some cash in reserve.</div>
+      <div class="row2"><b>Strongest sectors</b> <span class="name">Engineering (+1.0%), Chemical (+0.7%), Real Estate Investment Trust (+0.4%)</span></div>
+      <div class="row2"><b>Weakest sectors</b> <span class="name">Leasing Companies (-5.6%), Property (-2.6%), Modarabas (-2.3%)</span></div>
+      </div>
+      <div class="card"><h2>Your holdings — action needed</h2><div class="empty">Nothing to sell or trim — all holdings within plan.</div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-portfolio" hidden>
+    <div class="grid">
+      <div class="card"><h2>Your portfolio — profit / loss</h2>
+      <table><tr><th>Holding</th><th class="r">Price</th><th class="r">Value</th>
+      <th class="r">Unrealised P&amp;L</th></tr><tr><td><b>AIRLINK</b><div class="name">39 sh
+          @ Rs 95.39</div></td>
+          <td class="r">Rs 94.29</td>
+          <td class="r">Rs 3,677</td>
+          <td class="r"><span class="neg">Rs -43 (-1.1%)</span></td></tr><tr><td><b>ADAMS</b><span class="warnbadge" title="Latest results show a trailing loss (EPS -5.93) — the low P/E is not a real value signal. Watch this holding.">⚠ loss-making</span><div class="name">42 sh
+          @ Rs 88.38</div></td>
+          <td class="r">Rs 81.57</td>
+          <td class="r">Rs 3,426</td>
+          <td class="r"><span class="neg">Rs -286 (-7.7%)</span></td></tr></table>
+      <div class="name" style="margin-top:10px">Invested Rs 7,432 → now Rs 7,103 · <b class="neg">Rs -329 (-4.4%)</b> · cash Rs 1,287</div></div>
+      <div class="card"><h2>Performance</h2><div class="hero">Rs 8,390<span class="neg" style="font-size:16px"> -4.4%</span><span class="name"> total value · Rs -329 all-time</span></div><svg viewBox="0 0 820 260" width="100%" role="img"
+      aria-label="Portfolio value over time" style="color:var(--fg)">
+      <line x1="56" y1="232.0" x2="750" y2="232.0" stroke="currentColor" stroke-opacity="0.12"/><text x="48" y="236.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">Rs 3,321</text><line x1="56" y1="124.0" x2="750" y2="124.0" stroke="currentColor" stroke-opacity="0.12"/><text x="48" y="128.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">Rs 6,118</text><line x1="56" y1="16.0" x2="750" y2="16.0" stroke="currentColor" stroke-opacity="0.12"/><text x="48" y="20.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.55">Rs 8,916</text>
+      <path d="M56.0,214.5 L56.0,214.5 L171.7,167.8 L287.3,166.2 L403.0,77.1 L518.7,30.9 L634.3,30.9 L750.0,36.3 L750.0,232.0 L56.0,232.0 Z" fill="#4c9aff" fill-opacity="0.10"/>
+      <path d="M56.0,217.1 L171.7,216.9 L287.3,216.9 L403.0,74.7 L518.7,73.3 L634.3,73.3 L750.0,73.3" fill="none" stroke="#9aa0a6" stroke-width="2"
+        stroke-dasharray="5 4"/>
+      <path d="M56.0,214.5 L171.7,167.8 L287.3,166.2 L403.0,77.1 L518.7,30.9 L634.3,30.9 L750.0,36.3" fill="none" stroke="#4c9aff" stroke-width="2.5"/>
+      <circle cx="56.0" cy="214.5" r="3.2" fill="#4c9aff"><title>2026-12-29: value Rs 3,773 · P&amp;L +Rs 67 (+1.8%)</title></circle><circle cx="171.7" cy="167.8" r="3.2" fill="#4c9aff"><title>2026-12-29: value Rs 4,983 · P&amp;L Rs -16 (-0.4%)</title></circle><circle cx="287.3" cy="166.2" r="3.2" fill="#4c9aff"><title>2026-12-29: value Rs 5,025 · P&amp;L +Rs 26 (+0.7%)</title></circle><circle cx="403.0" cy="77.1" r="3.2" fill="#4c9aff"><title>2026-12-29: value Rs 7,334 · P&amp;L Rs -153 (-2.1%)</title></circle><circle cx="518.7" cy="30.9" r="3.2" fill="#4c9aff"><title>2026-12-29: value Rs 8,530 · P&amp;L Rs -189 (-2.5%)</title></circle><circle cx="634.3" cy="30.9" r="3.2" fill="#4c9aff"><title>2026-12-29: value Rs 8,530 · P&amp;L Rs -189 (-2.5%)</title></circle><circle cx="750.0" cy="36.3" r="3.2" fill="#4c9aff"><title>2026-12-30: value Rs 8,390 · P&amp;L Rs -329 (-4.4%)</title></circle>
+      <text x="756.0" y="40.3" font-size="12" font-weight="700"
+        fill="#4c9aff">Value</text>
+      <text x="756.0" y="77.3" font-size="12"
+        fill="#9aa0a6">Invested</text>
+      <text x="56" y="252" font-size="11" fill="currentColor" fill-opacity="0.55">2026-12-29</text>
+      <text x="750" y="252" text-anchor="end" font-size="11"
+        fill="currentColor" fill-opacity="0.55">2026-12-30</text>
+    </svg></div>
+    </div>
+    <div class="card" id="pf-editor"><h2>Update your portfolio</h2>
+  <p class="reasons">Enter what you own, then <b>Download</b> the file and commit it
+  to <code>data/portfolio.json</code> in your repo (or Copy &amp; paste). Your
+  profit/loss and performance chart update on the next daily run. Nothing is sent
+  anywhere — this runs entirely in your browser.</p>
+  <table id="pf-table"><thead><tr><th>Symbol</th><th class="r">Shares</th>
+    <th class="r">Avg cost (Rs)</th><th class="r">Value now (Rs)</th><th></th></tr></thead>
+    <tbody></tbody></table>
+  <div id="pf-totals" class="pf-totals"></div>
+  <div class="pf-row">
+    <button class="pfbtn" onclick="pfAddRow()">+ Add row</button>
+    <button class="pfbtn" onclick="pfAddPicks()">+ Add today's picks</button>
+    <span class="pf-cash">Cash held (Rs): <input id="pf-cash" type="number"
+      min="0" step="1" oninput="pfSync()" style="width:110px"></span>
+  </div>
+  <pre id="pf-json" class="pf-json"></pre>
+  <div class="pf-row">
+    <button class="pfbtn primary" onclick="pfDownload()">⬇ Download portfolio.json</button>
+    <button class="pfbtn" onclick="pfCopy()">⧉ Copy JSON</button>
+    <label class="pfbtn">⬆ Load a file<input type="file" accept=".json,application/json"
+      onchange="pfUpload(event)" style="display:none"></label>
+    <a id="pf-repo" class="pfbtn link" target="_blank" rel="noopener"></a>
+    <span id="pf-msg" class="pf-msg"></span>
+  </div>
+</div>
+<script>
+(function(){
+  var DATA = {"holdings": [{"symbol": "ADAMS", "shares": 42, "avg_cost": 88.38}, {"symbol": "AIRLINK", "shares": 39, "avg_cost": 95.39}], "cash": 1287.1, "picks": [{"symbol": "ABOT", "shares": 3, "price": 1044.3}, {"symbol": "AIRLINK", "shares": 39, "price": 94.29}], "repo": "muhammadammar33/psx-daily-advisor", "prices": {"IMAGE": 21.2, "INKL": 193.77, "MSOT": 118.63, "STYLERS": 47.0, "AGTL": 412.52, "ATLH": 1621.9, "DFML": 14.34, "GAL": 482.1, "GHNI": 1101.05, "HINO": 294.45, "HCAR": 185.94, "INDU": 1818.06, "MTL": 292.73, "SAZEW": 1245.95, "AGIL": 123.85, "ATBA": 149.96, "BWHL": 220.0, "BELA": 92.19, "DWAE": 20.97, "EXIDE": 388.74, "GTYR": 22.96, "LOADS": 10.87, "PTL": 50.76, "SLM": 20.05, "THALL": 508.0, "TBL": 8.05, "EMCO": 37.95, "FCL": 22.71, "PAEL": 27.98, "PCAL": 107.19, "SIEM": 1546.42, "WAVES": 8.07, "WAVESAPP": 6.05, "BWCL": 449.93, "CHCC": 282.85, "DGKC": 192.08, "DBCI": 8.11, "DNCC": 28.88, "DCL": 9.42, "FALCON": 242.37, "FCCL": 57.69, "FECTC": 84.0, "FLYNG": 43.53, "GWLC": 43.19, "KOHC": 86.53, "LUCK": 405.55, "MLCF": 98.63, "PIOC": 255.44, "POWERPS": 25.5, "POWER": 20.35, "SMCPL": 47.0, "THCCL": 70.99, "ARPL": 371.46, "BAPL": 7.1, "BERG": 94.69, "BIFO": 98.09, "BUXL": 278.49, "DAAG": 142.99, "DOL": 32.03, "DYNO": 217.74, "EPCLPS": 13.95, "EPCL": 33.75, "GCWLPRS": 110.0, "GCILR": 2.01, "GCIL": 31.2, "GCWL": 11.23, "GGL": 19.12, "ICL": 136.21, "LPGL": 93.32, "LCI": 169.95, "NICL": 269.99, "NRSL": 35.1, "NOVENTRA": 23.97, "PAKOXY": 350.15, "PPVC": 17.84, "SARC": 71.59, "SITC": 510.58, "SPL": 42.26, "WAHN": 226.28, "HGFA": 13.58, "HIFA": 4.93, "TSMF": 14.81, "ABL": 170.44, "AKBL": 110.84, "BOP": 27.13, "BAFL": 58.46, "BAHL": 163.51, "BML": 41.19, "BOK": 24.5, "BIPL": 23.57, "FABL": 90.13, "HBL": 284.2, "HMB": 101.37, "JSBL": 10.71, "MCB": 385.03, "MEBL": 540.75, "NBP": 168.75, "SBL": 10.77, "SNBL": 18.2, "SCBPL": 59.07, "UBL": 299.8, "AGHA": 5.83, "ASLPS": 16.84, "ASL": 14.43, "ASTL": 17.02, "BECO": 3.83, "BCL": 90.12, "CSAP": 78.31, "DADX": 146.2, "DSL": 4.35, "INIL": 138.49, "ISL": 82.9, "ITTEFAQ": 7.56, "KSBP": 208.63, "MSCL": 21.65, "MUGHAL": 60.37, "MUGHALC": 62.0, "PECO": 1005.06, "ACIETF": 15.9, "HBLTETF": 109.25, "JSGBETF": 37.79, "JSKSE100ETF": 9.81, "JSMFETF": 10.04, "MIIETF": 16.32, "MZNPETF": 17.58, "NBPGETF": 25.19, "NITGETF": 32.34, "UBLPETF": 28.07, "AGL": 44.66, "AGLNCPS": 37.03, "AHCL": 13.02, "EFERT": 223.9, "FATIMA": 145.0, "FFC": 573.59, "SOYASUP": 25.01, "ASC": 6.95, "PREMA": 28.66, "BFAGRO": 27.69, "BBFL": 32.28, "BNL": 5.32, "CLOV": 5.34, "COLG": 1298.01, "FFL": 13.59, "FCEPL": 141.16, "GDL": 16.52, "ISIL": 1694.42, "MFL": 44.91, "MFFL": 121.33, "MUREB": 890.51, "NATF": 66.82, "NESTLE": 7131.66, "QUICE": 25.87, "RMPL": 8374.15, "SHEZ": 297.01, "TOMCL": 26.48, "TREET": 23.57, "UPFL": 26046.56, "UNITY": 8.31, "WAHDAT": 12.38, "ZIL": 324.59, "BML-JANB": 41.58, "GCIL-JANB": 31.71, "GGL-JANB": 19.32, "SNGP-JANB": 79.6, "THCCL-JANB": 71.92, "BGL": 8.66, "FRCL": 98.1, "GHGL": 36.47, "GVGL": 44.5, "GGGL": 7.4, "KCL": 208.51, "STCL": 8.27, "TGL": 187.2, "AICL": 75.59, "ALIFE": 26.9, "ASIC": 30.24, "AGIC": 45.58, "ALAC": 20.21, "ATIL": 82.97, "CENI": 37.92, "CSIL": 6.68, "EWIC": 85.12, "EFUG": 120.0, "EFUL": 115.71, "HICL": 8.51, "IGIHL": 226.46, "IGIL": 17.98, "JAZZSURE": 66.42, "JLICL": 101.4, "JGICL": 76.34, "PKGI": 21.95, "PAKQATAR": 15.31, "PQGTL": 11.53, "PAKRI": 16.38, "PIL": 5.69, "PINL": 6.36, "RICL": 11.6, "SHNI": 7.55, "TPLL": 14.76, "UNIC": 12.04, "UVIC": 9.52, "786": 18.85, "ABHI": 11.68, "AKDSL": 27.62, "AMBL": 26.43, "AHL": 101.08, "ARMG": 58.73, "DEL": 15.88, "DLL": 42.51, "ENGROH": 302.32, "ESBL": 9.98, "FNEL": 1.03, "FCIBL": 49.13, "FCEL": 4.41, "FDPL": 4.67, "IML": 20.9, "IMS": 17.03, "ICIBL": 14.62, "FCSC": 5.06, "JSCL": 18.0, "JSGCL": 130.76, "JSIL": 29.71, "LSECL": 1.07, "LSEFSL": 2.34, "SPAC2": 15.01, "MVL": 2.03, "MCBIM": 132.98, "NEXT": 15.73, "OLPL": 45.3, "PSX": 38.42, "PASL": 6.37, "PIAHCLB": 12702.0, "PIAHCLA": 24.74, "SIBL": 7.91, "TSBL": 2.01, "CJPL": 13.42, "SUHJ": 163.24, "GRYL": 30.96, "PGLC": 14.53, "BATA": 789.48, "FIL": 297.9, "LEUL": 312.57, "PAKL": 151.77, "SGF": 101.4, "SRVI": 165.22, "AKDHL": 150.36, "AKGL": 70.17, "ARPAK": 108.03, "DIIL": 79.81, "ECOP": 39.94, "GAMON": 23.11, "GOC": 179.44, "MWMP": 54.4, "OML": 97.33, "PSEL": 1067.61, "PABC": 91.4, "SHFA": 425.0, "STPL": 7.29, "TISL": 5.12, "TRIPF": 118.08, "UDLI": 15.01, "UBDL": 27.0, "UDPL": 90.49, "FFLM": 11.87, "FANM": 11.6, "BFMOD": 30.22, "FECM": 19.11, "FEM": 12.04, "FTMM": 21.52, "FHAM": 28.08, "FIBLM": 15.05, "FIMM": 328.05, "OLPM": 25.75, "ORM": 13.01, "FPRM": 14.77, "PIM": 108.66, "FPJM": 15.23, "SINDM": 53.8, "FTSM": 29.54, "TRSM": 12.8, "UCAPM": 29.72, "WASL": 5.88, "MARI": 662.07, "OGDC": 272.78, "POL": 695.11, "PPL": 196.43, "APL": 572.38, "BPL": 106.72, "HASCOL": 12.88, "HTL": 34.39, "OBOY": 11.05, "PSO": 339.27, "SPSL": 11.3, "SNGP": 78.82, "SSGC": 22.06, "WAFI": 156.91, "CEPB": 21.08, "CPPL": 77.28, "IPAK": 27.25, "MACFL": 40.21, "MERIT": 8.1, "PKGS": 639.65, "PPP": 138.35, "RPL": 15.0, "SEPL": 141.04, "SPEL": 41.56, "ABOT": 1044.3, "AGP": 147.31, "BFBIO": 124.69, "CPHL": 59.34, "CWHC": 16.97, "FEROZ": 349.98, "GLAXO": 333.62, "HALEON": 667.92, "HINOON": 950.45, "HPL": 3989.99, "IBLHL": 37.58, "LIVEN": 41.66, "MACTER": 42.92, "OTSU": 447.42, "SEARL": 72.02, "ALTN": 6.32, "EPQL": 24.71, "HUBC": 208.98, "KEL": 5.31, "KOHE": 14.41, "KOHP": 21.48, "KAPCO": 25.77, "LPL": 17.61, "NGLEL": 12.57, "NCPL": 39.92, "NPL": 46.01, "PKGP": 30.3, "SPWL": 7.49, "SEL": 32.31, "TSPL": 25.87, "BRRG": 35.0, "HUSI": 46.01, "JVDC": 130.37, "PACE": 7.07, "TPLP": 9.94, "DCR": 39.28, "GRR": 16.88, "IREIT": 7.75, "JSRR": 11.6, "NNAR": 21.96, "SRR": 17.71, "TPLRF1": 7.93, "ATRL": 828.74, "CNERGY": 10.14, "NRL": 389.44, "PRL": 72.04, "AGSML": 8.75, "ADAMS": 81.57, "AABS": 729.13, "ALNRS": 119.39, "ANSM": 20.6, "BAFS": 748.62, "CHAS": 88.98, "DWSM": 7.56, "FRSM": 38.2, "HRPL": 21.17, "HABSM": 85.0, "HWQS": 18.04, "JDWS": 905.06, "JSML": 48.05, "KPUS": 946.82, "MRNS": 56.33, "MIRKS": 26.77, "NONS": 79.34, "PMRS": 390.99, "SKRS": 21.21, "SANSM": 117.73, "SHSML": 330.19, "SHJS": 144.4, "SASML": 235.13, "TSML": 471.66, "TCORP": 19.68, "TICL": 891.24, "GATI": 82.75, "IBFL": 241.05, "NSRM": 223.0, "PSYL": 247.33, "RUPL": 25.79, "AIRLINK": 94.29, "AVN": 23.7, "HUMNL": 8.01, "ITANZ": 34.98, "MDTL": 6.48, "NETSOL": 109.33, "OCTOPUS": 22.32, "PTC": 43.06, "PAKD": 106.25, "QTECH": 31.12, "SELECT": 24.69, "STL": 21.62, "SYM": 9.33, "SYS": 114.84, "TELE": 6.29, "TPL": 17.79, "TPLT": 38.95, "TRG": 53.91, "WTL": 1.29, "ZAL": 24.57, "ZUMA": 32.64, "AHTM": 99.65, "ANTM": 39.82, "ADMM": 46.37, "ARUJ": 14.91, "ANL": 8.97, "ANLNV": 7.7, "BHAT": 1103.96, "BTL": 809.44, "CHBL": 8.42, "CLCPS": 3.95, "CRTM": 60.05, "FASM": 356.02, "FSWL": 187.13, "FZCM": 287.18, "FML": 38.74, "GFIL": 21.91, "GATM": 22.0, "HAFL": 499.03, "HAEL": 24.77, "ILP": 97.55, "JUBS": 72.31, "KHYT": 1842.88, "KOIL": 32.27, "KML": 7.97, "KTML": 40.63, "MEHT": 133.22, "NCL": 44.87, "NML": 123.73, "PASM": 7.99, "QUET": 19.65, "REDCO": 34.76, "REWM": 163.05, "SFL": 964.04, "SAPT": 1662.84, "STML": 44.5, "SURC": 131.73, "TOWL": 121.81, "ZAHID": 60.11, "AATM": 49.43, "AMTEX": 3.89, "ARCTM": 50.0, "ASTM": 45.26, "CTM": 5.82, "CCM": 45.49, "CFL": 84.82, "DMC": 236.32, "DSIL": 78.44, "DFSM": 10.92, "DWTM": 9.47, "DINT": 58.9, "ELCM": 269.92, "ELSM": 201.5, "GADT": 281.59, "GUSM": 9.74, "GSPM": 7.74, "IDEAL": 82.14, "IDRT": 29.73, "IDYM": 148.16, "JATM": 50.2, "JKSM": 288.78, "JDMT": 115.27, "KSTM": 19.01, "KOHTM": 86.67, "KOSM": 5.03, "MQTM": 26.47, "NATM": 79.79, "NAGC": 125.19, "NCML": 19.43, "PRET": 610.0, "RUBY": 22.15, "SAIF": 61.47, "SLYT": 24.73, "SNAI": 34.31, "SSML": 30.03, "SERT": 34.03, "SHDT": 40.62, "SHCM": 62.16, "SZTM": 140.6, "SUTM": 130.0, "TATM": 107.72, "ASHT": 41.34, "ICCI": 22.17, "PRWM": 116.86, "STJT": 105.02, "YOUW": 5.93, "ZTL": 14.21, "KHTC": 285.19, "PAKT": 1595.23, "BLUEX": 5.27, "CLVL": 27.61, "PNSC": 635.46, "PIBTL": 11.97, "PICT": 41.65, "SLGL": 14.25, "POML": 213.99, "SSOM": 714.8, "BNWM": 62.52, "GEMPACRA": 51.32, "GEMBCEM": 13.63, "GEMPAPL": 11.0, "GEMMEL": 81.48}};
+  var rows = (DATA.holdings||[]).map(function(h){return {s:h.symbol,n:h.shares,c:h.avg_cost};});
+  if (DATA.cash!=null) document.getElementById("pf-cash").value = DATA.cash;
+  var LS = "psx_portfolio_draft";
+  try { var saved = JSON.parse(localStorage.getItem(LS)||"null");
+        if (saved && saved.rows && saved.rows.length) { rows = saved.rows;
+          if (saved.cash!=null) document.getElementById("pf-cash").value = saved.cash; } } catch(e){}
+  if (DATA.repo) { var a=document.getElementById("pf-repo");
+    a.href="https://github.com/"+DATA.repo+"/edit/main/data/portfolio.json";
+    a.textContent="Open repo to paste →"; }
+  function esc(v){return String(v==null?"":v);}
+  function tbody(){return document.querySelector("#pf-table tbody");}
+  function render(){
+    var b=tbody(); b.innerHTML="";
+    rows.forEach(function(r,i){
+      var tr=document.createElement("tr");
+      tr.innerHTML='<td><input value="'+esc(r.s)+'" placeholder="OGDC" oninput="pfEdit('+i+',\'s\',this.value)" style="width:90px;text-transform:uppercase"></td>'+
+        '<td class="r"><input type="number" min="0" step="1" value="'+esc(r.n)+'" oninput="pfEdit('+i+',\'n\',this.value)" style="width:90px"></td>'+
+        '<td class="r"><input type="number" min="0" step="0.01" value="'+esc(r.c)+'" oninput="pfEdit('+i+',\'c\',this.value)" style="width:110px"></td>'+
+        '<td class="r big pfval" data-i="'+i+'">—</td>'+
+        '<td><button class="pfx" onclick="pfDel('+i+')">✕</button></td>';
+      b.appendChild(tr);
+    });
+    pfSync();
+  }
+  function build(){
+    var h={}; rows.forEach(function(r){
+      var sym=(r.s||"").trim().toUpperCase(); var sh=parseInt(r.n,10);
+      if(!sym||!sh||sh<=0) return;
+      var o={shares:sh}; var c=parseFloat(r.c); if(c>0) o.avg_cost=c; h[sym]=o;
+    });
+    var cash=parseFloat(document.getElementById("pf-cash").value)||0;
+    return {cash_pkr:cash, holdings:h};
+  }
+  var PRICES = DATA.prices||{};
+  function fmt(n){return Math.round(n).toLocaleString("en-PK");}
+  window.pfSync=function(){
+    document.getElementById("pf-json").textContent=JSON.stringify(build(),null,2);
+    // live rupee value per row + running totals
+    var mkt=0, invested=0, haveCost=false;
+    document.querySelectorAll(".pfval").forEach(function(td){
+      var r=rows[+td.dataset.i]; var sym=(r.s||"").trim().toUpperCase();
+      var sh=parseInt(r.n,10)||0; var px=PRICES[sym];
+      if(px&&sh){ var v=px*sh; td.textContent="Rs "+fmt(v); mkt+=v; }
+      else td.textContent="—";
+      var c=parseFloat(r.c); if(px&&sh&&c>0){ invested+=c*sh; haveCost=true; }
+    });
+    var cash=parseFloat(document.getElementById("pf-cash").value)||0;
+    var t=document.getElementById("pf-totals");
+    var pl = mkt - invested;
+    var cls = pl>=0 ? "pos" : "neg";
+    var sign = pl>=0 ? "+" : "";
+    var plHtml = haveCost ? ' · <b>P/L</b> <span class="'+cls+'">'+sign+"Rs "+fmt(pl)+
+       " ("+sign+(invested?((pl/invested*100).toFixed(1)):"0.0")+"%)</span>" : "";
+    t.innerHTML = mkt||cash ?
+      ('<b>Holdings value</b> Rs '+fmt(mkt)+(cash?' · <b>Cash</b> Rs '+fmt(cash):"")+
+       ' · <b>Total</b> Rs '+fmt(mkt+cash)+plHtml) : "";
+    try{localStorage.setItem(LS,JSON.stringify({rows:rows,cash:document.getElementById("pf-cash").value}));}catch(e){}
+  };
+  window.pfEdit=function(i,k,v){rows[i][k]=v;pfSync();};
+  window.pfDel=function(i){rows.splice(i,1);render();};
+  window.pfAddRow=function(){rows.push({s:"",n:"",c:""});render();};
+  window.pfAddPicks=function(){
+    (DATA.picks||[]).forEach(function(p){
+      if(!rows.some(function(r){return (r.s||"").toUpperCase()===p.symbol;}))
+        rows.push({s:p.symbol,n:p.shares,c:p.price});
+    });
+    render();
+  };
+  function msg(t){var m=document.getElementById("pf-msg");m.textContent=t;setTimeout(function(){m.textContent="";},2500);}
+  window.pfDownload=function(){
+    var blob=new Blob([document.getElementById("pf-json").textContent],{type:"application/json"});
+    var u=URL.createObjectURL(blob); var a=document.createElement("a");
+    a.href=u; a.download="portfolio.json"; a.click(); URL.revokeObjectURL(u);
+    msg("Downloaded — now commit it to data/portfolio.json");
+  };
+  window.pfCopy=function(){
+    var t=document.getElementById("pf-json").textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject())
+      .then(function(){msg("Copied ✓");},function(){msg("Select the text to copy");});
+  };
+  window.pfUpload=function(e){
+    var f=e.target.files[0]; if(!f) return; var rd=new FileReader();
+    rd.onload=function(){ try{ var d=JSON.parse(rd.result);
+      rows=Object.keys(d.holdings||{}).map(function(k){return {s:k,n:d.holdings[k].shares,c:d.holdings[k].avg_cost};});
+      document.getElementById("pf-cash").value=d.cash_pkr||0; render(); msg("Loaded "+rows.length+" holdings");
+    }catch(err){msg("Could not read that file");} };
+    rd.readAsText(f); e.target.value="";
+  };
+  render();
+})();
+</script>
+  </section>
+
+  <section class="panel" id="tab-watchlist" hidden>
+    <div class="card"><h2>Top watchlist (highest-scoring eligible)</h2>
+      <table><tr><th>Company</th><th>Score</th><th class="r">Price</th><th>Why</th></tr>
+      <tr><td><b>ADAMS</b><span class="warnbadge" title="Trailing loss (negative EPS) — cheap P/E is not a real value signal; not auto-recommended">⚠ loss-making</span><div class="name">UNKNOWN</div></td>
+        <td class="score">63.0</td><td class="r">Rs 81.57</td>
+        <td class="name">dividend yield 5.7%; ⚠ loss-making (trailing EPS -5.93) — P/E not a reliable value signal</td></tr><tr><td><b>ABOT</b><div class="name">PHARMACEUTICALS</div></td>
+        <td class="score">51.5</td><td class="r">Rs 1,044.30</td>
+        <td class="name">P/E 9.7 (fair vs market); dividend yield 3.8%</td></tr><tr><td><b>AIRLINK</b><div class="name">UNKNOWN</div></td>
+        <td class="score">50.8</td><td class="r">Rs 94.29</td>
+        <td class="name">P/E 8.7 (cheap vs market); dividend yield 0.0%</td></tr><tr><td><b>AGTL</b><div class="name">AUTOMOBILE ASSEMBLER</div></td>
+        <td class="score">45.3</td><td class="r">Rs 412.52</td>
+        <td class="name">P/E 6.2 (cheap vs market); dividend yield 0.0%</td></tr><tr><td><b>OGDC</b><div class="name">UNKNOWN</div></td>
+        <td class="score">44.3</td><td class="r">Rs 272.78</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>PRL</b><div class="name">REFINERY</div></td>
+        <td class="score">44.2</td><td class="r">Rs 72.04</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>LUCK</b><div class="name">CEMENT</div></td>
+        <td class="score">44.1</td><td class="r">Rs 405.55</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>MLCF</b><div class="name">CEMENT</div></td>
+        <td class="score">44.1</td><td class="r">Rs 98.63</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>ENGROH</b><div class="name">UNKNOWN</div></td>
+        <td class="score">44.0</td><td class="r">Rs 302.32</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>PPL</b><div class="name">UNKNOWN</div></td>
+        <td class="score">43.9</td><td class="r">Rs 196.43</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>HUBC</b><div class="name">UNKNOWN</div></td>
+        <td class="score">43.9</td><td class="r">Rs 208.98</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>SYS</b><div class="name">UNKNOWN</div></td>
+        <td class="score">43.8</td><td class="r">Rs 114.84</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>MARI</b><div class="name">UNKNOWN</div></td>
+        <td class="score">43.7</td><td class="r">Rs 662.07</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr><tr><td><b>AGP</b><div class="name">PHARMACEUTICALS</div></td>
+        <td class="score">43.7</td><td class="r">Rs 147.31</td>
+        <td class="name">P/E 12.3 (pricey vs market); dividend yield 5.1%</td></tr><tr><td><b>MEBL</b><div class="name">COMMERCIAL BANKS</div></td>
+        <td class="score">43.6</td><td class="r">Rs 540.75</td>
+        <td class="name">fundamentals not available — treated cautiously; highly liquid (easy to buy/sell)</td></tr></table></div>
+  </section>
+
+  <section class="panel" id="tab-news" hidden>
+    <div class="card"><h2>Latest market news</h2>
+      <ul class="news"><li><a href="https://www.brecorder.com/news/40456019/pakistans-gdp-grows-384-in-1qfy27" target="_blank" rel="noopener">Pakistans gdp grows 384 in 1qfy27</a></li><li><a href="https://www.brecorder.com/news/40456017/aluminium-hits-18-month-low-as-lme-squeeze-unwinds-supply-outlook-improves" target="_blank" rel="noopener">Aluminium hits 18 month low as lme squeeze unwinds supply outlook improves</a></li><li><a href="https://www.brecorder.com/news/40456015/newly-elected-fpcci-president-sm-tanveer-pays-tribute-to-the-prime-minister-for-the-historic-reduction-in-industrial-electricity-tariffs-bringing-the-rate-to-rs-2520-per-unit" target="_blank" rel="noopener">Newly elected fpcci president sm tanveer pays tribute to the prime minister for the historic reduction in industrial electricity tariffs bringing the rate to rs 2520 per unit</a></li><li><a href="https://www.brecorder.com/news/40456011/gold-price-drops-by-rs2700-per-tola-in-pakistan" target="_blank" rel="noopener">Gold price drops by rs2700 per tola in pakistan</a></li><li><a href="https://www.brecorder.com/news/40456004/sbp-says-deposits-safe-amid-cyberattack-surge" target="_blank" rel="noopener">Sbp says deposits safe amid cyberattack surge</a></li><li><a href="https://www.brecorder.com/news/40456001/palm-oil-flat-as-firmer-rival-oils-offset-weaker-crude" target="_blank" rel="noopener">Palm oil flat as firmer rival oils offset weaker crude</a></li><li><a href="https://www.brecorder.com/news/40455996/nickel-falls-to-one-year-low-as-oversupply-concerns-persist" target="_blank" rel="noopener">Nickel falls to one year low as oversupply concerns persist</a></li><li><a href="https://www.brecorder.com/news/40455992/saudi-arabia-authorises-signing-of-pakistan-gcc-free-trade-agreement" target="_blank" rel="noopener">Saudi arabia authorises signing of pakistan gcc free trade agreement</a></li></ul>
+      <div class="reasons">Pakistan business &amp; market headlines (Business Recorder).
+      General context — not company-specific advice.</div></div>
+  </section>
+
+  <div class="disc">⚠️ Rules-based decision support for your own research — NOT investment advice and NOT a guarantee of profit. Markets carry risk; you can lose money. Verify every figure and make your own decision before trading.</div>
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'), KEY='psx_tab';
+  function show(id){
+    document.querySelectorAll('.panel').forEach(function(p){p.hidden=(p.id!=='tab-'+id);});
+    tabs.forEach(function(t){t.classList.toggle('active',t.dataset.tab===id);});
+    try{localStorage.setItem(KEY,id);}catch(e){}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.tab);});});
+  var s=null; try{s=localStorage.getItem(KEY);}catch(e){}
+  show(s&&document.getElementById('tab-'+s)?s:'today');
+})();
+</script>
+</body></html>
